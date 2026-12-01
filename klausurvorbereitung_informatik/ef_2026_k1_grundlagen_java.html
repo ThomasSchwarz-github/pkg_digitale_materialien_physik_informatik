@@ -1,0 +1,2192 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Übung zur 1. Klausur – Informatik EF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&family=Source+Code+Pro:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue-dark: #0C447C; --blue-mid: #185FA5; --blue-light: #E6F1FB; --blue-border: #B5D4F4;
+    --green-mid: #16A34A; --green-dark: #166534; --green-light: #F0FDF4; --green-border: #86efac;
+    --red-mid: #b91c1c; --red-light: #fef2f2; --red-border: #fca5a5;
+    --orange-mid: #c2410c; --orange-light: #fff7ed; --orange-border: #fdba74;
+    --amber-mid: #b45309; --amber-light: #fef6e7;
+    --gray-bg: #F8F7F4; --gray-border: #D3D1C7; --gray-text: #5F5E5A; --text-main: #1a1917;
+    --code-bg: rgb(243,247,252); --code-border: rgb(160,185,215);
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #f5f3ef; color: var(--text-main); line-height: 1.6; }
+  .page { width: min(1280px, 100%); margin: 0 auto; padding: 2.5rem 2rem 4rem; }
+  .back-link { display: inline-flex; gap: .4rem; font-size: 13px; color: var(--gray-text); text-decoration: none; margin-bottom: 1.5rem; }
+  .back-link:hover { color: var(--blue-mid); }
+  .header { border-bottom: 2px solid var(--text-main); padding-bottom: 1.2rem; margin-bottom: 1.5rem; }
+  .header .kurs { font-size: 11px; letter-spacing: .15em; text-transform: uppercase; color: var(--gray-text); font-weight: 500; margin-bottom: .4rem; }
+  .header h1 { font-family: 'Source Serif 4', serif; font-size: 2rem; font-weight: 600; line-height: 1.2; }
+  .header .sub { margin-top: .5rem; font-size: 14px; color: var(--gray-text); }
+
+  .intro { background: white; border: 1px solid var(--gray-border); border-radius: var(--radius); padding: 1.1rem 1.3rem; margin-bottom: 1.25rem; font-size: 15px; }
+  .intro ul { padding-left: 1.3rem; margin-top: .4rem; }
+  .intro li + li { margin-top: .25rem; }
+  .stufen { display: flex; flex-wrap: wrap; gap: .4rem .9rem; margin-top: .6rem; font-size: 13.5px; color: var(--gray-text); }
+
+  code, .m { font-family: 'Source Code Pro', monospace; font-size: .93em; }
+  code { background: var(--code-bg); border: 1px solid #d6e2f0; border-radius: 4px; padding: 0 4px; white-space: nowrap; }
+  .z { white-space: nowrap; }
+  .z sub { font-size: .7em; }
+
+  /* Moduswahl / Anmeldung */
+  .mode-card { background: white; border: 1px solid var(--gray-border); border-radius: var(--radius); padding: 1rem 1.3rem; margin-bottom: .75rem; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+  .mode-card:hover { border-color: var(--blue-mid); box-shadow: 0 2px 12px rgba(24,95,165,.12); }
+  .mode-card h3 { font-size: 15px; font-weight: 600; color: var(--blue-dark); margin-bottom: .25rem; }
+  .mode-card p { font-size: 13.5px; color: var(--gray-text); }
+  .auth-card { display: none; background: white; border: 1px solid var(--gray-border); border-radius: var(--radius); padding: 1.2rem 1.3rem; margin-bottom: 1.25rem; }
+  .auth-card h2 { font-size: 15px; margin-bottom: .5rem; }
+  .auth-card p { font-size: 13.5px; color: var(--gray-text); margin-bottom: .8rem; }
+  .input-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: .5rem; }
+  .input-row input { flex: 1; min-width: 200px; border: 1px solid var(--gray-border); border-radius: 8px; padding: 9px 12px; font: inherit; font-size: 14px; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--blue-mid); }
+  #auth-status { font-size: 13px; color: var(--gray-text); min-height: 1.3em; margin-bottom: .5rem; }
+  .btn { padding: 8px 15px; border-radius: 8px; border: none; font: inherit; font-size: 14px; cursor: pointer; }
+  .btn-primary { background: var(--blue-mid); color: white; }
+  .btn-primary:hover { background: var(--blue-dark); }
+  .btn-secondary { background: white; border: 1px solid var(--gray-border); color: var(--text-main); }
+  .btn-secondary:hover { background: #f9f8f5; }
+  .user-bar { display: none; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13.5px; margin-bottom: 1rem; }
+  .email-tag { background: var(--blue-light); color: var(--blue-dark); padding: 3px 10px; border-radius: 20px; font-weight: 500; }
+  .anon-hint { display: none; background: #fef9c3; border: 1px solid #fde047; border-radius: var(--radius); padding: .7rem 1rem; font-size: 13.5px; color: #713f12; margin-bottom: 1rem; }
+
+  /* Fortschritt und Inhaltsverzeichnis */
+  #inhalt { display: none; }
+  .fortschritt { position: sticky; top: 0; z-index: 5; background: #f5f3ef; padding: .6rem 0 .7rem; margin-bottom: .5rem; }
+  .fortschritt-zeile { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; font-size: 13.5px; margin-bottom: .35rem; }
+  .balken { height: 8px; background: #e7e5df; border-radius: 4px; overflow: hidden; }
+  #balken { height: 100%; width: 0; background: var(--green-mid); transition: width .3s; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #d1d5db; margin-right: 6px; }
+  .dot.saved { background: var(--green-mid); }
+  .inhaltsverzeichnis { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0 1.4rem; }
+  .inhaltsverzeichnis a { font-size: 12.5px; text-decoration: none; color: var(--blue-dark); background: white; border: 1px solid var(--blue-border); border-radius: 20px; padding: 2px 11px; }
+  .inhaltsverzeichnis a:hover { background: var(--blue-light); }
+  .inhaltsverzeichnis a .zaehler { color: var(--gray-text); margin-left: .3em; }
+
+  /* Kontexte */
+  .kontext { margin: 2.2rem 0 1rem; }
+  .kontext > h2 { font-family: 'Source Serif 4', serif; font-size: 1.45rem; font-weight: 600; border-bottom: 1px solid var(--gray-border); padding-bottom: .3rem; margin-bottom: .7rem; scroll-margin-top: 70px; }
+  .kontext > h2 .knr { color: var(--amber-mid); margin-right: .4em; }
+  .kontext-text { background: var(--amber-light); border-left: 3px solid var(--amber-mid); border-radius: 0 8px 8px 0; padding: .8rem 1.1rem; font-size: 15px; margin-bottom: 1rem; }
+  .kontext-text > * + * { margin-top: .5rem; }
+  .kontext-text ul { padding-left: 1.3rem; }
+  .kontext-text li + li { margin-top: .15rem; }
+  details.mehr { background: white; border: 1px solid var(--gray-border); border-radius: 8px; padding: .45rem .8rem; font-size: 14.5px; }
+  details.mehr summary { cursor: pointer; font-weight: 500; color: var(--blue-dark); }
+  details.mehr[open] summary { margin-bottom: .5rem; }
+  details.mehr > * + * { margin-top: .5rem; }
+
+  table.tab { border-collapse: collapse; font-size: 14px; background: white; }
+  table.tab th, table.tab td { border: 1px solid var(--gray-border); padding: .3rem .55rem; text-align: left; vertical-align: top; }
+  table.tab th { background: #f1efe9; font-weight: 600; }
+  .tab-wrap { overflow-x: auto; max-width: 100%; }
+  table.tab code { white-space: nowrap; }
+  table.ascii { font-family: 'Source Code Pro', monospace; font-size: 14px; text-align: center; }
+  table.ascii th, table.ascii td { text-align: center; padding: .2rem .4rem; min-width: 2.1em; }
+  table.ascii td.steuer { color: var(--gray-text); font-size: 11px; }
+  table.pc td:first-child, table.pc th:first-child { text-align: right; color: var(--gray-text); }
+  table.pc td { font-family: 'Source Code Pro', monospace; }
+
+  .swatch { display: inline-block; width: 1.4em; height: 1em; border: 1px solid #888; border-radius: 3px; vertical-align: -.12em; margin: 0 .2em; }
+
+  /* Aufgaben */
+  .aufgabe { background: white; border: 1px solid var(--gray-border); border-radius: var(--radius); padding: 1rem 1.2rem 1.1rem; margin-bottom: .9rem; scroll-margin-top: 70px; }
+  .aufgabe.alles-richtig { border-color: var(--green-border); box-shadow: inset 4px 0 0 var(--green-mid); }
+  .aufgabe-kopf { display: flex; align-items: baseline; flex-wrap: wrap; gap: .5rem; margin-bottom: .45rem; }
+  .aufgabe-nr { font-weight: 600; color: var(--blue-dark); white-space: nowrap; }
+  .chip { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--gray-text); border: 1px solid var(--gray-border); border-radius: 4px; padding: 0 .4em; white-space: nowrap; }
+  .chip.stufe { color: var(--amber-mid); border-color: #f3d39b; background: #fffaf0; letter-spacing: .02em; }
+  .aufgabe-status { margin-left: auto; color: var(--green-mid); font-weight: 600; }
+  .aufgabe-text { font-size: 15px; }
+  .aufgabe-text > * + * { margin-top: .45rem; }
+  .aufgabe-text ul, .aufgabe-text ol { padding-left: 1.3rem; }
+  .hinweis-mc { font-size: 12.5px; color: var(--gray-text); margin: .35rem 0 .3rem; }
+
+  .mc-opt { border: 1px solid #e4e1d8; background: #fcfbf8; border-radius: 8px; padding: .45rem .7rem; margin-top: .4rem; font-size: 14.5px; }
+  .mc-opt label { display: flex; gap: .6rem; align-items: flex-start; cursor: pointer; }
+  .mc-opt input { margin-top: .32rem; flex-shrink: 0; width: 16px; height: 16px; accent-color: var(--blue-mid); }
+  .mc-opt .inh { flex: 1; min-width: 0; }
+  .mc-opt .code { margin: .1rem 0; }
+  .mc-erkl { display: none; font-size: 13.5px; color: #3d3c39; margin: .3rem 0 0 1.6rem; }
+  .geprueft .mc-erkl { display: block; }
+  .mc-opt.ok { border-color: var(--green-border); background: var(--green-light); }
+  .mc-opt.falsch { border-color: var(--red-border); background: var(--red-light); }
+  .mc-opt.fehlt { border-color: var(--orange-border); background: var(--orange-light); }
+  .mc-opt.ok .mc-erkl::before { content: '✓ '; color: var(--green-mid); font-weight: 700; }
+  .mc-opt.falsch .mc-erkl::before { content: '✗ Falsch angekreuzt: '; color: var(--red-mid); font-weight: 600; }
+  .mc-opt.fehlt .mc-erkl::before { content: '! Das ist richtig: '; color: var(--orange-mid); font-weight: 600; }
+  .mc-opt:not(.ok):not(.falsch):not(.fehlt) .mc-erkl::before { content: '✓ Richtig nicht angekreuzt: '; color: var(--gray-text); font-weight: 600; }
+
+  .felder { display: grid; grid-template-columns: fit-content(55%) minmax(0, 1fr); gap: .45rem .7rem; align-items: center; margin-top: .6rem; }
+  .felder .lbl { font-size: 15px; }
+  .feld { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; min-width: 0; }
+  .feld input[type=text] { border: 1px solid var(--gray-border); border-radius: 8px; padding: 6px 10px; font-family: 'Source Code Pro', monospace; font-size: 15px; min-width: 0; width: 100%; max-width: var(--w, 14rem); }
+  .feld select { border: 1px solid var(--gray-border); border-radius: 8px; padding: 6px 8px; font: inherit; font-size: 14.5px; background: white; max-width: 100%; }
+  .feld .nach { font-size: 15px; }
+  .feld .rueck { font-weight: 700; min-width: 1em; }
+  .feld .rueck.ok { color: var(--green-mid); } .feld .rueck.falsch { color: var(--red-mid); }
+  .feld .vorschau-farbe { width: 2.2rem; height: 1.6rem; border: 1px solid #999; border-radius: 4px; background: repeating-linear-gradient(45deg, #eee 0 4px, #fff 4px 8px); flex-shrink: 0; }
+  .feld .tipp { flex-basis: 100%; font-size: 13.5px; color: var(--red-mid); }
+  .feld .tipp:empty { display: none; }
+
+  .aktionen { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .75rem; align-items: center; }
+  .rueckmeldung { margin-top: .6rem; font-size: 14px; border-radius: 8px; padding: .5rem .8rem; display: none; }
+  .rueckmeldung > * + * { margin-top: .35rem; }
+  .rueckmeldung.ok { display: block; background: var(--green-light); border: 1px solid var(--green-border); color: var(--green-dark); }
+  .rueckmeldung.falsch { display: block; background: var(--red-light); border: 1px solid var(--red-border); color: #7f1d1d; }
+  .rueckmeldung.info { display: block; background: var(--orange-light); border: 1px solid var(--orange-border); color: #7c2d12; }
+  .rueckmeldung table.tab { margin-top: .3rem; font-size: 13.5px; color: var(--text-main); }
+  .loesungsweg { display: none; margin-top: .6rem; background: var(--blue-light); border: 1px solid var(--blue-border); border-radius: 8px; padding: .6rem .9rem; font-size: 14.5px; }
+  .loesungsweg.offen { display: block; }
+  .loesungsweg > * + * { margin-top: .4rem; }
+  .loesungsweg .titel { font-weight: 600; color: var(--blue-dark); font-size: 13px; }
+  .btn-loesung { display: none; }
+  .geprueft .btn-loesung { display: inline-block; }
+
+  /* Java-Code in BlueJ-Farben */
+  .code { position: relative; background: var(--code-bg); border: 1px solid var(--code-border); border-radius: 6px; max-width: 100%; }
+  .code pre { font-family: 'Source Code Pro', monospace; font-size: 13.5px; line-height: 1.5; padding: .55rem .9rem; overflow-x: auto; color: #000; tab-size: 4; }
+  .kopieren { position: absolute; top: 6px; right: 6px; font: inherit; font-size: 12.5px; padding: 3px 9px; border-radius: 6px; border: 1px solid var(--code-border); background: white; color: var(--blue-dark); cursor: pointer; }
+  .kopieren:hover { background: var(--blue-light); }
+  .kopieren.ok { background: var(--green-light); color: var(--green-mid); border-color: #86efac; }
+  .j-mod { color: #660033; font-weight: 500; } .j-dekl { color: #CC0000; } .j-lit { color: #006699; }
+  .j-str { color: #006600; } .j-kom { color: #999999; } .j-doc { color: #000099; }
+  .lueckencode pre { white-space: pre; }
+  .lueckencode input { font: inherit; font-size: 13px; padding: 0 .25rem; margin: 0 1px; border: 1px solid #8fb3d9; border-bottom: 2px solid var(--blue-mid); border-radius: 3px; background: #fff; color: #000; min-width: 3ch; }
+  .lueckencode input:focus { outline: 2px solid var(--blue-light); border-color: var(--blue-mid); }
+  .zn { color: #9aa5b1; user-select: none; display: inline-block; width: 2.2em; text-align: right; margin-right: 1em; }
+  .uml { display: inline-block; border: 1.5px solid #222; background: white; font-family: 'Source Code Pro', monospace; font-size: 13.5px; }
+  .uml > div { padding: .25rem .7rem; }
+  .uml > div + div { border-top: 1.5px solid #222; }
+  .uml .name { text-align: center; font-weight: 600; }
+
+  /* Code-Eingabe */
+  .editor { border: 1px solid var(--code-border); border-radius: 6px; background: var(--code-bg); margin-top: .6rem; overflow: hidden; }
+  .editor pre.fest { font-family: 'Source Code Pro', monospace; font-size: 14px; line-height: 1.5; padding: .35rem .9rem .35rem 3.7rem; background: #e9eff7; color: #000; overflow-x: auto; white-space: pre; }
+  .editor .zeilen { display: flex; align-items: stretch; background: white; }
+  .editor .nummern { font-family: 'Source Code Pro', monospace; font-size: 14px; line-height: 1.5; padding: .45rem .5rem; color: #9aa5b1; text-align: right; min-width: 2.8rem; background: #f6f8fb; border-right: 1px solid #dde5ef; user-select: none; white-space: pre; overflow: hidden; }
+  .editor textarea { flex: 1; min-width: 0; border: none; resize: none; font-family: 'Source Code Pro', monospace; font-size: 14px; line-height: 1.5; padding: .45rem .7rem; tab-size: 4; white-space: pre; overflow-x: auto; overflow-y: hidden; background: white; color: #000; min-height: 4.6em; }
+  .editor textarea:focus { outline: 2px solid var(--blue-border); outline-offset: -2px; }
+  .uebersetzer { margin-top: .45rem; font-size: 13.5px; padding: .35rem .7rem; border-radius: 6px; border: 1px dashed var(--gray-border); background: var(--gray-bg); color: var(--gray-text); min-height: 2.1em; }
+  .uebersetzer.ok { border-color: var(--green-border); background: var(--green-light); color: var(--green-dark); }
+  .uebersetzer.fehler { border-color: var(--orange-border); background: var(--orange-light); color: #7c2d12; }
+  .uebersetzer .hilfe { display: block; margin-top: .15rem; color: #5b4636; }
+  .pc-editor textarea { min-height: 10em; }
+  .ausprobieren { margin-top: .6rem; }
+  .ausprobieren .regs { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; font-size: 14px; }
+  .ausprobieren .regs input { width: 3.6rem; border: 1px solid var(--gray-border); border-radius: 6px; padding: 3px 6px; font-family: 'Source Code Pro', monospace; }
+  .spur { margin-top: .5rem; max-height: 22rem; overflow: auto; }
+  .spur table.tab { font-size: 13px; }
+  .spur td { font-family: 'Source Code Pro', monospace; text-align: right; }
+
+  /* Java-Kontext: Klasse links, Aufgaben rechts */
+  .mit-klasse { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1.4rem; align-items: start; }
+  .klasse-panel { position: sticky; top: 4.4rem; max-height: calc(100vh - 5.2rem); overflow: auto; background: white; border: 1px solid var(--gray-border); border-radius: var(--radius); padding: .8rem .9rem; }
+  .klasse-titel { font-family: 'Source Serif 4', serif; font-weight: 600; font-size: 1.05rem; margin-bottom: .5rem; }
+  .klasse-panel .code pre { font-size: 13px; }
+
+  .abschluss { background: white; border: 1px solid var(--gray-border); border-radius: var(--radius); padding: 1rem 1.3rem; margin-top: 2rem; font-size: 14.5px; }
+  .abschluss ul { padding-left: 1.3rem; margin-top: .4rem; }
+  .site-footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--gray-border); font-size: 12px; color: var(--gray-text); display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+
+  @media (max-width: 950px) {
+    .mit-klasse { grid-template-columns: minmax(0, 1fr); }
+    .klasse-panel { position: static; max-height: 26rem; }
+  }
+  @media (max-width: 600px) {
+    .page { padding: 1.5rem 1rem 3rem; }
+    .header h1 { font-size: 1.6rem; }
+    .felder { grid-template-columns: minmax(0, 1fr); gap: .15rem; }
+    .felder .lbl { margin-top: .4rem; }
+    .aufgabe { padding: .9rem .85rem 1rem; }
+    code { white-space: normal; overflow-wrap: anywhere; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <a href="../klausurvorbereitung_informatik.html" class="back-link">‹ Klausurvorbereitung</a>
+
+  <div class="header">
+    <div class="kurs">Informatik · Jahrgangsstufe EF · Klausurvorbereitung</div>
+    <h1>Übung zur 1. Klausur</h1>
+    <div class="sub">Theoretische Grundlagen (Papiercomputer, Zahlensysteme, ASCII, IP-Adressen, Farbcodes) und erste Programme in Java (Klassen, Objekte, Methoden mit Parametern und Rückgabewert).</div>
+  </div>
+
+  <div class="intro">
+    <p>Die Aufgaben sind nach Themen geordnet. Jedes Thema beginnt mit einem kurzen Infotext. Innerhalb eines Themas werden die Aufgaben schwieriger:</p>
+    <div class="stufen">
+      <span><span class="chip stufe">★ Grundlagen</span> Wissen und einfache Umrechnungen</span>
+      <span><span class="chip stufe">★★ Anwenden</span> wie die meisten Klausuraufgaben</span>
+      <span><span class="chip stufe">★★★ Vertiefen</span> für eine gute Note</span>
+    </div>
+    <ul style="margin-top:.7rem">
+      <li><b>Ankreuzen:</b> Es können eine, mehrere oder alle Antworten richtig sein. Lies nach dem Prüfen alle Erklärungen.</li>
+      <li><b>Eingeben:</b> Rechne auf Papier, ohne Taschenrechner, und tippe dann dein Ergebnis ein.</li>
+      <li><b>Lücken füllen:</b> Ergänze den Java-Code in den Eingabefeldern. Geprüft wird wie beim Programmieren: Jede Ergänzung, die das Richtige bewirkt, zählt.</li>
+      <li><b>Programmieren:</b> Dein Java-Code wird wie in BlueJ übersetzt und dann an vielen verschiedenen Objekten getestet. Jede richtige Lösung zählt, egal wie du sie schreibst.</li>
+    </ul>
+  </div>
+
+  <!-- ══ Moduswahl ══ -->
+  <div id="mode-select">
+    <div class="mode-card" onclick="selectMode('saved')">
+      <h3>🔐 Mit Anmeldung – Zwischenstand speichern</h3>
+      <p>Melde dich mit deiner Schul-E-Mail-Adresse an. Deine Eingaben werden automatisch gespeichert, und du kannst später weiterarbeiten.</p>
+    </div>
+    <div class="mode-card" onclick="selectMode('anon')">
+      <h3>👤 Ohne Anmeldung – nicht gespeichert</h3>
+      <p>Bearbeite die Aufgaben direkt. Deine Eingaben gehen beim Schließen der Seite verloren.</p>
+    </div>
+  </div>
+
+  <div class="auth-card" id="auth-card">
+    <h2>Anmelden</h2>
+    <p>Gib deine Schul-E-Mail-Adresse und dein Passwort ein.</p>
+    <div class="input-row">
+      <input type="email" id="email-input" placeholder="vorname.nachname@pkg-online.de" autocomplete="username">
+      <input type="password" id="password-input" placeholder="Passwort" autocomplete="current-password" onkeydown="if(event.key==='Enter') login()">
+      <button class="btn btn-primary" onclick="login()">Anmelden</button>
+    </div>
+    <div id="auth-status"></div>
+    <button class="btn btn-secondary" onclick="location.reload()">‹ Zurück zur Auswahl</button>
+  </div>
+
+  <div class="user-bar" id="user-bar">
+    <span>Angemeldet als</span>
+    <span class="email-tag" id="user-email"></span>
+    <button class="btn btn-secondary" onclick="logout()">Abmelden</button>
+  </div>
+
+  <div class="anon-hint" id="anon-hint">
+    ℹ️ Du arbeitest ohne Anmeldung. Deine Eingaben werden <strong>nicht gespeichert</strong>.
+  </div>
+
+  <!-- ══ Inhalt ══ -->
+  <div id="inhalt">
+    <div class="fortschritt">
+      <div class="fortschritt-zeile">
+        <span id="fortschritt-text">0 Aufgaben richtig</span>
+        <span><span class="dot" id="dot"></span><span id="save-text">Noch nicht gespeichert.</span></span>
+      </div>
+      <div class="balken"><div id="balken"></div></div>
+    </div>
+    <nav class="inhaltsverzeichnis" id="inhaltsverzeichnis"></nav>
+    <div id="aufgaben"></div>
+    <div class="abschluss">
+      <b>Zum Schluss: Kannst du das auch auf Papier?</b>
+      <ul>
+        <li>ein kurzes Programm für den Papiercomputer schreiben und mit einer Tabelle (Programmzähler, Register) testen,</li>
+        <li>zwischen Dezimal-, Binär- und Hexadezimalsystem umrechnen und den Rechenweg aufschreiben,</li>
+        <li>Zeichen mit einer ASCII-Tabelle codieren und decodieren,</li>
+        <li>IP-Adressen und Subnetzmasken umrechnen und die Netzadresse mit UND bestimmen,</li>
+        <li>Farbcodes zwischen <code>#RRGGBB</code> und Rot-, Grün-, Blauanteil umrechnen,</li>
+        <li>eine Methode nach einer Zeile im Klassendiagramm vollständig in Java aufschreiben, ohne dass BlueJ dir hilft?</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <span>Informatik · Klausurvorbereitung · Interaktive Lernmaterialien</span>
+    <span>Gehostet auf GitHub Pages</span>
+  </footer>
+</div>
+
+<script>
+// ════════════════════════════════════════════════════════════════════
+//  JAVA-MINI: übersetzt und führt einen kleinen Teil von Java aus
+//  (Attribute, Konstruktor, Methoden mit Parametern und Rückgabewert,
+//  Zuweisungen, Rechenausdrücke, Textverkettung, Methodenaufrufe,
+//  System.out.println). Fehlermeldungen wie in BlueJ (javac, deutsch).
+//  Bewertung: Die Methode wird an vielen Objektzuständen mit der
+//  Musterlösung verglichen (Rückgabewert, Attributwerte, Konsole).
+// ════════════════════════════════════════════════════════════════════
+const JM = (() => {
+  class JFehler extends Error {
+    constructor(msg, zeile, hilfe) { super(msg); this.zeile = zeile; this.hilfe = hilfe || ''; }
+  }
+  class JLaufzeit extends Error {}
+
+  const BEKANNTE_TYPEN = new Set(['int', 'String', 'boolean', 'double', 'char', 'void']);
+  const VERBOTEN = new Set(['if', 'else', 'while', 'for', 'do', 'switch']);
+
+  // ── Zerlegen in Bausteine ─────────────────────────────────────
+  function zerlege(src, startZeile) {
+    const out = []; let i = 0, z = startZeile || 1;
+    const OPS2 = ['++', '--', '+=', '-=', '*=', '/=', '%=', '==', '!=', '<=', '>=', '&&', '||'];
+    while (i < src.length) {
+      const c = src[i];
+      if (c === '\n') { z++; i++; continue; }
+      if (/\s/.test(c)) { i++; continue; }
+      if (src.startsWith('//', i)) { while (i < src.length && src[i] !== '\n') i++; continue; }
+      if (src.startsWith('/*', i)) {
+        const e = src.indexOf('*/', i + 2);
+        if (e < 0) throw new JFehler('Kommentar wird nicht geschlossen', z, 'Ein Kommentar mit /* muss mit */ enden.');
+        for (let k = i; k < e; k++) if (src[k] === '\n') z++;
+        i = e + 2; continue;
+      }
+      if (c === '"') {
+        let j = i + 1, s = '';
+        while (j < src.length && src[j] !== '"' && src[j] !== '\n') {
+          if (src[j] === '\\' && j + 1 < src.length) { const n = src[j + 1]; s += n === 'n' ? '\n' : n === 't' ? '\t' : n; j += 2; }
+          else s += src[j++];
+        }
+        if (src[j] !== '"') throw new JFehler('Nicht geschlossenes Zeichenfolgenliteral', z, 'Ein Text beginnt und endet mit einem geraden Anführungszeichen ".');
+        out.push({ t: 'str', v: s, z }); i = j + 1; continue;
+      }
+      if (c === "'") {
+        let j = i + 1;
+        while (j < src.length && src[j] !== "'" && src[j] !== '\n') j++;
+        if (src[j] !== "'" || j - i - 1 !== 1) throw new JFehler('Nicht geschlossenes Zeichenliteral', z, 'Texte (String) stehen in doppelten Anführungszeichen: "Text".');
+        out.push({ t: 'char', v: src[i + 1], z }); i = j + 1; continue;
+      }
+      if (/[0-9]/.test(c)) {
+        let j = i; while (j < src.length && /[0-9]/.test(src[j])) j++;
+        if (src[j] === '.' && /[0-9]/.test(src[j + 1] || '')) {
+          let k = j + 1; while (/[0-9]/.test(src[k] || '')) k++;
+          out.push({ t: 'dbl', v: src.slice(i, k), z }); i = k; continue;
+        }
+        if (src[j] === ',' && /[0-9]/.test(src[j + 1] || '') && false) { /* Komma ist in Java ein Trennzeichen */ }
+        out.push({ t: 'num', v: src.slice(i, j), z }); i = j; continue;
+      }
+      if (/[A-Za-z_$äöüÄÖÜß]/.test(c)) {
+        let j = i; while (j < src.length && /[\w$äöüÄÖÜß]/.test(src[j])) j++;
+        out.push({ t: 'id', v: src.slice(i, j), z }); i = j; continue;
+      }
+      const o2 = src.substr(i, 2);
+      if (OPS2.includes(o2)) { out.push({ t: 'op', v: o2, z }); i += 2; continue; }
+      if ('+-*/%=<>!(){};,.:'.includes(c)) { out.push({ t: 'op', v: c, z }); i++; continue; }
+      if ('“”„«»'.includes(c)) throw new JFehler('Ungültiges Zeichen: ' + c, z, 'In Java nur gerade Anführungszeichen " verwenden (Umschalt + 2).');
+      if (c === '−' || c === '–') throw new JFehler('Ungültiges Zeichen: ' + c, z, 'Als Minuszeichen den Bindestrich - verwenden.');
+      if (c === '·' || c === '×') throw new JFehler('Ungültiges Zeichen: ' + c, z, 'Mal heißt in Java *.');
+      if (c === ':') { out.push({ t: 'op', v: c, z }); i++; continue; }
+      throw new JFehler('Ungültiges Zeichen: ' + c, z);
+    }
+    out.push({ t: 'eof', v: '(Ende)', z });
+    return out;
+  }
+
+  // ── Parser ────────────────────────────────────────────────────
+  class Parser {
+    constructor(tok) { this.tok = tok; this.p = 0; }
+    get a() { return this.tok[this.p]; }
+    sieh(k) { return this.tok[this.p + (k || 0)]; }
+    weiter() { return this.tok[this.p++]; }
+    ist(v) { return this.a.t !== 'str' && this.a.t !== 'char' && this.a.v === v; }
+    vorher() { return this.tok[Math.max(0, this.p - 1)]; }
+    erwarte(v, hilfe) {
+      if (this.ist(v)) return this.weiter();
+      // Java meldet ein fehlendes ';' oder ')' in der Zeile des vorherigen Bausteins
+      const z = (v === ';' || v === ')') ? this.vorher().z : this.a.z;
+      throw new JFehler(`'${v}' erwartet`, z, hilfe);
+    }
+    name(was) {
+      if (this.a.t === 'id') return this.weiter();
+      throw new JFehler('<ID> erwartet', this.a.z, was ? `Hier muss ${was} stehen.` : '');
+    }
+    typ() {
+      const t = this.a;
+      if (t.t !== 'id') throw new JFehler('<ID> erwartet', t.z);
+      this.weiter();
+      if (!BEKANNTE_TYPEN.has(t.v)) {
+        const vorschlag = { string: 'String', Int: 'int', Integer: 'int', Boolean: 'boolean', Void: 'void', bool: 'boolean' }[t.v];
+        throw new JFehler('Symbol nicht gefunden: Klasse ' + t.v, t.z,
+          vorschlag ? `Meinst du ${vorschlag}? Java unterscheidet Groß- und Kleinschreibung.` : 'Bekannte Datentypen: int, boolean, String (mit großem S).');
+      }
+      return t.v;
+    }
+    modifikatoren() { const m = []; while (this.ist('public') || this.ist('private') || this.ist('static') || this.ist('final')) m.push(this.weiter().v); return m; }
+
+    klasse() {
+      this.modifikatoren();
+      this.erwarte('class');
+      const name = this.name('der Name der Klasse').v;
+      this.erwarte('{');
+      const k = { name, attribute: {}, attrReihe: [], methoden: {}, konstruktor: null };
+      while (!this.ist('}')) {
+        if (this.a.t === 'eof') throw new JFehler("'}' fehlt am Ende der Klasse", this.a.z);
+        const mods = this.modifikatoren();
+        if (this.a.t === 'id' && this.a.v === name && this.sieh(1).v === '(') {
+          const z = this.weiter().z;
+          k.konstruktor = { name, ret: null, params: this.parameter(), rumpf: this.block(), zeile: z };
+          continue;
+        }
+        const m = this.methodeOderAttribut(mods, name);
+        if (m.art === 'attr') { k.attribute[m.name] = { typ: m.typ, zeile: m.zeile, init: m.init }; k.attrReihe.push(m.name); }
+        else k.methoden[m.name] = m;
+      }
+      this.weiter();
+      return k;
+    }
+
+    methodeOderAttribut(mods, klassenname) {
+      if (this.a.t === 'id' && this.sieh(1).v === '(') {
+        throw new JFehler('Ungültige Methodendeklaration. Rückgabetyp erforderlich', this.a.z,
+          'Vor dem Methodennamen steht in Java der Datentyp des Rückgabewerts oder void, z. B. public int berechne…(). Die Schreibweise „… : int“ gehört ins Klassendiagramm.');
+      }
+      const zeile = this.a.z;
+      const typ = this.typ();
+      const name = this.name('ein Name').v;
+      if (this.ist('(')) {
+        const params = this.parameter();
+        if (this.ist(':')) throw new JFehler("'{' erwartet", this.a.z, 'Der Datentyp des Rückgabewerts steht in Java vor dem Methodennamen, nicht dahinter wie im Klassendiagramm.');
+        return { art: 'methode', name, ret: typ, params, rumpf: this.block(), zeile };
+      }
+      let init = null;
+      if (this.ist('=')) { this.weiter(); init = this.ausdruck(); }
+      this.erwarte(';');
+      if (typ === 'void') throw new JFehler("'(' erwartet", zeile);
+      return { art: 'attr', typ, name, zeile, init };
+    }
+
+    parameter() {
+      this.erwarte('(');
+      const ps = [];
+      if (!this.ist(')')) {
+        do {
+          if (this.a.t === 'id' && this.sieh(1).v === ':') {
+            throw new JFehler('<ID> erwartet', this.a.z, 'In Java steht der Datentyp vor dem Parameternamen, z. B. (int pAnzahl). Die Schreibweise „pAnzahl : int“ gehört ins Klassendiagramm.');
+          }
+          if (this.a.t === 'id' && (this.sieh(1).v === ',' || this.sieh(1).v === ')') && !BEKANNTE_TYPEN.has(this.a.v)) {
+            throw new JFehler('<ID> erwartet', this.a.z, 'Beim Parameter fehlt der Datentyp, z. B. (int pAnzahl).');
+          }
+          const z = this.a.z;
+          const typ = this.typ();
+          if (typ === 'void') throw new JFehler("Typ 'void' hier nicht zulässig", z);
+          const n = this.name('der Name des Parameters').v;
+          if (ps.some(p => p.name === n)) throw new JFehler(`Variable ${n} ist bereits definiert`, z);
+          ps.push({ typ, name: n });
+        } while (this.ist(',') && this.weiter());
+      }
+      this.erwarte(')', 'Die Parameterliste wird mit ) geschlossen.');
+      return ps;
+    }
+
+    block() {
+      this.erwarte('{', 'Der Rumpf einer Methode steht in geschweiften Klammern { … }.');
+      const anw = [];
+      while (!this.ist('}')) {
+        if (this.a.t === 'eof') throw new JFehler("'}' fehlt", this.a.z, 'Zu jeder öffnenden geschweiften Klammer { gehört eine schließende }.');
+        anw.push(this.anweisung());
+      }
+      const ende = this.weiter();
+      anw.endeZeile = ende.z;
+      return anw;
+    }
+
+    anweisung() {
+      const t = this.a, z = t.z;
+      if (t.t === 'id' && VERBOTEN.has(t.v)) throw new JFehler(`${t.v} wird in dieser Übung nicht gebraucht`, z, 'Bedingte Anweisungen und Schleifen kommen erst nach der Klausur dran. Die Aufgabe lässt sich ohne sie lösen.');
+      if (this.ist('{')) throw new JFehler('Unerwartete {', z, 'Innerhalb des Methodenrumpfs brauchst du hier keine weiteren geschweiften Klammern.');
+      if (this.ist(';')) { this.weiter(); return { k: 'leer', z }; }
+      if (this.ist('public') || this.ist('private')) throw new JFehler('Ungültiger Ausdrucksbeginn', z, 'Hier beginnt eine neue Methode, obwohl die vorige noch nicht mit } geschlossen ist – oder es ist eine } zu viel bzw. zu wenig.');
+      if (this.ist('return')) {
+        this.weiter();
+        if (this.ist(';')) { this.weiter(); return { k: 'return', wert: null, z }; }
+        const w = this.ausdruck();
+        this.erwarte(';', 'Jede Anweisung endet mit einem Semikolon ;');
+        return { k: 'return', wert: w, z };
+      }
+      if (t.t === 'id' && BEKANNTE_TYPEN.has(t.v) && t.v !== 'void' && this.sieh(1).t === 'id') {
+        const typ = this.weiter().v; const n = this.weiter().v;
+        let init = null;
+        if (this.ist('=')) { this.weiter(); init = this.ausdruck(); }
+        this.erwarte(';', 'Jede Anweisung endet mit einem Semikolon ;');
+        return { k: 'lokal', typ, n, init, z };
+      }
+      if (t.t === 'id' && this.sieh(1).t === 'id' && !['this', 'System', 'return', 'new'].includes(t.v)) this.typ();
+      const a = this.ausdruck();
+      if (!['assign', 'inc', 'call', 'print'].includes(a.k)) {
+        if (!this.ist(';') && this.a.t !== 'eof' && !this.ist('}')) this.erwarte(';', 'Jede Anweisung endet mit einem Semikolon ;');
+        throw new JFehler('Keine Anweisung', z, a.k === 'bin' || a.k === 'un'
+          ? 'Hier wird etwas ausgerechnet, aber das Ergebnis wird weder gespeichert (=) noch zurückgegeben (return).'
+          : 'Diese Zeile bewirkt nichts. Eine Anweisung ist z. B. eine Zuweisung, ein Methodenaufruf oder return.');
+      }
+      this.erwarte(';', 'Jede Anweisung endet mit einem Semikolon ;');
+      return { k: 'ausdruck', a, z };
+    }
+
+    ausdruck() { return this.zuweisung(); }
+    zuweisung() {
+      const links = this.oder();
+      if (['=', '+=', '-=', '*=', '/=', '%='].some(o => this.ist(o))) {
+        const op = this.weiter(); const rechts = this.zuweisung();
+        if (links.k !== 'attr' && links.k !== 'var') throw new JFehler('Unerwarteter Typ – erforderlich: Variable', op.z, 'Links vom = muss ein Attribut oder eine Variable stehen, in der das Ergebnis gespeichert wird.');
+        return { k: 'assign', op: op.v, ziel: links, wert: rechts, z: op.z };
+      }
+      return links;
+    }
+    links(nx, ops) {
+      let a = nx();
+      while (this.a.t === 'op' && ops.includes(this.a.v)) { const o = this.weiter(); a = { k: 'bin', op: o.v, a, b: nx(), z: o.z }; }
+      return a;
+    }
+    oder() { return this.links(() => this.und(), ['||']); }
+    und() { return this.links(() => this.gleich(), ['&&']); }
+    gleich() { return this.links(() => this.vergleich(), ['==', '!=']); }
+    vergleich() { return this.links(() => this.summe(), ['<', '>', '<=', '>=']); }
+    summe() { return this.links(() => this.produkt(), ['+', '-']); }
+    produkt() { return this.links(() => this.unaer(), ['*', '/', '%']); }
+    unaer() {
+      if (this.ist('-') || this.ist('!') || this.ist('+')) { const o = this.weiter(); return { k: 'un', op: o.v, a: this.unaer(), z: o.z }; }
+      if (this.ist('++') || this.ist('--')) { const o = this.weiter(); const z = this.unaer(); return { k: 'inc', op: o.v, ziel: z, z: o.z }; }
+      const p = this.primaer();
+      if (this.ist('++') || this.ist('--')) { const o = this.weiter(); return { k: 'inc', op: o.v, ziel: p, z: o.z }; }
+      return p;
+    }
+    argumente() {
+      this.erwarte('(');
+      const args = [];
+      if (!this.ist(')')) { do { args.push(this.ausdruck()); } while (this.ist(',') && this.weiter()); }
+      this.erwarte(')', 'Die Klammer nach dem Methodenaufruf muss geschlossen werden.');
+      return args;
+    }
+    primaer() {
+      const t = this.a, z = t.z;
+      if (t.t === 'num') { this.weiter(); return { k: 'lit', typ: 'int', v: t.v, z }; }
+      if (t.t === 'dbl') { this.weiter(); return { k: 'lit', typ: 'double', v: t.v, z }; }
+      if (t.t === 'str') { this.weiter(); return { k: 'lit', typ: 'String', v: t.v, z }; }
+      if (t.t === 'char') { this.weiter(); return { k: 'lit', typ: 'char', v: t.v, z }; }
+      if (this.ist('(')) { this.weiter(); const e = this.ausdruck(); this.erwarte(')', 'Zu jeder öffnenden Klammer ( gehört eine schließende ).'); return { k: 'klammer', a: e, z }; }
+      if (t.t === 'id') {
+        if (t.v === 'true' || t.v === 'false') { this.weiter(); return { k: 'lit', typ: 'boolean', v: t.v, z }; }
+        if (t.v === 'this') {
+          this.weiter();
+          if (!this.ist('.')) throw new JFehler("'.' erwartet", this.a.z, 'Nach this folgt ein Punkt und dann der Name eines Attributs oder einer Methode, z. B. this.preis');
+          this.weiter();
+          const n = this.name('der Name eines Attributs oder einer Methode');
+          if (this.ist('(')) return { k: 'call', n: n.v, args: this.argumente(), z };
+          return { k: 'attr', n: n.v, z };
+        }
+        if (t.v === 'System') {
+          this.weiter(); this.erwarte('.'); const o = this.name();
+          if (o.v !== 'out') throw new JFehler('Symbol nicht gefunden: Variable ' + o.v, o.z, 'Die Ausgabe auf der Konsole heißt System.out.println(…).');
+          this.erwarte('.'); const p = this.name();
+          if (p.v !== 'println' && p.v !== 'print') throw new JFehler('Symbol nicht gefunden: Methode ' + p.v, p.z, 'Die Ausgabe auf der Konsole heißt System.out.println(…).');
+          return { k: 'print', ln: p.v === 'println', args: this.argumente(), z };
+        }
+        if (t.v === 'new') throw new JFehler('new wird hier nicht gebraucht', z, 'Objekte erzeugst du in BlueJ mit der rechten Maustaste. In dieser Aufgabe ist das nicht nötig.');
+        if (['return', 'public', 'private', 'class'].includes(t.v)) throw new JFehler('Ungültiger Ausdrucksbeginn', z);
+        this.weiter();
+        if (this.ist('(')) return { k: 'call', n: t.v, args: this.argumente(), z };
+        if (this.ist('.')) throw new JFehler('Symbol nicht gefunden: Variable ' + t.v, z, 'Meinst du this.…? Mit this. greifst du auf Attribute und Methoden des eigenen Objekts zu.');
+        return { k: 'var', n: t.v, z };
+      }
+      if (t.t === 'eof') throw new JFehler('Unerwartetes Ende der Eingabe', z, 'Die Anweisung ist noch unvollständig.');
+      throw new JFehler('Ungültiger Ausdrucksbeginn', z, t.v === ')' ? 'Hier fehlt etwas vor der schließenden Klammer.' : '');
+    }
+  }
+
+  // ── Typprüfung (wie der Übersetzer) ───────────────────────────
+  const zahlTyp = t => t === 'int' || t === 'double' || t === 'char';
+  function konvertierbar(von, nach) {
+    if (von === nach) return true;
+    if (nach === 'double' && (von === 'int' || von === 'char')) return true;
+    if (nach === 'int' && von === 'char') return true;
+    return false;
+  }
+  function inkompatibel(von, nach, z) {
+    if (von === 'void') return new JFehler(`Inkompatible Typen: void kann nicht in ${nach} konvertiert werden`, z, 'Eine void-Methode liefert keinen Wert, mit dem man weiterarbeiten kann.');
+    if (von === 'double' && nach === 'int') return new JFehler('Inkompatible Typen: Möglicher Verlust bei Konvertierung von double in int', z, 'Eine Kommazahl passt nicht in ein int.');
+    let hilfe = '';
+    if (nach === 'String' && von === 'int') hilfe = 'Eine Zahl ist kein Text. Texte stehen in Anführungszeichen; mit + "" kann man eine Zahl an einen Text hängen.';
+    if (nach === 'int' && von === 'String') hilfe = 'Ein Text ist keine Zahl, auch wenn Ziffern darin stehen. Steht die Zahl in Anführungszeichen?';
+    if (von === 'char') hilfe = 'Texte (String) stehen in doppelten Anführungszeichen: "Text".';
+    return new JFehler(`Inkompatible Typen: ${von} kann nicht in ${nach} konvertiert werden`, z, hilfe);
+  }
+
+  function pruefeKlasse(k) {
+    for (const n of k.attrReihe) { const a = k.attribute[n]; if (a.init) { const t = typVon(a.init, k, null, new Map()); if (!konvertierbar(t, a.typ)) throw inkompatibel(t, a.typ, a.zeile); } }
+    if (k.konstruktor) pruefeMethode(k.konstruktor, k);
+    for (const m of Object.values(k.methoden)) pruefeMethode(m, k);
+  }
+
+  function pruefeMethode(m, k) {
+    const lokal = new Map();       // name → {typ, init}
+    m.params.forEach(p => lokal.set(p.name, { typ: p.typ, init: true, param: true }));
+    m.stil = { ohneThis: new Set() };
+    let beendet = false;
+    for (const s of m.rumpf) {
+      if (beendet) throw new JFehler('Nicht erreichbare Anweisung', s.z, s.k === 'leer' ? 'Hinter return steht ein Semikolon zu viel (;;). Das zweite Semikolon gilt als leere Anweisung, die nie ausgeführt würde.' : 'Nach return ist die Methode beendet. Diese Zeile würde nie ausgeführt.');
+      if (s.k === 'return') {
+        if (m.ret === null || m.ret === 'void') {
+          if (s.wert) throw new JFehler('Inkompatible Typen: Unerwarteter Rückgabewert', s.z, m.ret === 'void' ? 'Die Methode ist als void deklariert und darf nichts zurückgeben. Soll sie einen Wert liefern, muss vor ihrem Namen der Datentyp stehen statt void.' : 'Ein Konstruktor gibt nichts zurück.');
+        } else {
+          if (!s.wert) throw new JFehler('Inkompatible Typen: Rückgabewert fehlt', s.z, 'Hinter return muss der Wert stehen, der zurückgegeben wird.');
+          const t = typVon(s.wert, k, m, lokal);
+          if (!konvertierbar(t, m.ret)) throw inkompatibel(t, m.ret, s.z);
+        }
+        beendet = true;
+      } else if (s.k === 'lokal') {
+        if (lokal.has(s.n)) throw new JFehler(`Variable ${s.n} ist bereits in Methode ${m.name}(${m.params.map(p => p.typ).join(',')}) definiert`, s.z);
+        if (s.init) { const t = typVon(s.init, k, m, lokal); if (!konvertierbar(t, s.typ)) throw inkompatibel(t, s.typ, s.z); }
+        lokal.set(s.n, { typ: s.typ, init: !!s.init });
+      } else if (s.k === 'ausdruck') {
+        typVon(s.a, k, m, lokal, true);
+      }
+    }
+    if (m.ret && m.ret !== 'void' && !beendet) throw new JFehler('Rückgabeanweisung fehlt', m.rumpf.endeZeile, `Die Methode hat den Rückgabetyp ${m.ret}. Sie muss mit return einen Wert zurückgeben. (System.out.println gibt nur etwas auf der Konsole aus.)`);
+  }
+
+  function signatur(m) { return `${m.name}(${m.params.map(p => p.typ).join(',')})`; }
+
+  function typVon(e, k, m, lokal, alsAnweisung) {
+    const t = typ0(e, k, m, lokal, alsAnweisung);
+    e.typ = t;
+    return t;
+  }
+  function typ0(e, k, m, lokal, alsAnweisung) {
+    switch (e.k) {
+      case 'lit':
+        if (e.typ === 'int' && Number(e.v) > 2147483647) throw new JFehler('Ganzzahl zu groß', e.z);
+        return e.typ;
+      case 'klammer': return typVon(e.a, k, m, lokal);
+      case 'attr': {
+        const a = k.attribute[e.n];
+        if (!a) throw new JFehler('Symbol nicht gefunden: Variable ' + e.n, e.z, attrHilfe(e.n, k, m));
+        return a.typ;
+      }
+      case 'var': {
+        if (lokal.has(e.n)) {
+          const v = lokal.get(e.n);
+          if (!v.init) throw new JFehler(`Variable ${e.n} wurde möglicherweise nicht initialisiert`, e.z);
+          e.lokal = true; return v.typ;
+        }
+        if (k.attribute[e.n]) { e.k = 'attr'; if (m) m.stil.ohneThis.add(e.n); return k.attribute[e.n].typ; }
+        throw new JFehler('Symbol nicht gefunden: Variable ' + e.n, e.z, attrHilfe(e.n, k, m));
+      }
+      case 'call': {
+        const z = k.methoden[e.n];
+        if (!z) {
+          const aehnlich = Object.keys(k.methoden).find(n => n.toLowerCase() === e.n.toLowerCase());
+          throw new JFehler(`Symbol nicht gefunden: Methode ${e.n}(…)`, e.z, aehnlich ? `Meinst du ${aehnlich}? Groß- und Kleinschreibung beachten.` : 'Eine Methode mit diesem Namen gibt es in der Klasse nicht.');
+        }
+        const ts = e.args.map(a => typVon(a, k, m, lokal));
+        if (ts.length !== z.params.length || ts.some((t, i) => !konvertierbar(t, z.params[i].typ))) {
+          throw new JFehler(`Methode ${e.n} in Klasse ${k.name} kann nicht auf die angegebenen Typen angewendet werden.`, e.z,
+            `Erforderlich: ${z.params.length ? z.params.map(p => p.typ).join(', ') : 'keine Argumente'} · Gefunden: ${ts.length ? ts.join(', ') : 'keine Argumente'}`);
+        }
+        e.ziel = z;
+        return z.ret;
+      }
+      case 'print': {
+        if (e.args.length > 1) throw new JFehler('Methode println kann nicht auf die angegebenen Typen angewendet werden.', e.z, 'println erwartet genau einen Wert. Mehrere Teile verbindest du mit +.');
+        e.args.forEach(a => { const t = typVon(a, k, m, lokal); if (t === 'void') throw new JFehler("Typ 'void' hier nicht zulässig", a.z); });
+        return 'void';
+      }
+      case 'un': {
+        const t = typVon(e.a, k, m, lokal);
+        if (e.op === '!') { if (t !== 'boolean') throw new JFehler(`Ungültiger Operandentyp ${t} für unären Operator "!"`, e.z); return 'boolean'; }
+        if (!zahlTyp(t)) throw new JFehler(`Ungültiger Operandentyp ${t} für unären Operator "${e.op}"`, e.z);
+        return t === 'char' ? 'int' : t;
+      }
+      case 'inc': {
+        if (e.ziel.k !== 'attr' && e.ziel.k !== 'var') throw new JFehler('Unerwarteter Typ – erforderlich: Variable', e.z);
+        const t = typVon(e.ziel, k, m, lokal);
+        if (t !== 'int' && t !== 'double') throw new JFehler(`Ungültiger Operandentyp ${t} für unären Operator "${e.op}"`, e.z);
+        return t;
+      }
+      case 'bin': {
+        const ta = typVon(e.a, k, m, lokal), tb = typVon(e.b, k, m, lokal);
+        if (ta === 'void' || tb === 'void') throw new JFehler("Typ 'void' hier nicht zulässig", e.z, 'Eine void-Methode liefert keinen Wert, mit dem man rechnen kann.');
+        const fehler = () => new JFehler(`Ungültige Operandentypen für binären Operator "${e.op}"`, e.z, `Erster Typ: ${ta} · zweiter Typ: ${tb}` + ((ta === 'String' || tb === 'String') && e.op !== '+' ? ' – mit Texten kann man nicht rechnen. Steht eine Zahl in Anführungszeichen?' : ''));
+        if (e.op === '+' && (ta === 'String' || tb === 'String')) return 'String';
+        if (['+', '-', '*', '/', '%'].includes(e.op)) {
+          if (!zahlTyp(ta) || !zahlTyp(tb)) throw fehler();
+          return (ta === 'double' || tb === 'double') ? 'double' : 'int';
+        }
+        if (['<', '>', '<=', '>='].includes(e.op)) { if (!zahlTyp(ta) || !zahlTyp(tb)) throw fehler(); return 'boolean'; }
+        if (['==', '!='].includes(e.op)) { if (!(ta === tb || (zahlTyp(ta) && zahlTyp(tb)))) throw new JFehler(`Nicht vergleichbare Typen: ${ta} und ${tb}`, e.z); return 'boolean'; }
+        if (['&&', '||'].includes(e.op)) { if (ta !== 'boolean' || tb !== 'boolean') throw fehler(); return 'boolean'; }
+        throw fehler();
+      }
+      case 'assign': {
+        if (e.ziel.k === 'var' && lokal.has(e.ziel.n)) {
+          const v = lokal.get(e.ziel.n);
+          const tw = typVon(e.wert, k, m, lokal);
+          if (e.op === '=') { if (!konvertierbar(tw, v.typ)) throw inkompatibel(tw, v.typ, e.z); v.init = true; }
+          else pruefeVerbund(e, v.typ, tw);
+          e.ziel.lokal = true; e.ziel.typ = v.typ;
+          return v.typ;
+        }
+        const tz = typVon(e.ziel, k, m, lokal);
+        const tw = typVon(e.wert, k, m, lokal);
+        if (e.op === '=') { if (!konvertierbar(tw, tz)) throw inkompatibel(tw, tz, e.z); }
+        else pruefeVerbund(e, tz, tw);
+        return tz;
+      }
+    }
+    throw new JFehler('Unbekannter Ausdruck', e.z);
+  }
+  function pruefeVerbund(e, tz, tw) {
+    if (e.op === '+=' && tz === 'String') return;
+    if (!zahlTyp(tz) || !zahlTyp(tw)) throw new JFehler(`Ungültige Operandentypen für binären Operator "${e.op[0]}"`, e.z, `Erster Typ: ${tz} · zweiter Typ: ${tw}`);
+  }
+  function attrHilfe(n, k, m) {
+    const alle = [...Object.keys(k.attribute), ...(m ? m.params.map(p => p.name) : [])];
+    const gleich = alle.find(a => a.toLowerCase() === n.toLowerCase());
+    if (gleich) return `Meinst du ${gleich}? Java unterscheidet Groß- und Kleinschreibung.`;
+    if (m && m.params.length === 0 && /^p[A-Z]/.test(n)) return `Die Methode hat keinen Parameter ${n}. Parameter stehen im Methodenkopf in den runden Klammern.`;
+    if (m && m.params.some(p => p.name === n)) return `${n} ist ein Parameter, kein Attribut. Parameter schreibt man ohne this.`;
+    return `Attribute der Klasse: ${Object.keys(k.attribute).join(', ')}` + (m && m.params.length ? ` · Parameter: ${m.params.map(p => p.name).join(', ')}` : '');
+  }
+
+  // ── Ausführen ─────────────────────────────────────────────────
+  const int32 = x => x | 0;
+  function alsText(v, t) {
+    if (t === 'boolean') return v ? 'true' : 'false';
+    if (t === 'double') { if (!isFinite(v)) return v > 0 ? 'Infinity' : v < 0 ? '-Infinity' : 'NaN'; return Number.isInteger(v) ? v.toFixed(1) : String(v); }
+    return String(v);
+  }
+  function wert(e, ctx) {
+    switch (e.k) {
+      case 'lit':
+        if (e.typ === 'int') return Number(e.v) | 0;
+        if (e.typ === 'double') return Number(e.v);
+        if (e.typ === 'boolean') return e.v === 'true';
+        return e.v;
+      case 'klammer': return wert(e.a, ctx);
+      case 'attr': return ctx.obj[e.n];
+      case 'var': return ctx.lokal[e.n];
+      case 'call': return rufeAuf(ctx.klasse, ctx.obj, e.ziel, e.args.map(a => wert(a, ctx)), ctx.konsole, ctx.tiefe + 1);
+      case 'print': {
+        const a = e.args[0];
+        const s = a ? alsText(wert(a, ctx), a.typ) : '';
+        if (e.ln) ctx.konsole.push((ctx.offen || '') + s), ctx.offen = '';
+        else ctx.offen = (ctx.offen || '') + s;
+        return undefined;
+      }
+      case 'un': {
+        const v = wert(e.a, ctx);
+        if (e.op === '!') return !v;
+        const n = e.a.typ === 'char' ? v.charCodeAt(0) : v;
+        if (e.op === '+') return n;
+        return e.typ === 'int' ? int32(-n) : -n;
+      }
+      case 'inc': {
+        const alt = lese(e.ziel, ctx);
+        const neu = e.typ === 'int' ? int32(alt + (e.op === '++' ? 1 : -1)) : alt + (e.op === '++' ? 1 : -1);
+        schreibe(e.ziel, neu, ctx);
+        return alt;
+      }
+      case 'bin': return rechne(e, wert(e.a, ctx), wert(e.b, ctx));
+      case 'assign': {
+        let v = wert(e.wert, ctx);
+        const tz = e.ziel.typ;
+        if (e.op !== '=') v = rechne({ op: e.op[0], typ: tz === 'String' ? 'String' : (tz === 'double' || e.wert.typ === 'double') ? 'double' : 'int', a: { typ: tz }, b: { typ: e.wert.typ } }, lese(e.ziel, ctx), v);
+        if (tz === 'int' && typeof v === 'number') v = e.op !== '=' && e.wert.typ === 'double' ? int32(Math.trunc(v)) : v;
+        if (tz === 'double' && typeof v === 'string') v = v.charCodeAt(0);
+        if (tz === 'int' && typeof v === 'string') v = v.charCodeAt(0);
+        schreibe(e.ziel, v, ctx);
+        return v;
+      }
+    }
+  }
+  function lese(z, ctx) { return z.k === 'attr' ? ctx.obj[z.n] : ctx.lokal[z.n]; }
+  function schreibe(z, v, ctx) { if (z.k === 'attr') ctx.obj[z.n] = v; else ctx.lokal[z.n] = v; }
+  function rechne(e, a, b) {
+    const ta = e.a.typ, tb = e.b.typ;
+    if (e.typ === 'String') return alsText(a, ta) + alsText(b, tb);
+    if (e.op === '&&') return a && b;
+    if (e.op === '||') return a || b;
+    if (ta === 'char') a = a.charCodeAt(0);
+    if (tb === 'char') b = b.charCodeAt(0);
+    switch (e.op) {
+      case '==': return a === b;
+      case '!=': return a !== b;
+      case '<': return a < b; case '>': return a > b; case '<=': return a <= b; case '>=': return a >= b;
+    }
+    if (e.typ === 'double') {
+      switch (e.op) { case '+': return a + b; case '-': return a - b; case '*': return a * b; case '/': return a / b; case '%': return a % b; }
+    }
+    switch (e.op) {
+      case '+': return int32(a + b);
+      case '-': return int32(a - b);
+      case '*': return Math.imul(a, b);
+      case '/': if (b === 0) throw new JLaufzeit('java.lang.ArithmeticException: / by zero'); return int32(Math.trunc(a / b));
+      case '%': if (b === 0) throw new JLaufzeit('java.lang.ArithmeticException: / by zero'); return int32(a % b);
+    }
+  }
+  function rufeAuf(klasse, obj, m, args, konsole, tiefe) {
+    if (tiefe > 200) throw new JLaufzeit('java.lang.StackOverflowError (die Methode ruft sich immer wieder selbst auf)');
+    const ctx = { klasse, obj, lokal: {}, konsole, tiefe, offen: '' };
+    m.params.forEach((p, i) => ctx.lokal[p.name] = args[i]);
+    for (const s of m.rumpf) {
+      if (s.k === 'return') { const v = s.wert ? wert(s.wert, ctx) : undefined; schliesse(ctx); return m.ret === 'double' && typeof v === 'number' ? v : v; }
+      if (s.k === 'lokal') ctx.lokal[s.n] = s.init ? wert(s.init, ctx) : undefined;
+      if (s.k === 'ausdruck') wert(s.a, ctx);
+    }
+    schliesse(ctx);
+    return undefined;
+  }
+  function schliesse(ctx) { if (ctx.offen) { ctx.konsole.push(ctx.offen); ctx.offen = ''; } }
+
+  // ── Öffentliche Schnittstelle ─────────────────────────────────
+  function leseKlasse(src) {
+    const k = new Parser(zerlege(src, 1)).klasse();
+    pruefeKlasse(k);
+    return k;
+  }
+  // Methode (ganz oder nur Rumpf) in eine Kopie der Klasse einsetzen und übersetzen
+  // vorgabe: { modus:'rumpf'|'methode', kopf, name }
+  function uebersetze(k, eingabe, vorgabe) {
+    let m;
+    if (vorgabe.modus === 'rumpf') {
+      // Kopf steht in Zeile 0, die Eingabe beginnt mit Zeile 1
+      const tok = zerlege(vorgabe.kopf + ' {\n' + eingabe + '\n}', 0);
+      const p = new Parser(tok);
+      p.modifikatoren();
+      m = p.methodeOderAttribut([], k.name);
+      if (p.a.t !== 'eof') throw new JFehler('Hinter der schließenden } der Methode steht noch etwas', p.a.z, 'Die letzte } ist schon vorgegeben – hast du eine } zu viel geschrieben?');
+    } else {
+      const tok = zerlege(eingabe, 1);
+      if (tok[0].t === 'eof') throw new JFehler('Noch nichts eingegeben', 1);
+      const p = new Parser(tok);
+      p.modifikatoren();
+      m = p.methodeOderAttribut([], k.name);
+      if (m.art !== 'methode') throw new JFehler('Hier soll eine Methode stehen, kein Attribut', m.zeile);
+      if (p.a.t !== 'eof') throw new JFehler('Hinter der schließenden } der Methode steht noch etwas', p.a.z, 'Schreibe genau eine Methode. Zählst du die geschweiften Klammern nach?');
+    }
+    const kopie = { ...k, methoden: { ...k.methoden, [m.name]: m } };
+    pruefeMethode(m, kopie);
+    return { klasse: kopie, methode: m };
+  }
+  function neuesObjekt(k) {
+    const obj = {};
+    for (const n of k.attrReihe) obj[n] = standardwert(k.attribute[n].typ);
+    if (k.konstruktor) rufeAuf(k, obj, k.konstruktor, [], [], 0);
+    return obj;
+  }
+  function standardwert(t) { return t === 'int' || t === 'double' ? 0 : t === 'boolean' ? false : t === 'String' ? null : undefined; }
+  function fuehreAus(k, m, zustand, args) {
+    const obj = { ...zustand }, konsole = [];
+    try {
+      const ret = rufeAuf(k, obj, m, args, konsole, 0);
+      return { ret, obj, konsole };
+    } catch (e) {
+      if (e instanceof JLaufzeit) return { fehler: e.message, obj, konsole };
+      throw e;
+    }
+  }
+  function zeige(v, t) {
+    if (v === undefined) return '—';
+    if (v === null) return 'null';
+    if (t === 'String') return '"' + v + '"';
+    return alsText(v, t);
+  }
+  return { JFehler, zerlege, leseKlasse, uebersetze, neuesObjekt, fuehreAus, zeige, signatur };
+})();
+
+// ════════════════════════════════════════════════════════════════════
+//  PAPIERCOMPUTER (Know-how-Computer)
+//  Befehle: +D, -D, S P, 0D, Stop (wie auf dem Arbeitsblatt)
+// ════════════════════════════════════════════════════════════════════
+const PC = (() => {
+  function lies(text) {
+    const zeilen = text.replace(/\r/g, '').split('\n');
+    while (zeilen.length && !zeilen[zeilen.length - 1].trim()) zeilen.pop();
+    const prog = [];
+    zeilen.forEach((roh, i) => {
+      const nr = i + 1;
+      let s = roh.replace(/(\/\/|;|#).*$/, '').trim().toLowerCase().replace(/[−–]/g, '-');
+      s = s.replace(/^\d+\s*[:.)|]\s*/, '');          // eingetippte Zeilennummer „3:“ ignorieren
+      let m;
+      if (!s) throw { zeile: nr, text: 'Die Zeile ist leer. Jede Zeile des Programmspeichers braucht einen Befehl.' };
+      if ((m = s.match(/^\+\s*d?\s*([1-9])$/))) prog.push({ op: '+', r: +m[1] });
+      else if ((m = s.match(/^-\s*d?\s*([1-9])$/))) prog.push({ op: '-', r: +m[1] });
+      else if ((m = s.match(/^s\s*(\d+)$/))) prog.push({ op: 'S', p: +m[1] });
+      else if ((m = s.match(/^0\s*d?\s*([1-9])$/))) prog.push({ op: '0', r: +m[1] });
+      else if (s === 'stop' || s === 'stopp') prog.push({ op: 'stop' });
+      else throw { zeile: nr, text: `„${roh.trim()}“ ist kein Befehl. Erlaubt sind +D, -D, S P, 0D und Stop (D = Nummer des Registers, P = Nummer der Zeile).` };
+    });
+    if (!prog.length) throw { zeile: 1, text: 'Noch kein Programm eingegeben.' };
+    prog.forEach((b, i) => {
+      if (b.op === 'S' && (b.p < 1 || b.p > prog.length)) throw { zeile: i + 1, text: `S ${b.p} springt in Zeile ${b.p}, aber das Programm hat nur ${prog.length} Zeilen.` };
+    });
+    return prog;
+  }
+  function text(b) { return b.op === 'stop' ? 'Stop' : b.op === 'S' ? 'S ' + b.p : b.op + ' ' + b.r; }
+  // Führt das Programm aus. register: {1: …, 2: …}. Gibt Endzustand oder Fehler zurück.
+  function lauf(prog, register, maxSchritte, spur) {
+    const r = { ...register };
+    let pz = 1, schritte = 0;
+    const protokoll = [];
+    while (true) {
+      if (pz < 1 || pz > prog.length) return { fehler: `Der Programmzähler steht auf ${pz}, dort gibt es keinen Befehl. Fehlt ein Stop?`, r, schritte, protokoll };
+      if (schritte >= maxSchritte) return { fehler: `Nach ${maxSchritte} Schritten ist das Programm immer noch nicht fertig – wahrscheinlich eine Endlosschleife.`, r, schritte, protokoll, endlos: true };
+      const b = prog[pz - 1];
+      schritte++;
+      if (spur && protokoll.length < spur) protokoll.push({ pz, befehl: text(b), vorher: { ...r } });
+      if (b.op === 'stop') return { r, schritte, protokoll };
+      if (b.op === '+') { r[b.r] = (r[b.r] || 0) + 1; pz++; }
+      else if (b.op === '-') {
+        if (!(r[b.r] > 0)) return { fehler: `Zeile ${pz}: D${b.r} ist schon 0 und kann nicht weiter verringert werden.`, r, schritte, protokoll };
+        r[b.r]--; pz++;
+      }
+      else if (b.op === 'S') pz = b.p;
+      else if (b.op === '0') pz += (r[b.r] || 0) === 0 ? 2 : 1;
+    }
+  }
+  return { lies, lauf, text };
+})();
+</script>
+
+<script>
+// ════════════════════════════════════════════════════════════════════
+//  AUFGABEN
+//  typ: 'mc' | 'felder' | 'pc' (Papiercomputer) | 'java'
+//  stufe: 1 Grundlagen · 2 Anwenden · 3 Vertiefen
+// ════════════════════════════════════════════════════════════════════
+const Z = (ziffern, basis) => `<span class="z">(<span class="m">${ziffern}</span>)<sub>${basis}</sub></span>`;
+const SW = farbe => `<span class="swatch" style="background:${farbe}"></span>`;
+
+const KLASSE_JAVA = `/**
+ * Ein Getränkeautomat, der eine Sorte Getränke verkauft.
+ * Alle Geldbeträge sind in Cent angegeben.
+ */
+public class Getraenkeautomat
+{
+    // Attribute
+    private String sorte;
+    private int bestand;
+    private int preis;
+    private int einnahmen;
+    private boolean eingeschaltet;
+
+    /**
+     * Konstruktor: Ein neuer Automat enthält 20 Flaschen Wasser
+     * zu je 120 Cent, hat noch nichts eingenommen und ist aus.
+     */
+    public Getraenkeautomat()
+    {
+        this.sorte = "Wasser";
+        this.bestand = 20;
+        this.preis = 120;
+        this.einnahmen = 0;
+        this.eingeschaltet = false;
+    }
+
+    /**
+     * Gibt die Sorte zurück.
+     */
+    public String gibSorte()
+    {
+        return this.sorte;
+    }
+
+    /**
+     * Gibt die Einnahmen in Cent zurück.
+     */
+    public int gibEinnahmen()
+    {
+        return this.einnahmen;
+    }
+
+    /**
+     * Gibt zurück, ob der Automat eingeschaltet ist.
+     */
+    public boolean istEingeschaltet()
+    {
+        return this.eingeschaltet;
+    }
+
+    /**
+     * Setzt den Preis auf den übergebenen Wert.
+     */
+    public void setzePreis(int pPreis)
+    {
+        this.preis = pPreis;
+    }
+
+    /**
+     * Schaltet den Automaten ein.
+     */
+    public void schalteEin()
+    {
+        this.eingeschaltet = true;
+    }
+
+    /**
+     * Verkauft die übergebene Anzahl Flaschen.
+     */
+    public void verkaufe(int pAnzahl)
+    {
+        this.bestand = this.bestand - pAnzahl;
+        this.einnahmen = this.einnahmen + pAnzahl * this.preis;
+    }
+
+    /**
+     * Gibt den Wert aller Flaschen im Automaten in Cent zurück.
+     */
+    public int berechneWarenwert()
+    {
+        return this.bestand * this.preis;
+    }
+
+    /**
+     * Schaltet den Automaten aus.
+     */
+    public void schalteAus()
+    {
+        this.eingeschaltet = false;
+    }
+}`;
+
+// Zufällige, aber feste Zustände für die Java-Tests
+const JAVA_ZUSTAND = {
+  sorte: ['Wasser', 'Cola', 'Apfelschorle', 'Eistee', 'Mate'],
+  bestand: [0, 40, 1], preis: [50, 300, 10], einnahmen: [0, 9990, 10], eingeschaltet: [false, true]
+};
+
+const KONTEXTE = [
+// ─────────────────────────────────────────────────────────────────── 1
+{ id: 'k1', titel: 'Der Papiercomputer',
+  text: `<p>Der Papiercomputer (Know-how-Computer) zeigt, wie ein Prozessor arbeitet. Er hat einen <b>Programmspeicher</b> mit nummerierten Zeilen, <b>Datenregister</b> D1, D2, D3, … (in jedem steht eine natürliche Zahl) und einen <b>Programmzähler</b> (PZ), der angibt, welche Zeile als Nächstes ausgeführt wird. Der PZ beginnt bei 1.</p>
+  <div class="tab-wrap"><table class="tab">
+    <tr><th>Befehl</th><th>Bedeutung</th><th>danach</th></tr>
+    <tr><td><code>+D</code></td><td>Addiere 1 zum Inhalt von Register D</td><td>PZ + 1</td></tr>
+    <tr><td><code>-D</code></td><td>Subtrahiere 1 vom Inhalt von Register D</td><td>PZ + 1</td></tr>
+    <tr><td><code>S P</code></td><td>Setze den Programmzähler auf Zeile P (Sprung)</td><td>PZ = P</td></tr>
+    <tr><td><code>0D</code></td><td>Prüfe, ob Register D den Inhalt 0 hat</td><td>ja: PZ + 2, nein: PZ + 1</td></tr>
+    <tr><td><code>Stop</code></td><td>Programmende</td><td>–</td></tr>
+  </table></div>
+  <p>Typisches Muster einer Schleife: In Zeile n steht <code>0D</code>, in Zeile n+1 der Sprung in den Schleifenrumpf, in Zeile n+2 der Sprung hinter die Schleife (oder <code>Stop</code>).</p>`,
+  aufgaben: [
+  { typ: 'mc', stufe: 1,
+    text: 'Welche Aussagen über den Papiercomputer sind richtig?',
+    optionen: [
+      { t: 'Nach dem Befehl <code>+3</code> wird als Nächstes die folgende Zeile ausgeführt.', r: true, e: 'Nach <code>+D</code> und <code>-D</code> wird der Programmzähler um 1 erhöht.' },
+      { t: 'Der Befehl <code>S 5</code> erhöht den Inhalt von Register D5 um 1.', r: false, e: '<code>S 5</code> ist ein Sprung: Der Programmzähler wird auf Zeile 5 gesetzt. Register werden nicht verändert.' },
+      { t: 'Hat D2 den Inhalt 0, wird nach dem Befehl <code>0 2</code> die übernächste Zeile ausgeführt.', r: true, e: 'Bei Inhalt 0 wird der Programmzähler um 2 erhöht, die nächste Zeile also übersprungen.' },
+      { t: 'Hat D2 den Inhalt 4, setzt der Befehl <code>0 2</code> den Inhalt von D2 auf 0.', r: false, e: '<code>0D</code> prüft nur und verändert kein Register. Hier wird einfach die nächste Zeile ausgeführt.' },
+      { t: 'Man kann ein Register nicht direkt auf einen bestimmten Wert setzen, sondern nur schrittweise um 1 verändern.', r: true, e: 'Deshalb braucht man schon zum Löschen eines Registers eine Schleife.' },
+      { t: 'Fehlt ein <code>Stop</code>, kann das Programm trotzdem enden, sobald alle Register 0 sind.', r: false, e: 'Der Papiercomputer arbeitet stur Befehl für Befehl. Ohne <code>Stop</code> läuft er über das Programmende hinaus oder bleibt in einer Endlosschleife.' },
+      { t: 'Der Programmzähler zählt, wie viele Befehle schon ausgeführt wurden.', r: false, e: 'Er enthält die Nummer der Zeile, die als Nächstes ausgeführt wird. Nach einem Sprung kann er auch kleiner werden.' }
+    ] },
+  { typ: 'felder', stufe: 2,
+    text: `<p>Gegeben ist das folgende Programm. Am Anfang gilt D1 = 3 und D2 = 1.</p>
+      <div class="tab-wrap"><table class="tab pc"><tr><th>Zeile</th><th>Befehl</th></tr>
+      <tr><td>1</td><td>0 1</td></tr><tr><td>2</td><td>S 4</td></tr><tr><td>3</td><td>Stop</td></tr><tr><td>4</td><td>- 1</td></tr>
+      <tr><td>5</td><td>+ 2</td></tr><tr><td>6</td><td>+ 2</td></tr><tr><td>7</td><td>S 1</td></tr></table></div>
+      <p>Führe das Programm auf Papier aus (Tabelle mit PZ, D1 und D2) und gib die Werte an.</p>`,
+    felder: [
+      { l: 'D1 am Ende:', art: 'dez', soll: 3 - 3, w: '6rem' },
+      { l: 'D2 am Ende:', art: 'dez', soll: 7, w: '6rem',
+        tipps: [[v => v === 6, 'D2 hatte am Anfang schon den Inhalt 1.'], [v => v === 4, 'In jedem Schleifendurchlauf wird D2 <i>zweimal</i> erhöht.']] },
+      { l: 'So oft wird Zeile 1 ausgeführt:', art: 'dez', soll: 4, w: '6rem',
+        tipps: [[v => v === 3, 'Zeile 1 wird auch dann noch einmal ausgeführt, wenn D1 schon 0 ist – erst dabei wird das Ende erkannt.']] },
+      { l: 'Allgemein gilt am Ende:', art: 'auswahl', soll: 'b', optionen: [['a', 'D2 = D1 + D2 (alte Werte)'], ['b', 'D2 = 2 · D1 + D2 (alte Werte)'], ['c', 'D2 = 2 · (D1 + D2) (alte Werte)'], ['d', 'D2 = D1 · D2 (alte Werte)']] }
+    ],
+    weg: `<p>Jeder Schleifendurchlauf (Zeilen 4–7) verringert D1 um 1 und erhöht D2 um 2. Bei D1 = 3 gibt es 3 Durchläufe: D2 = 1 + 3 · 2 = 7. Zeile 1 läuft viermal: dreimal mit D1 &gt; 0 und einmal mit D1 = 0, dann springt der PZ auf Zeile 3 (<code>Stop</code>).</p>` },
+  { typ: 'pc', stufe: 3,
+    text: `<p>Schreibe ein Programm, das <b>D1 − D2</b> berechnet und das Ergebnis in <b>D3</b> ablegt. Am Anfang gilt D1 ≥ D2 und D3 = 0. D1 und D2 dürfen sich dabei verändern.</p>
+      <p>Schreibe in jede Zeile genau einen Befehl, z. B. <code>0 2</code>, <code>S 4</code>, <code>-1</code>, <code>+3</code>, <code>Stop</code>. Die Zeilennummern stehen links.</p>`,
+    register: [1, 2, 3],
+    feste: [{ 1: 5, 2: 2, 3: 0 }, { 1: 3, 2: 3, 3: 0 }, { 1: 4, 2: 0, 3: 0 }, { 1: 0, 2: 0, 3: 0 }, { 1: 9, 2: 1, 3: 0 }],
+    zufall: rnd => { const b = rnd(0, 8); return { 1: b + rnd(0, 8), 2: b, 3: 0 }; },
+    ziel: r => ({ 3: r[1] - r[2] }),
+    zielText: 'D3 = D1 − D2',
+    loesung: '0 2\nS 4\nS 7\n-1\n-2\nS 1\n0 1\nS 10\nStop\n-1\n+3\nS 7',
+    weg: `<p>Ein möglicher Lösungsweg in zwei Schleifen:</p>
+      <div class="tab-wrap"><table class="tab pc"><tr><th>Zeile</th><th>Befehl</th><th style="text-align:left">Bedeutung</th></tr>
+      <tr><td>1</td><td>0 2</td><td>Ist D2 = 0? Dann weiter in Zeile 3.</td></tr>
+      <tr><td>2</td><td>S 4</td><td>nein: in den Rumpf der 1. Schleife</td></tr>
+      <tr><td>3</td><td>S 7</td><td>ja: zur 2. Schleife</td></tr>
+      <tr><td>4</td><td>-1</td><td rowspan="2">D1 und D2 gemeinsam verringern,<br>bis D2 = 0 ist</td></tr>
+      <tr><td>5</td><td>-2</td></tr>
+      <tr><td>6</td><td>S 1</td><td>zurück zur Prüfung</td></tr>
+      <tr><td>7</td><td>0 1</td><td>Ist D1 = 0? Dann weiter in Zeile 9.</td></tr>
+      <tr><td>8</td><td>S 10</td><td>nein: in den Rumpf der 2. Schleife</td></tr>
+      <tr><td>9</td><td>Stop</td><td></td></tr>
+      <tr><td>10</td><td>-1</td><td rowspan="2">den Rest von D1 nach D3 übertragen</td></tr>
+      <tr><td>11</td><td>+3</td></tr>
+      <tr><td>12</td><td>S 7</td><td>zurück zur Prüfung</td></tr></table></div>
+      <p>Andere Lösungen sind auch richtig, wenn alle Tests bestanden werden.</p>` }
+  ] },
+
+// ─────────────────────────────────────────────────────────────────── 2
+{ id: 'k2', titel: 'Zahlensysteme',
+  text: `<p>In einem Stellenwertsystem hat jede Stelle den Wert einer Potenz der <b>Basis</b>. Rechts steht immer die Stelle mit dem Wert 1.</p>
+  <div class="tab-wrap"><table class="tab">
+    <tr><th>System</th><th>Basis</th><th>Ziffern</th><th>Stellenwerte (von rechts)</th><th>Beispiel</th></tr>
+    <tr><td>Dezimal</td><td>10</td><td>0 … 9</td><td>1, 10, 100, 1000, …</td><td>${Z('542', 10)} = 5·100 + 4·10 + 2·1</td></tr>
+    <tr><td>Binär</td><td>2</td><td>0, 1</td><td>1, 2, 4, 8, 16, 32, 64, 128, …</td><td>${Z('101', 2)} = 1·4 + 0·2 + 1·1 = 5</td></tr>
+    <tr><td>Hexadezimal</td><td>16</td><td>0 … 9, A (10) … F (15)</td><td>1, 16, 256, 4096, …</td><td>${Z('A4C', 16)} = 10·256 + 4·16 + 12·1 = 2636</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Dezimal → binär:</b> immer wieder durch 2 teilen und die Reste notieren; die Reste <i>von unten nach oben</i> gelesen ergeben die Binärzahl. Ebenso dezimal → hexadezimal mit Teilen durch 16.</li>
+    <li><b>Binär ↔ hexadezimal:</b> Eine Hexadezimalziffer entspricht genau 4 Bit. Binärzahl von rechts in Viererblöcke teilen und jeden Block ersetzen: ${Z('0011 1111', 2)} = ${Z('3F', 16)}.</li>
+    <li>Ein <b>Bit</b> ist eine Binärziffer (0 oder 1), ein <b>Byte</b> sind 8 Bit. Mit n Bit lassen sich 2<sup>n</sup> verschiedene Werte darstellen.</li>
+    <li>Schreibweisen für Hexadezimalzahlen: ${Z('3F', 16)}, <code>0x3F</code>, in Farbcodes <code>#3F…</code>.</li>
+  </ul>`,
+  aufgaben: [
+  { typ: 'felder', stufe: 1,
+    text: '<p>Rechne um. Bei Binärzahlen dürfen führende Nullen stehen, Leerzeichen zwischen Viererblöcken sind erlaubt.</p>',
+    felder: [
+      { l: `${Z('101101', 2)} =`, art: 'dez', soll: 45, nach: '<sub>10</sub>', w: '8rem' },
+      { l: `${Z('2C', 16)} =`, art: 'dez', soll: 44, nach: '<sub>10</sub>', w: '8rem',
+        tipps: [[v => v === 212, 'C hat den Wert 12, nicht 2 + 1 + … – und die 2 steht an der 16er-Stelle.'], [v => v === 34, 'C steht für 12, nicht für 2.']] },
+      { l: `${Z('77', 10)} =`, art: 'bin', soll: 77, nach: '<sub>2</sub>', w: '12rem',
+        tipps: [[v => v === 89, 'Du hast die Reste in der falschen Reihenfolge gelesen: von unten nach oben!']] },
+      { l: `${Z('11010111', 2)} =`, art: 'hex', soll: 0xD7, nach: '<sub>16</sub>', w: '8rem',
+        tipps: [[v => v === 0x7D, 'Die Reihenfolge der Viererblöcke ist vertauscht.'], [(v, roh) => roh === '215', 'Das ist der Dezimalwert. Gesucht ist die Hexadezimalzahl.']] },
+      { l: `${Z('3B', 16)} =`, art: 'bin', soll: 0x3B, nach: '<sub>2</sub>', w: '12rem',
+        tipps: [[v => v === 0b10111011, 'Die 3 ergibt den Viererblock 0011, nicht 1011.']] },
+      { l: `${Z('200', 10)} =`, art: 'hex', soll: 200, nach: '<sub>16</sub>', w: '8rem',
+        tipps: [[v => v === 0x8C, 'Die Reste von unten nach oben lesen.']] }
+    ],
+    weg: `<p>${Z('101101', 2)} = 32 + 8 + 4 + 1 = 45 · ${Z('2C', 16)} = 2·16 + 12 = 44<br>
+      77 : 2 = 38 R 1 · 38 : 2 = 19 R 0 · 19 : 2 = 9 R 1 · 9 : 2 = 4 R 1 · 4 : 2 = 2 R 0 · 2 : 2 = 1 R 0 · 1 : 2 = 0 R 1 → ${Z('1001101', 2)}<br>
+      ${Z('1101 0111', 2)} = D7 · ${Z('3B', 16)} = ${Z('0011 1011', 2)} · 200 : 16 = 12 R 8 → ${Z('C8', 16)}</p>` },
+  { typ: 'mc', stufe: 2,
+    text: 'Welche Aussagen sind richtig?',
+    optionen: [
+      { t: 'Mit 8 Bit lassen sich 256 verschiedene Werte darstellen; die größte Zahl ist 255.', r: true, e: '2<sup>8</sup> = 256 Werte, von 0 bis 255.' },
+      { t: 'Hängt man an eine Binärzahl rechts eine 0 an, verdoppelt sich ihr Wert.', r: true, e: 'Jede Ziffer rückt eine Stelle nach links und ist dann doppelt so viel wert – wie beim Anhängen einer 0 im Dezimalsystem (mal 10).' },
+      { t: 'Jede ungerade Zahl endet im Binärsystem auf 1.', r: true, e: 'Alle anderen Stellenwerte (2, 4, 8, …) sind gerade. Nur die Einerstelle macht eine Zahl ungerade.' },
+      { t: `${Z('100', 2)} und ${Z('100', 16)} haben denselben Wert, weil die Ziffern gleich sind.`, r: false, e: `${Z('100', 2)} = 4, ${Z('100', 16)} = 256. Der Wert hängt von der Basis ab.` },
+      { t: 'Eine Hexadezimalziffer entspricht genau 4 Bit, ein Byte also genau zwei Hexadezimalziffern.', r: true, e: '16 = 2<sup>4</sup>. Darum ist das Hexadezimalsystem so praktisch.' },
+      { t: 'Mit 4 Hexadezimalziffern lassen sich mehr verschiedene Werte darstellen als mit 16 Bit.', r: false, e: '4 Hexadezimalziffern sind genau 16 Bit: In beiden Fällen sind es 65 536 Werte.' },
+      { t: `${Z('1000', 2)} ist größer als ${Z('9', 10)}.`, r: false, e: `${Z('1000', 2)} = 8.` },
+      { t: 'Die Hexadezimalziffer F hat den Wert 16.', r: false, e: 'F hat den Wert 15. Die Ziffern gehen von 0 bis 15, eine Ziffer „16“ gibt es nicht.' }
+    ] },
+  { typ: 'felder', stufe: 3,
+    text: '<p>Denke nach, bevor du rechnest.</p>',
+    felder: [
+      { l: 'So viele Bit braucht man mindestens, um jede Zahl von 0 bis 1000 darzustellen:', art: 'dez', soll: 10, w: '6rem',
+        tipps: [[v => v === 9, 'Mit 9 Bit kommt man nur bis 2<sup>9</sup> − 1 = 511.']] },
+      { l: 'Die größte Zahl, die man mit 12 Bit darstellen kann (dezimal):', art: 'dez', soll: 4095, w: '8rem',
+        tipps: [[v => v === 4096, 'Es gibt 4096 verschiedene Werte, aber der kleinste ist 0.']] },
+      { l: `${Z('FF', 16)} + 1 =`, art: 'hex', soll: 0x100, nach: '<sub>16</sub>', w: '8rem',
+        tipps: [[(v, roh) => roh === '256', 'Das ist der Dezimalwert. Gesucht ist die Hexadezimalzahl.'], [(v, roh) => /G/i.test(roh) || roh === 'FF1', 'Wie bei 99 + 1 im Dezimalsystem: Es gibt einen Übertrag.']] },
+      { l: `${Z('1011', 2)} + ${Z('110', 2)} =`, art: 'bin', soll: 17, nach: '<sub>2</sub>', w: '12rem',
+        tipps: [[v => v === 0b1101, 'Denk an die Überträge: 1 + 1 = 10 im Binärsystem.']] }
+    ],
+    weg: `<p>0 bis 1000 sind 1001 Werte. 2<sup>9</sup> = 512 reicht nicht, 2<sup>10</sup> = 1024 schon → 10 Bit.<br>
+      Mit 12 Bit gibt es 2<sup>12</sup> = 4096 Werte, also 0 bis 4095.<br>
+      ${Z('FF', 16)} + 1 = 255 + 1 = 256 = ${Z('100', 16)} (wie 99 + 1 = 100).<br>
+      ${Z('1011', 2)} + ${Z('110', 2)} = 11 + 6 = 17 = ${Z('10001', 2)}</p>` }
+  ] },
+
+// ─────────────────────────────────────────────────────────────────── 3
+{ id: 'k3', titel: 'ASCII-Codierung',
+  text: `<p>Computer speichern auch Texte als Zahlen. Der <b>ASCII</b> (American Standard Code for Information Interchange) ordnet 128 Zeichen je einen Code zu; dafür reichen 7 Bit. Meist wird jedes Zeichen in einem Byte gespeichert. Die Codes 0 bis 31 und 127 sind Steuerzeichen, 32 (<code>0x20</code>) ist das Leerzeichen (SP). Umlaute wie ä gehören nicht zum ASCII.</p>
+  <p>In der Tabelle gibt die <b>Zeile</b> die erste und die <b>Spalte</b> die zweite Hexadezimalziffer an: <code>A</code> steht in Zeile 4, Spalte 1, hat also den Code <code>0x41</code> = 65 = ${Z('01000001', 2)}.</p>
+  <details class="mehr" open><summary>ASCII-Tabelle (Codes <code>0x20</code> bis <code>0x7F</code>)</summary><div class="tab-wrap" id="ascii-tabelle"></div></details>`,
+  aufgaben: [
+  { typ: 'felder', stufe: 1,
+    text: '<p>Lies in der Tabelle ab und rechne um.</p>',
+    felder: [
+      { l: 'Zeichen <code>K</code>, hexadezimal:', art: 'hex', soll: 0x4B, w: '7rem', tipps: [[v => v === 0x6B, 'Das ist der Code von k (klein).']] },
+      { l: 'Zeichen <code>K</code>, dezimal:', art: 'dez', soll: 75, w: '7rem' },
+      { l: 'Zeichen <code>K</code>, binär (8 Stellen):', art: 'bin', soll: 75, stellen: 8, w: '11rem' },
+      { l: 'Zeichen mit dem Code <code>0x3F</code>:', art: 'zeichen', soll: '?', w: '4rem' },
+      { l: 'Zeichen mit dem Dezimalcode 100:', art: 'zeichen', soll: 'd', w: '4rem',
+        tipps: [[v => v === 'D', 'Fast: D hat den Code 0x44 = 68. Rechne 100 in eine Hexadezimalzahl um: 100 = 6 · 16 + 4.']] }
+    ],
+    weg: '<p><code>K</code> steht in Zeile 4, Spalte B: <code>0x4B</code> = 4 · 16 + 11 = 75 = 64 + 8 + 2 + 1 = <span class="m">01001011</span>. <code>0x3F</code>: Zeile 3, Spalte F → <code>?</code>. 100 = <code>0x64</code>: Zeile 6, Spalte 4 → <code>d</code>.</p>' },
+  { typ: 'felder', stufe: 2,
+    text: '<p>Decodiere bzw. codiere mit der ASCII-Tabelle. Achte auf Groß- und Kleinschreibung und auf Leerzeichen.</p>',
+    felder: [
+      { l: '<code>0x45 0x46 0x20 0x69 0x73 0x74 0x20 0x63 0x6F 0x6F 0x6C</code> =', art: 'text', soll: 'EF ist cool', w: '16rem' },
+      { l: '<code>PKG-Info</code> hexadezimal:', art: 'hexliste', soll: [0x50, 0x4B, 0x47, 0x2D, 0x49, 0x6E, 0x66, 0x6F], w: '24rem', platz: 'z. B. 41 42 43' }
+    ],
+    weg: '<p><code>45</code> E · <code>46</code> F · <code>20</code> Leerzeichen · <code>69</code> i · <code>73</code> s · <code>74</code> t · <code>20</code> Leerzeichen · <code>63</code> c · <code>6F</code> o · <code>6F</code> o · <code>6C</code> l<br>P <code>50</code> · K <code>4B</code> · G <code>47</code> · - <code>2D</code> · I <code>49</code> · n <code>6E</code> · f <code>66</code> · o <code>6F</code></p>' },
+  { typ: 'mc', stufe: 3,
+    text: 'Welche Aussagen über den ASCII sind richtig? Nutze die Tabelle.',
+    optionen: [
+      { t: 'Groß- und Kleinbuchstabe desselben Buchstabens unterscheiden sich im Code immer um 32 (<code>0x20</code>).', r: true, e: 'Beispiel: A = <code>0x41</code>, a = <code>0x61</code>. Binär unterscheidet sich nur das Bit mit dem Stellenwert 32.' },
+      { t: 'Das Zeichen <code>7</code> hat den ASCII-Code 7.', r: false, e: 'Das Ziffernzeichen 7 hat den Code <code>0x37</code> = 55. Der Code 7 ist ein Steuerzeichen.' },
+      { t: 'Sortiert ein Computer Wörter nach ihren ASCII-Codes, steht „Zebra“ vor „apfel“.', r: true, e: 'Z = <code>0x5A</code> ist kleiner als a = <code>0x61</code>. Alle Großbuchstaben kommen vor allen Kleinbuchstaben.' },
+      { t: 'Der Text „Hallo“ belegt mit einem Byte je Zeichen 40 Bit.', r: true, e: '5 Zeichen · 8 Bit = 40 Bit.' },
+      { t: 'Das Zeichen „ä“ hat einen Code zwischen <code>0x61</code> und <code>0x7A</code>.', r: false, e: 'Umlaute gehören nicht zum ASCII. Sie kamen erst in erweiterten Zeichensätzen (z. B. Latin-1) bzw. in Unicode dazu.' },
+      { t: 'Der Code nach dem von Z (<code>0x5A</code>), also <code>0x5B</code>, gehört zu einem Buchstaben.', r: false, e: '<code>0x5B</code> ist die eckige Klammer <code>[</code>.' },
+      { t: 'Den Wert einer Ziffer erhält man, indem man von ihrem ASCII-Code <code>0x30</code> (= 48) abzieht.', r: true, e: 'Die Ziffern 0 bis 9 haben die Codes <code>0x30</code> bis <code>0x39</code>.' },
+      { t: 'Für die 128 Zeichen des ASCII bräuchte man eigentlich 8 Bit, weil 2<sup>7</sup> = 127 ist.', r: false, e: '2<sup>7</sup> = 128. Mit 7 Bit gibt es die Codes 0 bis 127, das sind 128 Zeichen.' }
+    ] }
+  ] },
+
+// ─────────────────────────────────────────────────────────────────── 4
+{ id: 'k4', titel: 'IP-Adressen',
+  text: `<p>Eine <b>IPv4-Adresse</b> besteht aus 32 Bit = 4 Byte. In der <b>Punktnotation</b> wird jedes Byte als Dezimalzahl (0 bis 255) geschrieben, in der <b>Binärdarstellung</b> mit genau 8 Stellen:<br>
+  <code>192.168.10.37</code> = <code>11000000.10101000.00001010.00100101</code></p>
+  <ul>
+    <li>Eine IP-Adresse besteht aus dem <b>Netzanteil</b> (links, „Straße“) und dem <b>Hostanteil</b> (rechts, „Hausnummer“). Ein <b>Host</b> ist jedes Endgerät mit eigener IP-Adresse.</li>
+    <li>Die <b>Subnetzmaske</b> legt die Grenze fest: links Einsen (Netzanteil), rechts Nullen (Hostanteil). <code>/24</code> bedeutet 24 Einsen: <code>255.255.255.0</code>.</li>
+    <li>Die <b>Netzadresse</b> erhält man, indem man IP-Adresse und Subnetzmaske Bit für Bit mit <b>UND</b> verknüpft (1 UND 1 = 1, sonst 0). Geräte mit gleicher Netzadresse liegen im selben Netz.</li>
+  </ul>`,
+  aufgaben: [
+  { typ: 'felder', stufe: 1,
+    text: '<p>Rechne um. Schreibe in der Binärdarstellung jedes Byte mit genau 8 Stellen und trenne die Bytes durch Punkte.</p>',
+    felder: [
+      { l: '<code>10.20.130.7</code> =', art: 'ipbin', soll: '00001010.00010100.10000010.00000111', w: '27rem' },
+      { l: '<code>11000000.10101000.00000001.11111110</code> =', art: 'ip', soll: '192.168.1.254', w: '12rem' }
+    ],
+    weg: '<p>10 = 8 + 2, 20 = 16 + 4, 130 = 128 + 2, 7 = 4 + 2 + 1. Rückwärts: 11000000 = 128 + 64 = 192, 10101000 = 128 + 32 + 8 = 168, 11111110 = 255 − 1 = 254.</p>' },
+  { typ: 'mc', stufe: 1,
+    text: 'Welche der Angaben sind (vom Aufbau her) gültige IPv4-Adressen?',
+    optionen: [
+      { t: '<code>192.168.1.255</code>', r: true, e: 'Vier Zahlen von 0 bis 255.' },
+      { t: '<code>192.168.1.256</code>', r: false, e: '256 passt nicht in ein Byte (höchstens 255).' },
+      { t: '<code>10.0.0</code>', r: false, e: 'Es sind nur drei Bytes, also 24 Bit statt 32 Bit.' },
+      { t: '<code>0.0.0.0</code>', r: true, e: 'Vom Aufbau her gültig (32 Nullen). Diese Adresse hat allerdings eine Sonderbedeutung und wird keinem Gerät zugewiesen.' },
+      { t: '<code>172.16.20.1.5</code>', r: false, e: 'Fünf Zahlen wären 40 Bit.' },
+      { t: '<code>255.255.255.255</code>', r: true, e: 'Vom Aufbau her gültig (32 Einsen). Auch diese Adresse hat eine Sonderbedeutung (an alle Geräte im Netz).' },
+      { t: '<code>192.168.l.1</code>', r: false, e: 'Hier steht ein kleines L statt einer Ziffer 1. In einer IPv4-Adresse stehen nur Ziffern und Punkte.' }
+    ] },
+  { typ: 'felder', stufe: 2,
+    text: '<p>Gib die Subnetzmasken in Punktnotation an und berechne die Anzahl aller IPv4-Adressen.</p>',
+    felder: [
+      { l: 'Subnetzmaske <code>/26</code>:', art: 'ip', soll: '255.255.255.192', w: '12rem',
+        tipps: [[v => v === '255.255.255.26' || v === '255.255.255.64', 'Bei /26 sind es 24 + 2 Einsen. Das letzte Byte ist also 11000000.']] },
+      { l: 'Subnetzmaske <code>/20</code>:', art: 'ip', soll: '255.255.240.0', w: '12rem',
+        tipps: [[v => v === '255.255.255.240', 'Nach 16 Einsen (zwei Bytes) kommen im dritten Byte noch 4 Einsen. Das vierte Byte ist 0.'], [v => v === '255.255.15.0', 'Die Einsen stehen links im Byte: 11110000.']] },
+      { l: 'Anzahl aller IPv4-Adressen:', art: 'dez', soll: 4294967296, w: '12rem',
+        tipps: [[v => v === 4294967295, 'Das ist die größte Zahl mit 32 Bit. Mit der 0 gibt es eine Adresse mehr.'], [v => v === 1024 || v === 64, 'Eine IPv4-Adresse hat 32 Bit, also 2<sup>32</sup> Möglichkeiten.']] }
+    ],
+    weg: '<p>/26: <code>11111111.11111111.11111111.11000000</code>, 11000000 = 128 + 64 = 192.<br>/20: <code>11111111.11111111.11110000.00000000</code>, 11110000 = 128 + 64 + 32 + 16 = 240.<br>2<sup>32</sup> = 4 294 967 296 (Punkte oder Leerzeichen zwischen den Dreiergruppen sind bei der Eingabe erlaubt).</p>' },
+  { typ: 'felder', stufe: 3,
+    text: '<p>Ein Laptop hat die Adresse <code>192.168.10.150/26</code>, ein Drucker die Adresse <code>192.168.10.100/26</code>.</p>',
+    felder: [
+      { l: 'So viele Bit hat der Hostanteil:', art: 'dez', soll: 6, w: '6rem', tipps: [[v => v === 26, 'Das ist die Länge des Netzanteils. 32 Bit insgesamt.']] },
+      { l: 'Netzadresse des Laptops:', art: 'ip', soll: '192.168.10.128', w: '12rem',
+        tipps: [[v => v === '192.168.10.0', 'Das wäre die Netzadresse bei /24. Bei /26 bleiben im letzten Byte die zwei linken Bits erhalten.'], [v => v === '192.168.10.150', 'Das ist die IP-Adresse selbst. Verknüpfe das letzte Byte mit 11000000.']] },
+      { l: 'Netzadresse des Druckers:', art: 'ip', soll: '192.168.10.64', w: '12rem',
+        tipps: [[v => v === '192.168.10.0', 'Das wäre die Netzadresse bei /24. Bei /26 bleiben im letzten Byte die zwei linken Bits erhalten.']] },
+      { l: 'Kann der Laptop direkt drucken?', art: 'auswahl', soll: 'n', optionen: [['j', 'Ja, beide liegen im selben Netz.'], ['n', 'Nein, sie liegen in verschiedenen Netzen.']] }
+    ],
+    weg: '<p>Nur das letzte Byte ist interessant (die Maske hat dort <span class="m">11000000</span>):<br>150 = <span class="m">10010110</span> UND <span class="m">11000000</span> = <span class="m">10000000</span> = 128<br>100 = <span class="m">01100100</span> UND <span class="m">11000000</span> = <span class="m">01000000</span> = 64<br>Die Netzadressen sind verschieden, also liegen die Geräte in verschiedenen Netzen. Die Daten müssten über einen Router laufen.</p>' }
+  ] },
+
+// ─────────────────────────────────────────────────────────────────── 5
+{ id: 'k5', titel: 'Farbcodes',
+  text: `<p>Bildschirme mischen jede Farbe aus <b>rotem, grünem und blauem Licht</b> (RGB). Jeder Farbanteil ist ein Byte, also eine Zahl von 0 (aus) bis 255 (volle Helligkeit). Eine Farbe braucht damit 3 Byte = 24 Bit.</p>
+  <p>In Webseiten und Grafikprogrammen schreibt man Farben als <b>Hex-Farbcode</b> <code>#RRGGBB</code>: je zwei Hexadezimalziffern für Rot, Grün und Blau.<br>
+  Beispiel: <code>#FF8000</code> ${SW('#FF8000')} = Rot <code>FF</code> = 255, Grün <code>80</code> = 128, Blau <code>00</code> = 0 → Orange.</p>
+  <ul>
+    <li>Rot + Grün = Gelb ${SW('#FFFF00')}, Rot + Blau = Magenta ${SW('#FF00FF')}, Grün + Blau = Cyan ${SW('#00FFFF')}.</li>
+    <li>Alle Anteile 0 → Schwarz ${SW('#000000')}, alle 255 → Weiß ${SW('#FFFFFF')}, alle gleich → ein Grauton ${SW('#808080')}.</li>
+  </ul>`,
+  aufgaben: [
+  { typ: 'felder', stufe: 1,
+    text: `<p>Gib die Farbanteile der Farbe <code>#2E8B57</code> ${SW('#2E8B57')} als Dezimalzahlen an.</p>`,
+    felder: [
+      { l: 'Rot:', art: 'dez', soll: 46, w: '6rem', tipps: [[v => v === 214, 'Die erste Ziffer (2) steht an der 16er-Stelle: 2 · 16 + 14.']] },
+      { l: 'Grün:', art: 'dez', soll: 139, w: '6rem' },
+      { l: 'Blau:', art: 'dez', soll: 87, w: '6rem', tipps: [[v => v === 57, '57 ist die Hexadezimalzahl. Umrechnen: 5 · 16 + 7.']] }
+    ],
+    weg: '<p><code>2E</code> = 2 · 16 + 14 = 46 · <code>8B</code> = 8 · 16 + 11 = 139 · <code>57</code> = 5 · 16 + 7 = 87</p>' },
+  { typ: 'felder', stufe: 2,
+    text: '<p>Gib die Hex-Farbcodes an. Neben dem Eingabefeld siehst du, welche Farbe dein Code ergibt.</p>',
+    felder: [
+      { l: 'Rot 255, Grün 215, Blau 0:', art: 'farbe', soll: 'FFD700', w: '9rem' },
+      { l: 'Rot 0, Grün 128, Blau 128:', art: 'farbe', soll: '008080', w: '9rem' },
+      { l: 'Rot 18, Grün 52, Blau 86:', art: 'farbe', soll: '123456', w: '9rem', tipps: [[v => v === '183456', 'Die Zahlen sind dezimal. 18 = 1 · 16 + 2 = <code>12</code>.']] }
+    ],
+    weg: '<p>215 : 16 = 13 R 7 → <code>D7</code>, also <code>#FFD700</code> (Gold). 128 = <code>80</code>, 0 = <code>00</code>: <code>#008080</code> (Petrol). Jeder Anteil hat genau zwei Ziffern, auch <code>00</code>. 18 = <code>12</code>, 52 = <code>34</code>, 86 = <code>56</code>: <code>#123456</code>.</p>' },
+  { typ: 'mc', stufe: 2,
+    text: 'Welche Aussagen über Hex-Farbcodes sind richtig?',
+    optionen: [
+      { t: '<code>#00FF00</code> ist reines Grün.', r: true, e: `Rot 0, Grün 255, Blau 0. ${SW('#00FF00')}` },
+      { t: '<code>#0000FF</code> ist reines Rot, weil das erste Byte <code>FF</code> enthält.', r: false, e: `Die Reihenfolge ist Rot, Grün, Blau. <code>FF</code> steht hier beim Blauanteil. ${SW('#0000FF')}` },
+      { t: '<code>#FFFF00</code> ist Gelb.', r: true, e: `Rotes und grünes Licht mischen sich zu Gelb. ${SW('#FFFF00')}` },
+      { t: '<code>#800000</code> ist ein helleres Rot als <code>#FF0000</code>.', r: false, e: `<code>80</code> = 128 ist weniger Rot als <code>FF</code> = 255, also dunkler. ${SW('#800000')} ${SW('#FF0000')}` },
+      { t: 'Bei einem Grauton sind alle drei Farbanteile gleich groß.', r: true, e: `Zum Beispiel <code>#404040</code> ${SW('#404040')} oder <code>#C0C0C0</code> ${SW('#C0C0C0')}.` },
+      { t: 'Mit Hex-Farbcodes lassen sich genau 16 777 216 verschiedene Farben darstellen.', r: true, e: '24 Bit: 2<sup>24</sup> = 256 · 256 · 256 = 16 777 216.' },
+      { t: '<code>#FF8000</code> und <code>#ff8000</code> sind verschiedene Farben.', r: false, e: 'Bei Hexadezimalziffern spielt Groß- oder Kleinschreibung keine Rolle.' },
+      { t: '<code>#FFF</code> ist ein gültiger Code im Format <code>#RRGGBB</code>.', r: false, e: 'Im Format <code>#RRGGBB</code> braucht man genau sechs Ziffern. (Manche Programme kennen zusätzlich eine Kurzschreibweise mit drei Ziffern, das ist aber ein anderes Format.)' }
+    ] },
+  { typ: 'felder', stufe: 3,
+    text: '<p>Rechne mit Farbcodes.</p>',
+    felder: [
+      { l: `<code>#C86432</code> ${SW('#C86432')} soll halb so hell werden: jeder Anteil wird halbiert. Neuer Code:`, art: 'farbe', soll: '643219', w: '9rem',
+        tipps: [[v => v === '643216', 'Prüfe den Blauanteil: 32<sub>16</sub> = 50, die Hälfte ist 25 = 19<sub>16</sub>.']] },
+      { l: 'Gegenfarbe von <code>#FF8000</code>: Jeder Anteil wird von 255 abgezogen.', art: 'farbe', soll: '007FFF', w: '9rem',
+        tipps: [[v => v === '0080FF', '255 − 128 = 127, nicht 128.']] },
+      { l: 'Ein Foto hat 4000 × 3000 Pixel mit je 24 Bit Farbe. So viele Byte belegt es ohne Komprimierung:', art: 'dez', soll: 36000000, w: '12rem',
+        tipps: [[v => v === 288000000, 'Das ist die Anzahl der Bit. Ein Byte hat 8 Bit.'], [v => v === 12000000, 'Jedes Pixel braucht 3 Byte (Rot, Grün, Blau).']] }
+    ],
+    weg: '<p><code>C8</code> = 200 → 100 = <code>64</code> · <code>64</code> = 100 → 50 = <code>32</code> · <code>32</code> = 50 → 25 = <code>19</code>, also <code>#643219</code>.<br>Gegenfarbe: 255 − 255 = 0 → <code>00</code>, 255 − 128 = 127 → <code>7F</code>, 255 − 0 = 255 → <code>FF</code>: <code>#007FFF</code>.<br>4000 · 3000 = 12 000 000 Pixel, je 3 Byte → 36 000 000 Byte (das sind etwa 36 MB).</p>' }
+  ] },
+
+// ─────────────────────────────────────────────────────────────────── 6
+{ id: 'k6', titel: 'Klassen und Objekte in Java', klasse: true,
+  text: `<p>Die Klasse <code>Getraenkeautomat</code> (links bzw. oben) ist ähnlich aufgebaut wie unsere Klasse <code>Auto</code>. Erinnerung:</p>
+  <ul>
+    <li>Eine <b>Klasse</b> ist der Bauplan, nach dem Objekte erzeugt werden (<code>new Getraenkeautomat()</code>). Jedes <b>Objekt</b> hat eigene Werte seiner <b>Attribute</b>; zusammen bilden sie seinen <b>Zustand</b>. Der <b>Konstruktor</b> setzt die Startwerte.</li>
+    <li><b>Methoden</b> legen fest, was ein Objekt kann. Ein <b>Parameter</b> (z. B. <code>int pAnzahl</code>) übergibt der Methode einen Wert. Eine Methode mit <b>Rückgabewert</b> liefert mit <code>return</code> einen Wert; vor ihrem Namen steht dann sein Datentyp statt <code>void</code>.</li>
+    <li><b>Getter</b> (<code>gib…</code>, <code>ist…</code>) geben den Wert eines Attributs zurück, <b>Setter</b> (<code>setze…</code>) setzen ein Attribut auf den übergebenen Wert.</li>
+    <li>Im <b>Klassendiagramm</b> steht der Datentyp hinter dem Namen: <code>+ verkaufe(pAnzahl : int)</code>, <code>+ berechneWarenwert() : int</code>.</li>
+  </ul>
+  <details class="mehr"><summary>So wird dein Java-Code geprüft</summary>
+    <p>1. <b>Übersetzen:</b> Schon beim Tippen wird dein Code wie in BlueJ übersetzt. Fehlermeldungen haben denselben Wortlaut wie in BlueJ, dazu kommt ein Hinweis. Die Zeilennummer bezieht sich auf dein Eingabefeld.</p>
+    <p>2. <b>Testen:</b> Beim Prüfen wird deine Methode an vielen Automaten mit verschiedenen Attributwerten aufgerufen und mit der Musterlösung verglichen: Rückgabewert, alle Attributwerte danach und Ausgaben auf der Konsole. Jede Schreibweise, die dasselbe bewirkt, ist richtig.</p>
+    <p>3. Ist ein Test fehlgeschlagen, siehst du, mit welchem Automaten und welchem Aufruf, was herauskommen sollte und was bei dir herauskommt.</p>
+    <p>Bedingte Anweisungen (<code>if</code>) brauchst du hier nicht.</p>
+  </details>`,
+  aufgaben: [
+  { typ: 'mc', stufe: 1,
+    text: 'Welche Aussagen über die Klasse <code>Getraenkeautomat</code> sind richtig?',
+    optionen: [
+      { t: 'Jeder Automat, den man mit <code>new Getraenkeautomat()</code> erzeugt, ist ein Objekt dieser Klasse.', r: true, e: 'Die Klasse ist der Bauplan, die Objekte sind die nach ihm hergestellten Exemplare.' },
+      { t: 'Zwei Objekte der Klasse haben immer dieselben Attributwerte, weil sie nach demselben Bauplan erzeugt wurden.', r: false, e: 'Direkt nach dem Erzeugen ja, danach nicht unbedingt: Jedes Objekt hat seinen eigenen Zustand. Verkauft man bei einem Automaten, ändert sich der andere nicht.' },
+      { t: 'Der Konstruktor wird bei jedem Erzeugen eines Objekts ausgeführt.', r: true, e: 'Er setzt die Startwerte, hier z. B. <code>bestand = 20</code>.' },
+      { t: 'Die Klasse hat fünf Attribute.', r: true, e: '<code>sorte</code>, <code>bestand</code>, <code>preis</code>, <code>einnahmen</code> und <code>eingeschaltet</code>.' },
+      { t: 'Ein neuer Automat ist eingeschaltet, weil <code>eingeschaltet</code> ein Attribut vom Datentyp <code>boolean</code> ist.', r: false, e: 'Der Konstruktor setzt <code>this.eingeschaltet = false;</code>. Der Datentyp sagt nur, dass es um <code>true</code> oder <code>false</code> geht.' },
+      { t: '<code>private</code> bedeutet: Andere Klassen kommen nur über Methoden an die Werte der Attribute.', r: true, e: 'Deshalb braucht man z. B. Getter wie <code>gibEinnahmen()</code>.' },
+      { t: '<code>verkaufe</code> ist ein Setter, weil die Methode einen Parameter hat und Attribute verändert.', r: false, e: 'Ein Setter setzt ein Attribut auf den übergebenen Wert. <code>verkaufe</code> verringert bzw. erhöht die bisherigen Werte.' }
+    ] },
+  { typ: 'luecke', stufe: 1,
+    text: '<p>Die Klasse soll einen Getter für das Attribut <code>bestand</code> bekommen. Fülle die Lücken.</p>',
+    vorlage: '/**\n * Gibt den Bestand zurück.\n */\npublic [[int]] gibBestand()\n{\n    [[return]] [[this.bestand]];\n}',
+    name: 'gibBestand', params: [], ret: 'int',
+    anzahlTests: 6,
+    fehler: [{ werte: ['int', 'return', 'this.preis'], h: 'Du gibst das falsche Attribut zurück.' }] },
+  { typ: 'mc', stufe: 2,
+    text: 'Welche Zeilen gehören <b>genau so</b> in das Klassendiagramm der Klasse <code>Getraenkeautomat</code>?',
+    optionen: [
+      { t: '<code>- bestand : int</code>', r: true, e: 'Attribut: <code>-</code> für <code>private</code>, Datentyp hinter dem Namen.' },
+      { t: '<code>- int preis</code>', r: false, e: 'Das ist an Java angelehnt. Richtig: <code>- preis : int</code>' },
+      { t: '<code>+ verkaufe(pAnzahl : int)</code>', r: true, e: 'Methode mit Parameter, ohne Rückgabewert.' },
+      { t: '<code>+ setzePreis(pPreis : int) : int</code>', r: false, e: '<code>setzePreis</code> ist eine <code>void</code>-Methode. Richtig: <code>+ setzePreis(pPreis : int)</code>' },
+      { t: '<code>+ berechneWarenwert() : int</code>', r: true, e: 'Datentyp des Rückgabewerts hinter den Klammern.' },
+      { t: '<code>+ schalteAus() : void</code>', r: false, e: 'Bei Methoden ohne Rückgabewert lässt man im Klassendiagramm den Datentyp ganz weg. Richtig: <code>+ schalteAus()</code>' },
+      { t: '<code>+ istEingeschaltet() : true</code>', r: false, e: '<code>true</code> ist ein Wert, kein Datentyp. Richtig: <code>+ istEingeschaltet() : boolean</code>' },
+      { t: '<code>+ gibSorte() : String</code>', r: true, e: 'Getter mit Rückgabetyp <code>String</code>.' }
+    ] },
+  { typ: 'felder', stufe: 2,
+    text: `<p>Ein neuer Automat <code>a1</code> wird erzeugt. Dann werden nacheinander aufgerufen:</p>
+      <div class="code"><pre class="java">a1.setzePreis(150);\na1.verkaufe(4);\na1.schalteEin();\na1.verkaufe(3);</pre></div>
+      <p>Gib die Werte danach an.</p>`,
+    felder: [
+      { l: 'Wert von <code>bestand</code>:', art: 'dez', soll: 13, w: '7rem', tipps: [[v => v === 27, '<code>verkaufe</code> verringert den Bestand.'], [v => v === 17, 'Beide Verkäufe zählen: 4 + 3 Flaschen.']] },
+      { l: 'Wert von <code>einnahmen</code>:', art: 'dez', soll: 1050, w: '7rem', tipps: [[v => v === 840, 'Der Preis wurde vor dem ersten Verkauf auf 150 gesetzt.'], [v => v === 450, 'Die Einnahmen werden bei jedem Verkauf erhöht, nicht neu gesetzt.']] },
+      { l: 'Rückgabewert von <code>a1.berechneWarenwert()</code>:', art: 'dez', soll: 1950, w: '7rem', tipps: [[v => v === 1560, 'Der aktuelle Preis ist 150.'], [v => v === 3000, 'Es werden nur die Flaschen gezählt, die noch im Automaten sind.']] },
+      { l: 'Rückgabewert von <code>a1.istEingeschaltet()</code>:', art: 'auswahl', soll: 'true', optionen: [['true', 'true'], ['false', 'false'], ['"true"', '"true"']] }
+    ],
+    weg: '<p>Start: <code>bestand = 20</code>, <code>preis = 120</code>, <code>einnahmen = 0</code>. Nach <code>setzePreis(150)</code>: <code>preis = 150</code>. Nach <code>verkaufe(4)</code>: <code>bestand = 16</code>, <code>einnahmen = 0 + 4 · 150 = 600</code>. Nach <code>verkaufe(3)</code>: <code>bestand = 13</code>, <code>einnahmen = 600 + 450 = 1050</code>.<br>Warenwert 13 · 150 = 1950. <code>schalteEin()</code> hat <code>eingeschaltet</code> auf <code>true</code> gesetzt, und <code>istEingeschaltet()</code> liefert den Wahrheitswert <code>true</code>, keinen Text.</p>' },
+  { typ: 'java', stufe: 2, modus: 'rumpf',
+    text: '<p>Die Methode <code>fuelleAuf</code> soll den Bestand um die übergebene Anzahl Flaschen <b>erhöhen</b>. Ergänze den Rumpf.</p>',
+    doku: '/**\n * Erhöht den Bestand um die übergebene Anzahl.\n */',
+    kopf: 'public void fuelleAuf(int pAnzahl)',
+    loesung: 'this.bestand = this.bestand + pAnzahl;',
+    args: [[1, 30]],
+    fehler: [
+      { code: 'this.bestand = pAnzahl;', h: 'So setzt du den Bestand auf die übergebene Anzahl (wie ein Setter). Der alte Bestand geht dabei verloren.' },
+      { code: 'pAnzahl = this.bestand + pAnzahl;', h: 'Du speicherst das Ergebnis im Parameter. Der ist nach dem Ende der Methode weg, das Attribut bleibt unverändert. Links vom = muss das Attribut stehen.' },
+      { code: 'this.bestand = this.bestand + 1;', h: 'Du erhöhst immer nur um 1. Um wie viel erhöht werden soll, steht im Parameter.' },
+      { code: 'this.bestand = this.bestand - pAnzahl;', h: 'Du verringerst den Bestand. Beim Auffüllen kommen Flaschen dazu.' }
+    ] },
+  { typ: 'luecke', stufe: 2,
+    text: '<p>Die Methode <code>berechnePreisFuer</code> soll zurückgeben, wie viel <code>pAnzahl</code> Flaschen zusammen kosten (in Cent). Der Zustand des Automaten ändert sich dabei nicht. Fülle die Lücken, auch im Methodenkopf.</p>',
+    vorlage: '/**\n * Gibt den Preis für pAnzahl Flaschen in Cent zurück.\n */\npublic [[int]] berechnePreisFuer([[int]] pAnzahl)\n{\n    return [[pAnzahl * this.preis]];\n}',
+    name: 'berechnePreisFuer', params: ['int'], ret: 'int',
+    args: [[1, 30]],
+    fehler: [
+      { werte: ['int', 'int', 'pAnzahl + this.preis'], h: 'Du addierst Anzahl und Preis. Jede Flasche kostet <code>preis</code> Cent.' },
+      { werte: ['int', 'int', 'this.preis'], h: 'Das ist der Preis für eine einzige Flasche.' },
+      { werte: ['int', 'int', 'this.bestand * this.preis'], h: 'Das ist der Wert aller Flaschen im Automaten (wie <code>berechneWarenwert()</code>). Gefragt ist der Preis für <code>pAnzahl</code> Flaschen.' }
+    ] },
+  { typ: 'mc', stufe: 2,
+    text: 'Die Klasse soll einen Setter für das Attribut <code>sorte</code> bekommen. Welche Umsetzungen übersetzt BlueJ ohne Fehler <b>und</b> sie tun das Richtige?',
+    optionen: [
+      { code: 'public void setzeSorte(String pSorte)\n{\n    this.sorte = pSorte;\n}', r: true, e: 'So sieht ein Setter aus.' },
+      { code: 'public void setzeSorte(pSorte : String)\n{\n    this.sorte = pSorte;\n}', r: false, e: 'Das ist die Schreibweise des Klassendiagramms. BlueJ meldet „&lt;ID&gt; erwartet“.' },
+      { code: 'public void setzeSorte(String pSorte)\n{\n    pSorte = this.sorte;\n}', r: false, e: 'Wird übersetzt, aber die Zuweisung ist verkehrt herum: Der Parameter bekommt den alten Wert des Attributs, das Attribut bleibt unverändert.' },
+      { code: 'public String setzeSorte(String pSorte)\n{\n    this.sorte = pSorte;\n}', r: false, e: 'Mit dem Rückgabetyp <code>String</code> müsste die Methode einen Wert zurückgeben: „Rückgabeanweisung fehlt“.' },
+      { code: 'public void setzeSorte(String pSorte)\n{\n    this.sorte = "pSorte";\n}', r: false, e: 'Wird übersetzt, aber <code>sorte</code> bekommt immer den Text <code>pSorte</code>, nicht den übergebenen Wert.' },
+      { code: 'public void setzeSorte(string pSorte)\n{\n    this.sorte = pSorte;\n}', r: false, e: 'Java unterscheidet Groß- und Kleinschreibung: <code>string</code> ist unbekannt („Symbol nicht gefunden“).' },
+      { code: 'public void setzeSorte(String pSorte)\n{\n    sorte = pSorte;\n}', r: true, e: 'Auch das ist richtig: Ohne <code>this.</code> ist trotzdem das Attribut gemeint, weil es keinen Parameter mit dem Namen <code>sorte</code> gibt. Mit <code>this.</code> ist es aber deutlicher.' }
+    ] },
+  { typ: 'luecke', stufe: 2,
+    text: `<p>Die Methode <code>erstellePreisschild</code> soll einen Text zurückgeben. Bei einem neuen Automaten lautet er genau so:</p>
+      <div class="code"><pre>Wasser für 120 Cent</pre></div>
+      <p>Fülle die Lücken so, dass die Methode für jeden Automaten mit dessen Werten funktioniert. Achte auf Anführungszeichen und Leerzeichen.</p>`,
+    vorlage: 'public String erstellePreisschild()\n{\n    return [[this.sorte]] + [[" für "]] + this.preis + [[" Cent"]];\n}',
+    name: 'erstellePreisschild', params: [], ret: 'String',
+    fehler: [
+      { werte: ['"Wasser"', '" für "', '" Cent"'], h: 'Die Sorte ist fest eingetippt. Sie muss aus dem Attribut <code>sorte</code> des jeweiligen Automaten kommen.' },
+      { werte: ['"this.sorte"', '" für "', '" Cent"'], h: 'Was in Anführungszeichen steht, wird wörtlich übernommen. So steht im Text <code>this.sorte</code> statt der Sorte. Für den Wert des Attributs schreibst du <code>this.sorte</code> ohne Anführungszeichen.' }
+    ] },
+  { typ: 'mc', stufe: 3,
+    text: 'Welche Aussagen sind richtig?',
+    optionen: [
+      { t: 'Ein Aufruf von <code>berechneWarenwert()</code> verändert den Zustand des Automaten nicht.', r: true, e: 'Die Methode rechnet nur und gibt das Ergebnis zurück. Es gibt keine Zuweisung an ein Attribut.' },
+      { t: 'In <code>verkaufe</code> dürfte man die beiden Zeilen vertauschen, ohne dass sich am Ergebnis etwas ändert.', r: true, e: 'Die Berechnung der Einnahmen benutzt <code>pAnzahl</code> und <code>preis</code>, aber nicht <code>bestand</code>. Die Reihenfolge spielt hier also keine Rolle.' },
+      { t: 'Nach <code>verkaufe(-2)</code> hat der Automat 2 Flaschen mehr, und die Einnahmen sind gesunken.', r: true, e: '<code>bestand - (-2)</code> erhöht den Bestand, <code>einnahmen + (-2) * preis</code> verringert die Einnahmen. Ob die Werte sinnvoll sind, prüft die Methode nicht.' },
+      { t: 'Ruft man <code>schalteEin()</code> zweimal hintereinander auf, ist der Automat danach wieder ausgeschaltet.', r: false, e: '<code>schalteEin()</code> setzt <code>eingeschaltet</code> jedes Mal auf <code>true</code>. Es wird nicht umgeschaltet.' },
+      { t: 'Ein Aufruf von <code>setzePreis(200)</code> verändert die Einnahmen nicht, wohl aber die Einnahmen späterer Verkäufe.', r: true, e: '<code>setzePreis</code> ändert nur <code>preis</code>. Erst <code>verkaufe</code> rechnet mit dem neuen Preis.' },
+      { t: 'Mit <code>return this.bestand, this.preis;</code> gibt eine Methode zwei Werte auf einmal zurück.', r: false, e: 'Eine Methode gibt genau einen Wert zurück. Diese Zeile übersetzt BlueJ nicht.' },
+      { t: 'Ein Parameter wie <code>pAnzahl</code> ist nur bekannt, solange die Methode ausgeführt wird.', r: true, e: 'Darum sieht man ihn auch nicht im Inspektor.' }
+    ] },
+  { typ: 'java', stufe: 3, modus: 'methode',
+    text: `<p>Im Klassendiagramm steht die Zeile <code>+ berechneEinnahmenNach(pAnzahl : int) : int</code>.</p>
+      <p>Die Methode soll zurückgeben, wie hoch die Einnahmen in Cent <i>wären</i>, wenn man <code>pAnzahl</code> weitere Flaschen verkaufen würde. Der Zustand des Automaten soll sich dabei <b>nicht</b> ändern.</p>
+      <p>Schreibe die <b>vollständige Methode</b> (Methodenkopf und Rumpf).</p>`,
+    name: 'berechneEinnahmenNach', params: ['int'], ret: 'int',
+    loesung: 'public int berechneEinnahmenNach(int pAnzahl)\n{\n    return this.einnahmen + pAnzahl * this.preis;\n}',
+    args: [[1, 20]],
+    fehler: [
+      { code: 'public int berechneEinnahmenNach(int pAnzahl)\n{\n    return pAnzahl * this.preis;\n}', h: 'Die bisherigen Einnahmen fehlen.' },
+      { code: 'public int berechneEinnahmenNach(int pAnzahl)\n{\n    return this.einnahmen + pAnzahl;\n}', h: 'Du addierst die Anzahl der Flaschen, nicht ihren Preis.' },
+      { code: 'public int berechneEinnahmenNach(int pAnzahl)\n{\n    this.verkaufe(pAnzahl);\n    return this.einnahmen;\n}', h: 'Der Rückgabewert stimmt, aber du hast wirklich verkauft: <code>bestand</code> und <code>einnahmen</code> haben sich verändert. Die Methode soll nur ausrechnen.' },
+      { code: 'public int berechneEinnahmenNach(int pAnzahl)\n{\n    this.einnahmen = this.einnahmen + pAnzahl * this.preis;\n    return this.einnahmen;\n}', h: 'Der Rückgabewert stimmt, aber du hast das Attribut <code>einnahmen</code> verändert. Die Methode soll nur ausrechnen und zurückgeben.' }
+    ] },
+  { typ: 'java', stufe: 3, modus: 'methode',
+    text: `<p>Im Klassendiagramm steht die Zeile <code>+ erstelleAnzeige() : String</code>.</p>
+      <p>Die Methode soll einen Text <b>zurückgeben</b>, der den Automaten beschreibt. Bei einem neuen Automaten lautet er genau so:</p>
+      <div class="code"><pre>Wasser: 20 Stück zu 120 Cent</pre></div>
+      <p>Schreibe die <b>vollständige Methode</b>. Sie soll für jeden Automaten mit dessen Werten funktionieren.</p>`,
+    name: 'erstelleAnzeige', params: [], ret: 'String',
+    loesung: 'public String erstelleAnzeige()\n{\n    return this.sorte + ": " + this.bestand + " Stück zu " + this.preis + " Cent";\n}',
+    fehler: [
+      { code: 'public String erstelleAnzeige()\n{\n    return "Wasser: 20 Stück zu 120 Cent";\n}', h: 'Der Text ist fest eingetippt. Er muss aus den Attributwerten des jeweiligen Automaten zusammengesetzt werden.' }
+    ] }
+  ] }
+];
+</script>
+
+<script>
+// ════════════════════════════════════════════════════════════════════
+//  AUFBAU DER SEITE
+// ════════════════════════════════════════════════════════════════════
+const ALLE = [], RICHTIG = new Set(), GEPRUEFT = new Set();
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const typName = { mc: 'Ankreuzen', felder: 'Eingeben', pc: 'Programmieren', java: 'Programmieren', luecke: 'Lücken füllen' };
+const stufeName = { 1: '★ Grundlagen', 2: '★★ Anwenden', 3: '★★★ Vertiefen' };
+
+// Pseudozufall mit festem Startwert: gleiche Tests bei jedem Prüfen
+function zufallsquelle(seed) {
+  let s = seed >>> 0;
+  const r = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+  return (a, b, schritt) => { schritt = schritt || 1; return a + schritt * Math.floor(r() * (Math.floor((b - a) / schritt) + 1)); };
+}
+function mischen(a, seed) {
+  const r = a.slice(), z = zufallsquelle(seed);
+  for (let i = r.length - 1; i > 0; i--) { const j = z(0, i); [r[i], r[j]] = [r[j], r[i]]; }
+  return r;
+}
+
+// ── Java-Darstellung in BlueJ-Farben ─────────────────────────────
+const GRUPPEN = {
+  'j-mod': 'public private protected static final abstract if else while do for switch case break continue return try catch finally throw throws new instanceof default',
+  'j-dekl': 'class interface enum extends implements import package void boolean byte char short int long float double',
+  'j-lit': 'this super true false null'
+};
+const WORT = {};
+for (const [k, liste] of Object.entries(GRUPPEN)) liste.split(' ').forEach(w => WORT[w] = k);
+function hebeHervor(text) {
+  const re = /(\/\*\*[\s\S]*?\*\/)|(\/\*[\s\S]*?\*\/)|(\/\/[^\n]*)|("(?:[^"\\\n]|\\.)*")|('(?:[^'\\\n]|\\.)*')|\b([A-Za-z_]\w*)\b/g;
+  let aus = '', pos = 0, m;
+  while ((m = re.exec(text))) {
+    aus += esc(text.slice(pos, m.index));
+    let cls = null;
+    if (m[1]) cls = 'j-doc'; else if (m[2] || m[3]) cls = 'j-kom';
+    else if (m[4] || m[5]) cls = 'j-str'; else if (m[6]) cls = WORT[m[6]] || null;
+    aus += cls ? `<span class="${cls}">${esc(m[0])}</span>` : esc(m[0]);
+    pos = re.lastIndex;
+  }
+  return aus + esc(text.slice(pos));
+}
+function faerbeCode(wurzel) {
+  wurzel.querySelectorAll('pre.java').forEach(pre => {
+    if (pre.dataset.roh !== undefined) return;
+    const roh = pre.textContent;
+    pre.dataset.roh = roh;
+    let html = hebeHervor(roh);
+    if (pre.hasAttribute('data-zeilennummern')) html = html.split('\n').map((z, i) => `<span class="zn">${i + 1}</span>${z}`).join('\n');
+    pre.innerHTML = html;
+  });
+}
+
+// ── ASCII-Tabelle ────────────────────────────────────────────────
+function asciiTabelle() {
+  const ziel = document.getElementById('ascii-tabelle');
+  if (!ziel) return;
+  const hex = '0123456789ABCDEF';
+  let h = '<table class="tab ascii"><tr><th></th>' + [...hex].map(c => `<th>${c}</th>`).join('') + '</tr>';
+  for (let zeile = 2; zeile <= 7; zeile++) {
+    h += `<tr><th>${zeile}</th>`;
+    for (let sp = 0; sp < 16; sp++) {
+      const code = zeile * 16 + sp;
+      if (code === 32) h += '<td class="steuer">SP</td>';
+      else if (code === 127) h += '<td class="steuer">DEL</td>';
+      else h += `<td>${esc(String.fromCharCode(code))}</td>`;
+    }
+    h += '</tr>';
+  }
+  ziel.innerHTML = h + '</table>';
+}
+
+// ── Eingaben lesen ───────────────────────────────────────────────
+//  Rückgabe: { v } oder { format: 'Hinweis zur Schreibweise' }
+const LESER = {
+  dez(s) {
+    const t = s.replace(/[\s.’'_]/g, '');
+    if (!/^-?\d+$/.test(t)) return { format: 'Gib eine ganze Dezimalzahl ein (nur Ziffern).' };
+    return { v: Number(t) };
+  },
+  bin(s, f) {
+    const t = s.replace(/[\s|_]/g, '').replace(/^0b/i, '');
+    if (!/^[01]+$/.test(t)) return { format: 'Eine Binärzahl besteht nur aus den Ziffern 0 und 1.' };
+    if (f.stellen && t.length !== f.stellen) return { format: `Gib die Binärzahl mit genau ${f.stellen} Stellen an (mit führenden Nullen).` };
+    return { v: parseInt(t, 2) };
+  },
+  hex(s) {
+    const t = s.replace(/\s/g, '').replace(/^(0x|#)/i, '');
+    if (!/^[0-9a-f]+$/i.test(t)) return { format: 'Erlaubt sind die Ziffern 0–9 und A–F (davor darf 0x stehen).' };
+    return { v: parseInt(t, 16), roh: t.toUpperCase() };
+  },
+  text(s) { return { v: s.replace(/^\s+|\s+$/g, '') }; },
+  zeichen(s) {
+    const t = s.length === 1 ? s : s.trim();
+    if ([...t].length !== 1) return { format: 'Gib genau ein Zeichen ein.' };
+    return { v: t };
+  },
+  hexliste(s) {
+    const teile = s.trim().split(/[\s,;]+/).filter(Boolean).map(x => x.replace(/^0x/i, ''));
+    if (!teile.length || teile.some(x => !/^[0-9a-f]{1,2}$/i.test(x))) return { format: 'Gib die Codes als zweistellige Hexadezimalzahlen ein, durch Leerzeichen getrennt (z. B. 41 42 43).' };
+    return { v: teile.map(x => parseInt(x, 16)) };
+  },
+  ip(s) {
+    const t = s.replace(/\s/g, '');
+    if (!/^\d{1,3}(\.\d{1,3}){3}$/.test(t)) return { format: 'Punktnotation: vier Dezimalzahlen, durch Punkte getrennt.' };
+    const b = t.split('.').map(Number);
+    if (b.some(x => x > 255)) return { format: 'Jede der vier Zahlen muss zwischen 0 und 255 liegen.' };
+    return { v: b.join('.') };
+  },
+  ipbin(s) {
+    const t = s.replace(/\s/g, '');
+    const b = t.split('.');
+    if (b.length !== 4 || b.some(x => !/^[01]+$/.test(x))) return { format: 'Binärdarstellung: vier Bytes aus 0 und 1, durch Punkte getrennt.' };
+    if (b.some(x => x.length !== 8)) return { format: 'Schreibe jedes Byte mit genau 8 Stellen (führende Nullen nicht vergessen).' };
+    return { v: b.join('.') };
+  },
+  farbe(s) {
+    const t = s.replace(/\s/g, '').replace(/^#/, '');
+    if (!/^[0-9a-f]+$/i.test(t)) return { format: 'Ein Hex-Farbcode besteht aus # und sechs Hexadezimalziffern.' };
+    if (t.length !== 6) return { format: 'Gib genau sechs Hexadezimalziffern an: zwei für jeden Farbanteil (auch 00).' };
+    return { v: t.toUpperCase() };
+  },
+  auswahl(s) { return s ? { v: s } : { format: 'Wähle eine Antwort aus.' }; }
+};
+const gleich = (a, b) => Array.isArray(a) ? Array.isArray(b) && a.length === b.length && a.every((x, i) => x === b[i]) : a === b;
+
+function sollAlsEingabe(f) {
+  switch (f.art) {
+    case 'bin': return f.soll.toString(2).padStart(f.stellen || 0, '0');
+    case 'hex': return f.soll.toString(16).toUpperCase();
+    case 'hexliste': return f.soll.map(x => x.toString(16).toUpperCase().padStart(2, '0')).join(' ');
+    case 'farbe': return '#' + f.soll;
+    default: return String(f.soll);
+  }
+}
+
+// ── Lückentexte im Java-Code ─────────────────────────────────────
+//  In der Vorlage steht jede Lücke als [[Musterlösung]].
+const LUECKE_RE = /\[\[(.*?)\]\]/g;
+const fuelle = (vorlage, werte) => { let i = 0; return vorlage.replace(LUECKE_RE, () => werte[i++]); };
+KONTEXTE.forEach(k => k.aufgaben.forEach(a => {
+  if (a.typ !== 'luecke') return;
+  a.modus = 'methode';
+  a.soll = [...a.vorlage.matchAll(LUECKE_RE)].map(m => m[1]);
+  a.loesung = fuelle(a.vorlage, a.soll);
+  (a.fehler || []).forEach(f => f.code = fuelle(a.vorlage, f.werte));
+}));
+function lueckenHTML(a, id) {
+  let gi = 0;
+  return a.vorlage.split('\n').map((zeile, zi) => {
+    let h = '', pos = 0, m;
+    const re = new RegExp(LUECKE_RE.source, 'g');
+    while ((m = re.exec(zeile))) {
+      h += hebeHervor(zeile.slice(pos, m.index));
+      // Breite nur grob nach Länge der Lösung (verrät sie nicht), wächst beim Tippen mit
+      const breite = m[1].length <= 6 ? 8 : m[1].length <= 12 ? 14 : 22;
+      h += `<input type="text" data-key="${id}_l${gi++}" data-breite="${breite}" style="width:${breite}ch" autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="Lücke ${gi}">`;
+      pos = re.lastIndex;
+    }
+    return `<span class="zn">${zi + 1}</span>` + h + hebeHervor(zeile.slice(pos));
+  }).join('\n');
+}
+const istJava = a => a.typ === 'java' || a.typ === 'luecke';
+function codeVon(eintrag) {
+  const { box, aufg: a } = eintrag;
+  if (a.typ === 'luecke') {
+    const werte = [...box.querySelectorAll('.lueckencode input')].map(i => i.value);
+    return werte.some(w => !w.trim()) ? '' : fuelle(a.vorlage, werte);
+  }
+  const ta = box.querySelector('textarea');
+  return ta ? ta.value : '';
+}
+function setzeCode(eintrag, wert) {
+  const { box, aufg: a } = eintrag;
+  if (a.typ === 'luecke') { box.querySelectorAll('.lueckencode input').forEach((inp, i) => inp.value = wert[i]); lueckenBreite(box); }
+  else { const ta = box.querySelector('textarea'); ta.value = wert; ta._anpassen(); }
+}
+function lueckenBreite(box) {
+  box.querySelectorAll('.lueckencode input').forEach(inp => inp.style.width = Math.max(+inp.dataset.breite, inp.value.length + 2) + 'ch');
+}
+const hatEingabe = x => x.aufg.typ === 'luecke' ? [...x.box.querySelectorAll('.lueckencode input')].some(i => i.value.trim()) : !!x.box.querySelector('textarea') && x.box.querySelector('textarea').value.trim() !== '';
+
+// ── Aufbau ───────────────────────────────────────────────────────
+function baue() {
+  const ziel = document.getElementById('aufgaben');
+  const nav = document.getElementById('inhaltsverzeichnis');
+  KONTEXTE.forEach((k, ki) => {
+    const sec = document.createElement('section');
+    sec.className = 'kontext';
+    sec.innerHTML = `<h2 id="${k.id}"><span class="knr">${ki + 1}</span>${k.titel}</h2>`;
+    let spalte = sec;
+    if (k.klasse) {
+      const grid = document.createElement('div'); grid.className = 'mit-klasse';
+      grid.innerHTML = `<aside class="klasse-panel"><div class="klasse-titel">Die Klasse <code>Getraenkeautomat</code></div>
+        <div class="code"><button class="kopieren" type="button">Kopieren</button><pre class="java" data-zeilennummern>${esc(KLASSE_JAVA)}</pre></div></aside><div class="spalte"></div>`;
+      sec.appendChild(grid);
+      spalte = grid.querySelector('.spalte');
+    }
+    const txt = document.createElement('div'); txt.className = 'kontext-text'; txt.innerHTML = k.text;
+    spalte.appendChild(txt);
+    ziel.appendChild(sec);
+    const link = document.createElement('a');
+    link.href = '#' + k.id; link.innerHTML = `${ki + 1} ${k.titel}<span class="zaehler" data-zaehler="${k.id}"></span>`;
+    nav.appendChild(link);
+
+    k.aufgaben.forEach((a, ai) => {
+      const id = `${k.id}a${ai + 1}`;
+      const box = document.createElement('div');
+      box.className = 'aufgabe'; box.id = id; box.dataset.kontext = k.id;
+      let html = `<div class="aufgabe-kopf"><span class="aufgabe-nr">Aufgabe ${ki + 1}.${ai + 1}</span><span class="chip stufe">${stufeName[a.stufe]}</span><span class="chip">${typName[a.typ]}</span><span class="aufgabe-status"></span></div>
+        <div class="aufgabe-text">${a.text}</div>`;
+      if (a.typ === 'mc') {
+        html += `<div class="hinweis-mc">Eine, mehrere oder alle Antworten können richtig sein.</div>`;
+        mischen(a.optionen.map((o, i) => i), (ki + 1) * 100 + ai * 7 + 3).forEach(i => {
+          const o = a.optionen[i];
+          const inh = o.code ? `<div class="code"><pre class="java">${esc(o.code)}</pre></div>` : o.t;
+          html += `<div class="mc-opt" data-richtig="${o.r}"><label><input type="checkbox" data-key="${id}_o${i}"><span class="inh">${inh}</span></label><div class="mc-erkl">${o.e}</div></div>`;
+        });
+      } else if (a.typ === 'felder') {
+        html += '<div class="felder">' + a.felder.map((f, fi) => {
+          let eing;
+          if (f.art === 'auswahl') eing = `<select data-key="${id}_f${fi}"><option value="">– wählen –</option>${f.optionen.map(([w, t]) => `<option value="${esc(w)}">${esc(t)}</option>`).join('')}</select>`;
+          else eing = `<input type="text" data-key="${id}_f${fi}" style="--w:${f.w || '14rem'}" autocomplete="off" spellcheck="false" autocapitalize="off"${f.platz ? ` placeholder="${esc(f.platz)}"` : ''}>`;
+          return `<div class="lbl">${f.l}</div><div class="feld" data-f="${fi}">${eing}${f.nach ? `<span class="nach">${f.nach}</span>` : ''}${f.art === 'farbe' ? '<span class="vorschau-farbe" title="Vorschau"></span>' : ''}<span class="rueck"></span><span class="tipp"></span></div>`;
+        }).join('') + '</div>';
+      } else if (a.typ === 'pc') {
+        html += `<div class="editor pc-editor"><div class="zeilen"><div class="nummern">1</div><textarea data-key="${id}_prog" spellcheck="false" autocomplete="off" autocapitalize="off" rows="12" placeholder="z. B. +1"></textarea></div></div>
+          <div class="uebersetzer">Gib dein Programm ein.</div>
+          <details class="mehr ausprobieren"><summary>Ausprobieren: Programm Schritt für Schritt ablaufen lassen</summary>
+            <div class="regs">Startwerte: ${a.register.map(r => `D${r} = <input type="number" min="0" max="50" value="${r === 3 ? 0 : r === 1 ? 5 : 2}" data-reg="${r}">`).join(' ')}
+              <button class="btn btn-secondary btn-spur" type="button">Ablauf anzeigen</button></div>
+            <div class="spur"></div></details>`;
+      } else if (a.typ === 'luecke') {
+        html += `<div class="code lueckencode"><pre>${lueckenHTML(a, id)}</pre></div>
+          <div class="uebersetzer">Fülle alle Lücken aus.</div>`;
+      } else if (a.typ === 'java') {
+        const festOben = a.modus === 'rumpf' ? `${a.doku ? a.doku + '\n' : ''}${a.kopf}\n{` : '';
+        html += `<div class="editor">${festOben ? `<pre class="fest java">${esc(festOben)}</pre>` : ''}
+          <div class="zeilen"><div class="nummern">1</div><textarea data-key="${id}_code" spellcheck="false" autocomplete="off" autocapitalize="off" rows="${a.modus === 'rumpf' ? 3 : 7}" placeholder="${a.modus === 'rumpf' ? '    …' : 'public …'}"></textarea></div>
+          ${a.modus === 'rumpf' ? '<pre class="fest java">}</pre>' : ''}</div>
+          <div class="uebersetzer">Noch nichts eingegeben.</div>`;
+      }
+      html += `<div class="aktionen"><button class="btn btn-primary btn-pruefen" type="button">Prüfen</button>`;
+      if (a.weg || a.loesung) html += `<button class="btn btn-secondary btn-loesung" type="button">Lösung anzeigen</button>`;
+      html += `</div><div class="rueckmeldung"></div>`;
+      if (a.weg || istJava(a)) html += `<div class="loesungsweg"><div class="titel">Lösungsvorschlag</div>${istJava(a) ? `<div class="code"><pre class="java">${esc(a.modus === 'rumpf' ? `${a.kopf}\n{\n    ${a.loesung}\n}` : a.loesung)}</pre></div><p>Andere Schreibweisen sind auch richtig, wenn alle Tests bestanden werden.</p>` : a.weg}</div>`;
+      box.innerHTML = html;
+      spalte.appendChild(box);
+      const eintrag = { id, aufg: a, box };
+      ALLE.push(eintrag);
+      verdrahte(eintrag);
+    });
+  });
+  asciiTabelle();
+  faerbeCode(document);
+  document.querySelectorAll('.kopieren').forEach(knopf => knopf.addEventListener('click', () => kopiere(knopf)));
+}
+
+async function kopiere(knopf) {
+  const roh = knopf.parentElement.querySelector('pre').dataset.roh;
+  try { await navigator.clipboard.writeText(roh); }
+  catch (e) { const ta = document.createElement('textarea'); ta.value = roh; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+  knopf.textContent = '✓ Kopiert'; knopf.classList.add('ok');
+  setTimeout(() => { knopf.textContent = 'Kopieren'; knopf.classList.remove('ok'); }, 1800);
+}
+
+function verdrahte(eintrag) {
+  const { box, aufg: a } = eintrag;
+  box.querySelector('.btn-pruefen').addEventListener('click', () => pruefe(eintrag));
+  const bl = box.querySelector('.btn-loesung');
+  if (bl) bl.addEventListener('click', () => {
+    const w = box.querySelector('.loesungsweg'); w.classList.toggle('offen');
+    bl.textContent = w.classList.contains('offen') ? 'Lösung ausblenden' : 'Lösung anzeigen';
+  });
+  box.querySelectorAll('[data-key]').forEach(el => {
+    const art = (el.tagName === 'INPUT' && el.type === 'text') || el.tagName === 'TEXTAREA' ? 'input' : 'change';
+    el.addEventListener(art, () => { zuruecksetzen(box); planeSpeichern(); });
+    if (el.tagName === 'INPUT' && el.type === 'text') el.addEventListener('keydown', ev => { if (ev.key === 'Enter') pruefe(eintrag); });
+  });
+  box.querySelectorAll('.feld input').forEach(inp => inp.addEventListener('input', () => farbvorschau(box)));
+  const ta = box.querySelector('textarea');
+  if (ta) {
+    richteEditorEin(ta);
+    const ueb = () => a.typ === 'java' ? uebersetzeJava(eintrag) : liesProgramm(eintrag);
+    let t = null;
+    ta.addEventListener('input', () => { clearTimeout(t); t = setTimeout(ueb, 250); });
+    eintrag.aktualisiere = ueb;
+  }
+  if (a.typ === 'luecke') {
+    let t = null;
+    const ueb = () => uebersetzeJava(eintrag);
+    box.querySelectorAll('.lueckencode input').forEach(inp => inp.addEventListener('input', () => { lueckenBreite(box); clearTimeout(t); t = setTimeout(ueb, 250); }));
+    eintrag.aktualisiere = ueb;
+  }
+  const bs = box.querySelector('.btn-spur');
+  if (bs) bs.addEventListener('click', () => zeigeSpur(eintrag));
+}
+
+function farbvorschau(box) {
+  box.querySelectorAll('.feld').forEach(feld => {
+    const vf = feld.querySelector('.vorschau-farbe');
+    if (!vf) return;
+    const r = LESER.farbe(feld.querySelector('input').value);
+    vf.style.background = r.v ? '#' + r.v : '';
+  });
+}
+
+// Editor: Zeilennummern, Tab = 4 Leerzeichen, Einrückung bei Enter übernehmen, Höhe wächst mit
+function richteEditorEin(ta) {
+  const nr = ta.parentElement.querySelector('.nummern');
+  const minZeilen = +ta.getAttribute('rows') || 3;
+  const anpassen = () => {
+    const n = Math.max(ta.value.split('\n').length, minZeilen);
+    nr.textContent = Array.from({ length: n }, (_, i) => i + 1).join('\n');
+    ta.rows = n;
+  };
+  ta.addEventListener('input', anpassen);
+  ta.addEventListener('keydown', ev => {
+    if (ev.key === 'Tab' && !ev.shiftKey) { ev.preventDefault(); einfuegen(ta, '    '); }
+    else if (ev.key === 'Enter') {
+      const vor = ta.value.slice(0, ta.selectionStart);
+      const zeile = vor.slice(vor.lastIndexOf('\n') + 1);
+      const einr = zeile.match(/^\s*/)[0] + (/\{\s*$/.test(zeile) ? '    ' : '');
+      if (einr) { ev.preventDefault(); einfuegen(ta, '\n' + einr); }
+    }
+  });
+  ta._anpassen = anpassen;
+  anpassen();
+}
+function einfuegen(ta, text) {
+  const s = ta.selectionStart, e = ta.selectionEnd;
+  ta.value = ta.value.slice(0, s) + text + ta.value.slice(e);
+  ta.selectionStart = ta.selectionEnd = s + text.length;
+  ta.dispatchEvent(new Event('input'));
+}
+
+// ════════════════════════════════════════════════════════════════════
+//  JAVA: übersetzen und testen
+// ════════════════════════════════════════════════════════════════════
+let KLASSE = null;
+try { KLASSE = JM.leseKlasse(KLASSE_JAVA); } catch (e) { console.error('Klasse fehlerhaft', e); }
+
+function uebersetzeJava(eintrag) {
+  const { box, aufg: a } = eintrag;
+  const code = codeVon(eintrag);
+  const anz = box.querySelector('.uebersetzer');
+  anz.className = 'uebersetzer';
+  if (a.typ === 'luecke' && !code) {
+    const leer = [...box.querySelectorAll('.lueckencode input')].filter(i => !i.value.trim()).length;
+    anz.textContent = `Fülle alle Lücken aus (noch ${leer} leer).`; return null;
+  }
+  if (!code.trim()) { anz.textContent = 'Noch nichts eingegeben.'; return null; }
+  try {
+    const erg = JM.uebersetze(KLASSE, code, { modus: a.modus, kopf: a.kopf });
+    anz.className = 'uebersetzer ok';
+    anz.textContent = '✓ Klasse übersetzt – keine Syntaxfehler. Klicke auf „Prüfen“, um deine Methode zu testen.';
+    return erg;
+  } catch (e) {
+    if (!(e instanceof JM.JFehler)) { console.error(e); anz.className = 'uebersetzer fehler'; anz.textContent = 'Die Eingabe kann ich nicht lesen.'; return null; }
+    anz.className = 'uebersetzer fehler';
+    const n = code.split('\n').length;
+    const wo = a.modus === 'rumpf' && e.zeile > n ? 'Am Ende der Methode' : a.modus === 'rumpf' && e.zeile < 1 ? 'Im Methodenkopf' : 'Zeile ' + Math.max(1, e.zeile || 1);
+    anz.innerHTML = `✗ <b>${wo}:</b> ${esc(e.message)}${e.hilfe ? `<span class="hilfe">💡 ${esc(e.hilfe)}</span>` : ''}`;
+    return null;
+  }
+}
+
+function zufallsZustand(rnd) {
+  const Zs = JAVA_ZUSTAND;
+  return {
+    sorte: Zs.sorte[rnd(0, Zs.sorte.length - 1)],
+    bestand: rnd(...Zs.bestand), preis: rnd(...Zs.preis), einnahmen: rnd(...Zs.einnahmen),
+    eingeschaltet: rnd(0, 1) === 1
+  };
+}
+function javaTests(a, nr) {
+  const rnd = zufallsquelle(4711 + nr * 31);
+  const params = KLASSE_TESTPARAMS(a);
+  const tests = [{ zustand: JM.neuesObjekt(KLASSE), args: params.map(p => p[0] + Math.floor((p[1] - p[0]) / 3)) }];
+  for (let i = 0; i < (a.anzahlTests || 10); i++) tests.push({ zustand: zufallsZustand(rnd), args: params.map(p => rnd(p[0], p[1])) });
+  return tests;
+}
+function KLASSE_TESTPARAMS(a) { return a.args || []; }
+
+function vergleiche(soll, ist, ret) {
+  const unterschiede = [];
+  if (ist.fehler) return { ok: false, laufzeit: ist.fehler };
+  if (soll.ret !== ist.ret) unterschiede.push({ was: 'Rückgabewert', soll: JM.zeige(soll.ret, ret), ist: JM.zeige(ist.ret, ret), s: soll.ret, i: ist.ret });
+  for (const n of Object.keys(soll.obj)) {
+    const t = KLASSE.attribute[n].typ;
+    if (soll.obj[n] !== ist.obj[n]) unterschiede.push({ was: `<code>${n}</code> danach`, soll: JM.zeige(soll.obj[n], t), ist: JM.zeige(ist.obj[n], t) });
+  }
+  if (soll.konsole.join('\n') !== ist.konsole.join('\n')) unterschiede.push({ was: 'Ausgabe auf der Konsole', soll: soll.konsole.length ? soll.konsole.join(' ⏎ ') : '(keine)', ist: ist.konsole.length ? ist.konsole.join(' ⏎ ') : '(keine)' });
+  return { ok: unterschiede.length === 0, unterschiede };
+}
+
+function teste(erg, a, tests, loes) {
+  for (let i = 0; i < tests.length; i++) {
+    const t = tests[i];
+    const soll = JM.fuehreAus(loes.klasse, loes.methode, t.zustand, t.args);
+    const ist = JM.fuehreAus(erg.klasse, erg.methode, t.zustand, t.args);
+    const v = vergleiche(soll, ist, erg.methode.ret);
+    if (!v.ok) return { ok: false, i, t, v, soll, ist };
+  }
+  return { ok: true };
+}
+
+function pruefeJava(eintrag) {
+  const { box, aufg: a } = eintrag;
+  const erg = uebersetzeJava(eintrag);
+  if (!erg) return { info: a.typ === 'luecke' && !codeVon(eintrag) ? 'Fülle zuerst alle Lücken aus.' : codeVon(eintrag).trim() ? 'Dein Code lässt sich noch nicht übersetzen. Sieh dir die Meldung über diesem Kasten an.' : 'Gib zuerst deinen Code ein.' };
+  const m = erg.methode;
+  if (a.modus === 'methode') {
+    if (m.name !== a.name) return { falsch: `Die Methode soll laut Klassendiagramm <code>${a.name}</code> heißen (Groß- und Kleinschreibung beachten). Bei dir heißt sie <code>${esc(m.name)}</code>.` };
+    const pt = m.params.map(p => p.typ);
+    if (pt.join(',') !== a.params.join(',')) return { falsch: a.params.length ? `Laut Klassendiagramm hat die Methode ${a.params.length === 1 ? 'einen Parameter' : a.params.length + ' Parameter'} vom Datentyp <code>${a.params.join(', ')}</code>. Bei dir: ${pt.length ? '<code>' + pt.join(', ') + '</code>' : 'keiner'}.` : `Laut Klassendiagramm hat die Methode keine Parameter (leere Klammern).` };
+    if (m.ret !== a.ret) return { falsch: `Laut Klassendiagramm ist der Datentyp des Rückgabewerts <code>${a.ret}</code>. Bei dir steht vor dem Methodennamen <code>${esc(m.ret)}</code>.` };
+  }
+  const loes = JM.uebersetze(KLASSE, a.loesung, { modus: a.modus, kopf: a.kopf });
+  const nr = ALLE.indexOf(eintrag);
+  const tests = javaTests(a, nr);
+  const r = teste(erg, a, tests, loes);
+  const stilHinweis = m.stil && m.stil.ohneThis.size ? `<p>💡 Tipp: Du schreibst <code>${[...m.stil.ohneThis].join('</code>, <code>')}</code> ohne <code>this.</code> davor. Das funktioniert, im Unterricht schreiben wir aber <code>this.</code>, damit sofort klar ist, dass ein Attribut gemeint ist.</p>` : '';
+  if (r.ok) return { ok: `<p>✓ Richtig! Deine Methode hat alle ${tests.length} Tests bestanden.</p>${stilHinweis}` };
+
+  // Typische Fehler erkennen: verhält sich die Eingabe wie eine bekannte falsche Lösung?
+  let tipp = '';
+  for (const f of (a.fehler || [])) {
+    try {
+      const fe = JM.uebersetze(KLASSE, f.code, { modus: a.modus, kopf: a.kopf });
+      if (tests.every(t => vergleiche(JM.fuehreAus(fe.klasse, fe.methode, t.zustand, t.args), JM.fuehreAus(erg.klasse, erg.methode, t.zustand, t.args), m.ret).ok)) { tipp = f.h; break; }
+    } catch (e) { console.warn('Fehlervariante nicht übersetzbar', f.code, e); }
+  }
+  const { t, v } = r;
+  if (!tipp && v.unterschiede) {
+    const rv = v.unterschiede.find(u => u.was === 'Rückgabewert');
+    if (rv && typeof rv.s === 'string' && typeof rv.i === 'string') {
+      if (rv.s.replace(/\s+/g, '') === rv.i.replace(/\s+/g, '')) tipp = 'Der Text stimmt bis auf Leerzeichen. Achte darauf, wo in den Texten in Anführungszeichen Leerzeichen stehen müssen.';
+      else if (rv.s.toLowerCase() === rv.i.toLowerCase()) tipp = 'Der Text stimmt bis auf Groß- und Kleinschreibung.';
+    }
+    if (!tipp && rv && rv.i === '—' && soll_ret_vorhanden(r)) tipp = 'Deine Methode gibt nichts zurück.';
+  }
+  const attrs = KLASSE.attrReihe.map(n => `<code>${n} = ${esc(JM.zeige(t.zustand[n], KLASSE.attribute[n].typ))}</code>`).join(' ');
+  const aufruf = `<code>${m.name}(${t.args.join(', ')})</code>`;
+  let html = `<p>✗ Test ${r.i + 1} von ${tests.length} ist fehlgeschlagen.</p>
+    <p>Automat vorher: ${attrs}<br>Aufruf: ${aufruf}</p>`;
+  if (v.laufzeit) html += `<p>Beim Ausführen bricht dein Programm ab: <code>${esc(v.laufzeit)}</code></p>`;
+  else html += `<div class="tab-wrap"><table class="tab"><tr><th></th><th>erwartet</th><th>bei dir</th></tr>${v.unterschiede.map(u => `<tr><td>${u.was}</td><td><code>${esc(u.soll)}</code></td><td><code>${esc(u.ist)}</code></td></tr>`).join('')}</table></div>`;
+  if (tipp) html += `<p>💡 ${tipp}</p>`;
+  return { falsch: html };
+}
+function soll_ret_vorhanden(r) { return r.soll && r.soll.ret !== undefined; }
+
+// ════════════════════════════════════════════════════════════════════
+//  PAPIERCOMPUTER: lesen, testen, Ablauf anzeigen
+// ════════════════════════════════════════════════════════════════════
+function liesProgramm(eintrag) {
+  const { box } = eintrag;
+  const text = box.querySelector('textarea').value;
+  const anz = box.querySelector('.uebersetzer');
+  anz.className = 'uebersetzer';
+  if (!text.trim()) { anz.textContent = 'Gib dein Programm ein.'; return null; }
+  try {
+    const prog = PC.lies(text);
+    anz.className = 'uebersetzer ok';
+    anz.textContent = `✓ ${prog.length} Befehle gelesen. Klicke auf „Prüfen“ oder probiere das Programm unten aus.`;
+    return prog;
+  } catch (e) {
+    anz.className = 'uebersetzer fehler';
+    anz.innerHTML = `✗ <b>Zeile ${e.zeile}:</b> ${esc(e.text)}`;
+    return null;
+  }
+}
+const regText = (r, liste) => liste.map(n => `D${n} = ${r[n] || 0}`).join(', ');
+function pruefePC(eintrag) {
+  const { aufg: a } = eintrag;
+  const prog = liesProgramm(eintrag);
+  if (!prog) return { info: 'Dein Programm enthält noch einen Fehler (siehe Meldung über diesem Kasten).' };
+  const rnd = zufallsquelle(99);
+  const tests = [...a.feste];
+  for (let i = 0; i < 10; i++) tests.push(a.zufall(rnd));
+  for (let i = 0; i < tests.length; i++) {
+    const start = tests[i];
+    const erg = PC.lauf(prog, start, 10000);
+    const soll = a.ziel(start);
+    const kopf = `<p>✗ Test ${i + 1} von ${tests.length} ist fehlgeschlagen.</p><p>Startwerte: ${regText(start, a.register)}</p>`;
+    if (erg.fehler) return { falsch: kopf + `<p>${esc(erg.fehler)}</p><p>💡 Lass das Programm unten mit diesen Startwerten Schritt für Schritt ablaufen.</p>` };
+    const falsch = Object.keys(soll).filter(n => (erg.r[n] || 0) !== soll[n]);
+    if (falsch.length) return { falsch: kopf + `<p>Erwartet: ${falsch.map(n => `D${n} = ${soll[n]}`).join(', ')} · bei dir: ${falsch.map(n => `D${n} = ${erg.r[n] || 0}`).join(', ')}</p><p>💡 Lass das Programm unten mit diesen Startwerten Schritt für Schritt ablaufen.</p>` };
+  }
+  return { ok: `<p>✓ Richtig! Dein Programm hat alle ${tests.length} Tests bestanden (${a.zielText}).</p>` };
+}
+function zeigeSpur(eintrag) {
+  const { box, aufg: a } = eintrag;
+  const ziel = box.querySelector('.spur');
+  const prog = liesProgramm(eintrag);
+  if (!prog) { ziel.innerHTML = '<p>Das Programm enthält noch einen Fehler.</p>'; return; }
+  const start = {};
+  box.querySelectorAll('[data-reg]').forEach(inp => start[inp.dataset.reg] = Math.max(0, Math.min(50, parseInt(inp.value, 10) || 0)));
+  const erg = PC.lauf(prog, start, 2000, 300);
+  let h = `<div class="tab-wrap"><table class="tab"><tr><th>Schritt</th><th>PZ</th><th>Befehl</th>${a.register.map(r => `<th>D${r} vorher</th>`).join('')}</tr>`;
+  erg.protokoll.forEach((p, i) => { h += `<tr><td>${i + 1}</td><td>${p.pz}</td><td style="text-align:left">${esc(p.befehl)}</td>${a.register.map(r => `<td>${p.vorher[r] || 0}</td>`).join('')}</tr>`; });
+  h += '</table></div>';
+  if (erg.schritte > erg.protokoll.length) h += `<p>… (nur die ersten ${erg.protokoll.length} Schritte angezeigt)</p>`;
+  h += erg.fehler ? `<p>⚠️ ${esc(erg.fehler)}</p>` : `<p>Ende nach ${erg.schritte} Schritten: ${regText(erg.r, a.register)}</p>`;
+  ziel.innerHTML = h;
+}
+
+// ════════════════════════════════════════════════════════════════════
+//  PRÜFEN
+// ════════════════════════════════════════════════════════════════════
+function melde(box, art, html) {
+  const r = box.querySelector('.rueckmeldung');
+  r.className = 'rueckmeldung ' + art; r.innerHTML = html;
+}
+
+function pruefeFelder(eintrag) {
+  const { box, aufg: a } = eintrag;
+  let richtig = 0, leer = 0, format = 0;
+  a.felder.forEach((f, fi) => {
+    const feld = box.querySelector(`.feld[data-f="${fi}"]`);
+    const el = feld.querySelector('[data-key]'), rk = feld.querySelector('.rueck'), tp = feld.querySelector('.tipp');
+    rk.textContent = ''; rk.className = 'rueck'; tp.innerHTML = '';
+    const roh = el.value;
+    if (!roh.trim()) { leer++; return; }
+    const g = LESER[f.art](roh, f);
+    if (g.format) { format++; rk.textContent = '?'; rk.className = 'rueck falsch'; tp.innerHTML = g.format; return; }
+    const ok = gleich(g.v, f.soll);
+    rk.textContent = ok ? '✓' : '✗'; rk.className = 'rueck ' + (ok ? 'ok' : 'falsch');
+    if (ok) { richtig++; return; }
+    const t = (f.tipps || []).find(([bed]) => { try { return bed(g.v, g.roh || roh.trim()); } catch (e) { return false; } });
+    if (t) tp.innerHTML = t[1];
+    else if (f.art === 'text' && typeof g.v === 'string') {
+      if (g.v.toLowerCase() === f.soll.toLowerCase()) tp.innerHTML = 'Achte auf Groß- und Kleinschreibung.';
+      else if (g.v.replace(/\s/g, '') === f.soll.replace(/\s/g, '')) tp.innerHTML = 'Achte auf die Leerzeichen (Code <code>0x20</code>).';
+    }
+  });
+  const n = a.felder.length;
+  if (richtig === n) return { ok: '✓ Alles richtig!' };
+  if (leer === n) return { info: 'Gib zuerst deine Ergebnisse ein.' };
+  return { falsch: `${richtig} von ${n} richtig${leer ? ` (${leer} noch leer)` : ''}. Die Hinweise an den Feldern helfen dir weiter.` };
+}
+
+function pruefeMC(eintrag) {
+  const { box } = eintrag;
+  let ok = true, etwas = false;
+  box.querySelectorAll('.mc-opt').forEach(opt => {
+    const soll = opt.dataset.richtig === 'true', ist = opt.querySelector('input').checked;
+    if (ist) etwas = true;
+    opt.classList.remove('ok', 'falsch', 'fehlt');
+    if (soll && ist) opt.classList.add('ok');
+    else if (!soll && ist) { opt.classList.add('falsch'); ok = false; }
+    else if (soll && !ist) { opt.classList.add('fehlt'); ok = false; }
+  });
+  if (!etwas) { box.querySelectorAll('.mc-opt').forEach(o => o.classList.remove('ok', 'falsch', 'fehlt')); return { info: 'Kreuze zuerst an, was du für richtig hältst.' }; }
+  return ok ? { ok: '✓ Alles richtig! Lies trotzdem die Erklärungen.' } : { falsch: 'Noch nicht ganz. Grün: richtig angekreuzt · Rot: falsch angekreuzt · Orange: hätte angekreuzt werden müssen. Lies die Erklärungen.' };
+}
+
+function pruefe(eintrag, still) {
+  const { aufg: a, box } = eintrag;
+  let erg;
+  try {
+    erg = a.typ === 'mc' ? pruefeMC(eintrag) : a.typ === 'felder' ? pruefeFelder(eintrag) : a.typ === 'pc' ? pruefePC(eintrag) : pruefeJava(eintrag);
+  } catch (e) { console.error(e); erg = { info: 'Beim Prüfen ist ein Fehler aufgetreten. Bitte lade die Seite neu.' }; }
+  if (erg.info) { melde(box, 'info', erg.info); return; }
+  const ok = !!erg.ok;
+  melde(box, ok ? 'ok' : 'falsch', erg.ok || erg.falsch);
+  box.classList.add('geprueft');
+  GEPRUEFT.add(box.id);
+  box.classList.toggle('alles-richtig', ok);
+  box.querySelector('.aufgabe-status').textContent = ok ? '✓' : '';
+  if (ok) RICHTIG.add(box.id); else RICHTIG.delete(box.id);
+  aktualisiereFortschritt();
+  if (!still) planeSpeichern();
+}
+
+function zuruecksetzen(box) {
+  if (!box.classList.contains('geprueft') && !box.querySelector('.rueckmeldung').className.includes('info')) return;
+  box.classList.remove('geprueft', 'alles-richtig');
+  box.querySelectorAll('.mc-opt').forEach(o => o.classList.remove('ok', 'falsch', 'fehlt'));
+  box.querySelectorAll('.feld .rueck').forEach(r => { r.textContent = ''; r.className = 'rueck'; });
+  box.querySelectorAll('.feld .tipp').forEach(t => t.innerHTML = '');
+  const r = box.querySelector('.rueckmeldung'); r.className = 'rueckmeldung'; r.innerHTML = '';
+  box.querySelector('.aufgabe-status').textContent = '';
+  const w = box.querySelector('.loesungsweg'); if (w) w.classList.remove('offen');
+  const bl = box.querySelector('.btn-loesung'); if (bl) bl.textContent = 'Lösung anzeigen';
+  RICHTIG.delete(box.id); GEPRUEFT.delete(box.id);
+  aktualisiereFortschritt();
+}
+
+function aktualisiereFortschritt() {
+  const n = RICHTIG.size, gesamt = ALLE.length;
+  document.getElementById('fortschritt-text').textContent = `${n} von ${gesamt} Aufgaben richtig`;
+  document.getElementById('balken').style.width = (100 * n / gesamt) + '%';
+  KONTEXTE.forEach(k => {
+    const ids = ALLE.filter(x => x.box.dataset.kontext === k.id).map(x => x.id);
+    const z = document.querySelector(`[data-zaehler="${k.id}"]`);
+    if (z) z.textContent = ` ${ids.filter(i => RICHTIG.has(i)).length}/${ids.length}`;
+  });
+}
+
+// ── Selbsttest (nur für die Lehrkraft: Seite mit ?selbsttest öffnen) ─
+function selbsttest() {
+  const bericht = [];
+  ALLE.forEach(x => {
+    const a = x.aufg, b = x.box;
+    if (a.typ === 'mc') b.querySelectorAll('.mc-opt').forEach(o => o.querySelector('input').checked = o.dataset.richtig === 'true');
+    if (a.typ === 'felder') a.felder.forEach((f, fi) => b.querySelector(`[data-key="${x.id}_f${fi}"]`).value = sollAlsEingabe(f));
+    if (a.typ === 'pc' || a.typ === 'java') setzeCode(x, a.loesung);
+    if (a.typ === 'luecke') setzeCode(x, a.soll);
+    farbvorschau(b);
+    pruefe(x, true);
+    bericht.push(`${x.id}:${RICHTIG.has(x.id) ? 'OK' : 'FEHLER'}`);
+    // typische Fehler müssen als falsch erkannt werden
+    if (istJava(a)) (a.fehler || []).forEach((f, i) => {
+      setzeCode(x, a.typ === 'luecke' ? f.werte : f.code); zuruecksetzen(b); pruefe(x, true);
+      const txt = b.querySelector('.rueckmeldung').innerHTML;
+      bericht.push(`${x.id}_fehler${i}:${!RICHTIG.has(x.id) && txt.includes(f.h.slice(0, 20)) ? 'OK' : 'FEHLER'}`);
+    });
+  });
+  document.body.setAttribute('data-selbsttest', bericht.join(' '));
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+<script>
+// ════════════════════════════════════════════════════════════════════
+//  ANMELDUNG UND SPEICHERN (Supabase, wie die übrigen Arbeitsblätter)
+// ════════════════════════════════════════════════════════════════════
+const SUPABASE_URL      = 'https://ljcvameuyosoppzfmryo.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_6hqFqB_zL2yFyP4tIthaRQ_GN44vrAG';
+const ARBEITSBLATT_ID   = 'ef_2026_k1_grundlagen_java_v1';
+
+let sb = null;
+try { sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); } catch (e) { console.warn('Supabase nicht verfügbar', e); }
+let modus = null, speicherTimer = null;
+
+try { baue(); } catch (e) { console.error(e); document.getElementById('aufgaben').textContent = 'Die Aufgaben konnten nicht geladen werden. Bitte lade die Seite neu.'; }
+if (/[?&]selbsttest\b/.test(location.search)) { document.getElementById('inhalt').style.display = 'block'; document.getElementById('mode-select').style.display = 'none'; selbsttest(); }
+
+function selectMode(m) {
+  modus = m;
+  document.getElementById('mode-select').style.display = 'none';
+  if (m === 'saved') {
+    if (!sb) { setStatus('Speichern ist gerade nicht möglich (keine Verbindung).', false); zeigeInhalt(); return; }
+    pruefeSitzung();
+  } else {
+    document.getElementById('anon-hint').style.display = 'block';
+    setStatus('Ohne Anmeldung: nichts wird gespeichert.', false);
+    zeigeInhalt();
+  }
+}
+function zeigeInhalt() {
+  document.getElementById('inhalt').style.display = 'block';
+  document.querySelectorAll('textarea').forEach(ta => ta._anpassen && ta._anpassen());
+  aktualisiereFortschritt();
+}
+async function pruefeSitzung() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (session) angemeldet(session);
+  else document.getElementById('auth-card').style.display = 'block';
+}
+async function login() {
+  const email = document.getElementById('email-input').value.trim();
+  const pw = document.getElementById('password-input').value;
+  const st = document.getElementById('auth-status');
+  if (!email || !pw) { st.textContent = 'Bitte E-Mail und Passwort eingeben.'; return; }
+  st.textContent = 'Anmeldung …';
+  const { data, error } = await sb.auth.signInWithPassword({ email, password: pw });
+  if (error) { st.textContent = 'Anmeldung fehlgeschlagen: ' + error.message; return; }
+  angemeldet(data.session);
+}
+async function logout() { await sb.auth.signOut(); location.reload(); }
+function angemeldet(session) {
+  document.getElementById('auth-card').style.display = 'none';
+  document.getElementById('user-bar').style.display = 'flex';
+  document.getElementById('user-email').textContent = session.user.email;
+  zeigeInhalt();
+  lade();
+}
+
+function sammle() {
+  const d = {};
+  document.querySelectorAll('#aufgaben [data-key]').forEach(el => d[el.dataset.key] = el.type === 'checkbox' ? el.checked : el.value);
+  d._geprueft = [...GEPRUEFT];
+  return d;
+}
+function planeSpeichern() {
+  if (modus !== 'saved' || !sb) return;
+  setStatus('Ungespeicherte Änderungen …', false);
+  clearTimeout(speicherTimer);
+  speicherTimer = setTimeout(speichere, 1500);
+}
+async function speichere() {
+  speicherTimer = null;
+  const { data: { user } } = await sb.auth.getUser();
+  if (!user) { setStatus('Nicht angemeldet – Speichern nicht möglich.', false); return; }
+  const { error } = await sb.from('arbeitsblatt_antworten').upsert({
+    user_id: user.id, arbeitsblatt: ARBEITSBLATT_ID, antworten: sammle(), gespeichert_am: new Date().toISOString()
+  }, { onConflict: 'user_id,arbeitsblatt' });
+  if (error) setStatus('Speichern fehlgeschlagen: ' + error.message, false);
+  else setStatus('Gespeichert um ' + new Date().toLocaleTimeString('de-DE'), true);
+}
+async function lade() {
+  const { data: { user } } = await sb.auth.getUser();
+  if (!user) return;
+  const { data, error } = await sb.from('arbeitsblatt_antworten')
+    .select('antworten, gespeichert_am').eq('user_id', user.id).eq('arbeitsblatt', ARBEITSBLATT_ID).maybeSingle();
+  if (error) { setStatus('Laden fehlgeschlagen: ' + error.message, false); return; }
+  if (!data) { setStatus('Noch nichts gespeichert. Deine Eingaben werden automatisch gespeichert.', false); return; }
+  const a = data.antworten || {};
+  document.querySelectorAll('#aufgaben [data-key]').forEach(el => {
+    const w = a[el.dataset.key];
+    if (w === undefined) return;
+    if (el.type === 'checkbox') el.checked = !!w; else el.value = w;
+  });
+  document.querySelectorAll('#aufgaben textarea').forEach(ta => ta._anpassen && ta._anpassen());
+  ALLE.forEach(x => {
+    farbvorschau(x.box);
+    if (x.aufg.typ === 'luecke') lueckenBreite(x.box);
+    if (x.aktualisiere && hatEingabe(x)) x.aktualisiere();
+  });
+  (a._geprueft || []).forEach(id => { const x = ALLE.find(e => e.id === id); if (x) pruefe(x, true); });
+  aktualisiereFortschritt();
+  setStatus('Zwischenstand geladen (gespeichert am ' + new Date(data.gespeichert_am).toLocaleString('de-DE') + ')', true);
+}
+function setStatus(text, ok) {
+  document.getElementById('save-text').textContent = text;
+  document.getElementById('dot').className = 'dot' + (ok ? ' saved' : '');
+}
+window.addEventListener('beforeunload', () => {
+  if (speicherTimer && modus === 'saved') { clearTimeout(speicherTimer); speichere(); }
+});
+</script>
+</body>
+</html>
