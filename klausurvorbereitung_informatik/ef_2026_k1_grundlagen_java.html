@@ -1324,7 +1324,7 @@ const KONTEXTE = [
     <li>Eine <b>Klasse</b> ist der Bauplan, nach dem Objekte erzeugt werden (<code>new Getraenkeautomat()</code>). Jedes <b>Objekt</b> hat eigene Werte seiner <b>Attribute</b>; zusammen bilden sie seinen <b>Zustand</b>. Der <b>Konstruktor</b> setzt die Startwerte.</li>
     <li><b>Methoden</b> legen fest, was ein Objekt kann. Ein <b>Parameter</b> (z. B. <code>int pAnzahl</code>) übergibt der Methode einen Wert. Eine Methode mit <b>Rückgabewert</b> liefert mit <code>return</code> einen Wert; vor ihrem Namen steht dann sein Datentyp statt <code>void</code>.</li>
     <li><b>Getter</b> (<code>gib…</code>, <code>ist…</code>) geben den Wert eines Attributs zurück, <b>Setter</b> (<code>setze…</code>) setzen ein Attribut auf den übergebenen Wert.</li>
-    <li>Im <b>Klassendiagramm</b> steht der Datentyp hinter dem Namen: <code>+ verkaufe(pAnzahl : int)</code>, <code>+ berechneWarenwert() : int</code>.</li>
+    <li>Im <b>Klassendiagramm</b> steht der Datentyp hinter dem Namen: <code>+ berechneWarenwert() : int</code>. Hat eine Methode keinen Rückgabewert, schreiben wir <code>void</code> dazu: <code>+ verkaufe(pAnzahl : int) : void</code>. Nur der Konstruktor hat gar keinen Rückgabetyp: <code>+ Getraenkeautomat()</code>.</li>
   </ul>
   <details class="mehr"><summary>So wird dein Java-Code geprüft</summary>
     <p>1. <b>Übersetzen:</b> Schon beim Tippen wird dein Code wie in BlueJ übersetzt. Fehlermeldungen haben denselben Wortlaut wie in BlueJ, dazu kommt ein Hinweis. Die Zeilennummer bezieht sich auf dein Eingabefeld.</p>
@@ -1355,10 +1355,11 @@ const KONTEXTE = [
     optionen: [
       { t: '<code>- bestand : int</code>', r: true, e: 'Attribut: <code>-</code> für <code>private</code>, Datentyp hinter dem Namen.' },
       { t: '<code>- int preis</code>', r: false, e: 'Das ist an Java angelehnt. Richtig: <code>- preis : int</code>' },
-      { t: '<code>+ verkaufe(pAnzahl : int)</code>', r: true, e: 'Methode mit Parameter, ohne Rückgabewert.' },
-      { t: '<code>+ setzePreis(pPreis : int) : int</code>', r: false, e: '<code>setzePreis</code> ist eine <code>void</code>-Methode. Richtig: <code>+ setzePreis(pPreis : int)</code>' },
+      { t: '<code>+ verkaufe(pAnzahl : int) : void</code>', r: true, e: 'Methode mit Parameter, ohne Rückgabewert: Das zeigt <code>void</code> an.' },
+      { t: '<code>+ setzePreis(pPreis : int) : int</code>', r: false, e: '<code>setzePreis</code> ist eine <code>void</code>-Methode. Richtig: <code>+ setzePreis(pPreis : int) : void</code>' },
       { t: '<code>+ berechneWarenwert() : int</code>', r: true, e: 'Datentyp des Rückgabewerts hinter den Klammern.' },
-      { t: '<code>+ schalteAus() : void</code>', r: false, e: 'Bei Methoden ohne Rückgabewert lässt man im Klassendiagramm den Datentyp ganz weg. Richtig: <code>+ schalteAus()</code>' },
+      { t: '<code>+ schalteAus()</code>', r: false, e: 'Hier fehlt <code>void</code>. Wir schreiben auch bei Methoden ohne Rückgabewert den Rückgabetyp dazu, damit man sieht, dass die Methode nichts zurückgibt. Richtig: <code>+ schalteAus() : void</code>' },
+      { t: '<code>+ Getraenkeautomat() : void</code>', r: false, e: 'Ein Konstruktor hat überhaupt keinen Rückgabetyp, auch nicht <code>void</code>. Richtig: <code>+ Getraenkeautomat()</code>' },
       { t: '<code>+ istEingeschaltet() : true</code>', r: false, e: '<code>true</code> ist ein Wert, kein Datentyp. Richtig: <code>+ istEingeschaltet() : boolean</code>' },
       { t: '<code>+ gibSorte() : String</code>', r: true, e: 'Getter mit Rückgabetyp <code>String</code>.' }
     ] },

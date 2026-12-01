@@ -406,15 +406,15 @@ const FRAGEN = [
     optionen: [
       { t: '<code>- lautstaerke : int</code>', r: true,
         e: 'Attribute stehen in der Form <code>- name : Datentyp</code> im mittleren Teil.' },
-      { t: '<code>+ setzeName(pName : String)</code>', r: true,
+      { t: '<code>+ setzeName(pName : String) : void</code>', r: true,
         e: 'Im Klassendiagramm steht der Parameter als <code>name : Datentyp</code> in den Klammern.' },
-      { t: '<code>+ lauterUm(int pStufen)</code>', r: false,
-        e: 'Das ist die Java-Schreibweise. Im Klassendiagramm heißt es <code>+ lauterUm(pStufen : int)</code>.' },
+      { t: '<code>+ lauterUm(int pStufen) : void</code>', r: false,
+        e: 'Das ist die Java-Schreibweise. Im Klassendiagramm heißt es <code>+ lauterUm(pStufen : int) : void</code>.' },
       { t: '<code>- eingeschaltet : boolean</code>', r: true,
         e: 'Richtig: Attribut mit Minus, dahinter der Datentyp.' },
       { t: '<code>+ String name</code>', r: false,
         e: 'Attribute bekommen ein Minus, und der Datentyp steht hinter einem Doppelpunkt: <code>- name : String</code>.' },
-      { t: '<code>+ spieleLied()</code>', r: true,
+      { t: '<code>+ spieleLied() : void</code>', r: true,
         e: 'Methoden ohne Parameter stehen mit leeren Klammern im unteren Teil.' }
     ] },
 

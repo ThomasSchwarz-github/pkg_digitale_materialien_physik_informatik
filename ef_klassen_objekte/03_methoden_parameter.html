@@ -233,9 +233,9 @@
         <div class="uml">
           <div class="name">Auto</div>
           <div>- farbe : String<br>- tempo : int<br>- maxTempo : int<br>- motorAn : boolean</div>
-          <div>+ Auto()<br>+ setzeFarbe(pFarbe : String)<br><span class="neu">+ setzeMaxTempo(pMaxTempo : int)</span><br>
-            + starteMotor()<br><span class="neu">+ stoppeMotor()</span><br>+ beschleunigeUm(pTempo : int)<br>
-            <span class="neu">+ bremseUm(pTempo : int)</span></div>
+          <div>+ Auto()<br>+ setzeFarbe(pFarbe : String) : void<br><span class="neu">+ setzeMaxTempo(pMaxTempo : int) : void</span><br>
+            + starteMotor() : void<br><span class="neu">+ stoppeMotor() : void</span><br>+ beschleunigeUm(pTempo : int) : void<br>
+            <span class="neu">+ bremseUm(pTempo : int) : void</span></div>
         </div>
         <ul style="flex:1; min-width: 260px;">
           <li>Steht etwas in den runden Klammern, bekommt die Methode beim Aufruf einen Wert mitgegeben, einen
@@ -383,7 +383,7 @@ public class Auto
         <li><code><span class="j-lit">this</span>.farbe = pFarbe;</code> speichert den übergebenen Wert im Attribut
           <code>farbe</code>.</li>
         <li>Im Klassendiagramm steht der Parameter in der Form <code>name : Datentyp</code> in den Klammern:
-          <code>+ setzeFarbe(pFarbe : String)</code>.</li>
+          <code>+ setzeFarbe(pFarbe : String) : void</code>.</li>
       </ul>
       <p>Methoden, die ein Attribut auf den übergebenen Wert setzen, heißen <strong>Setter</strong> (von engl.
       <em>to set</em>, setzen). Ihr Name beginnt mit <code>setze</code>.</p>
@@ -473,7 +473,7 @@ public class Auto
         <div class="merke">
           <p><strong>Parameter:</strong> ein Wert, den man der Methode beim Aufruf mitgibt. Er steht mit Datentyp
           und Namen in den runden Klammern, z. B. <code>(<span class="j-dekl">int</span> pTempo)</code>. Im
-          Klassendiagramm: <code>+ beschleunigeUm(pTempo : int)</code>.</p>
+          Klassendiagramm: <code>+ beschleunigeUm(pTempo : int) : void</code>.</p>
           <p><strong>Parameter oder Attribut?</strong> Der Parameter gilt nur, solange die Methode läuft. Das Attribut
           gehört zum Objekt und behält seinen Wert dauerhaft.</p>
           <p><strong>Setter:</strong> setzt ein Attribut auf den übergebenen Wert, z. B.

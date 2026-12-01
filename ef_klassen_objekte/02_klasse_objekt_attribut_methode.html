@@ -395,12 +395,12 @@
         <div class="uml">
           <div class="name">Auto</div>
           <div>- kilometerstand : int<br>…</div>
-          <div>+ fahre100km()<br>…</div>
+          <div>+ fahre100km() : void<br>…</div>
         </div>
         <ul style="flex:1; min-width: 240px;">
           <li><strong>oben</strong> der Name der Klasse (groß geschrieben),</li>
           <li><strong>in der Mitte</strong> die Attribute: <code>- name : Datentyp</code>,</li>
-          <li><strong>unten</strong> die Methoden: <code>+ name()</code>.</li>
+          <li><strong>unten</strong> die Methoden: <code>+ name() : void</code>. <code>void</code> („leer“) zeigt an, dass die Methode keinen Wert zurückgibt.</li>
         </ul>
       </div>
       <p>Trage jetzt nur die <strong>Attribute</strong> aus AB Aufgabe 2 in die Mitte deines Diagramms ein. Den
@@ -511,7 +511,7 @@
       </ol>
       <p>Methodennamen beginnen klein, meist mit einem Verb, und enden mit runden Klammern <code>()</code>.
       Trage jetzt zwei bis drei Methoden aus AB Aufgabe 1b) in den unteren Teil deines Klassendiagramms ein, in
-      der Form <code>+ name()</code>.</p>
+      der Form <code>+ name() : void</code>.</p>
       <details class="ausklapp">
         <summary>Was geht heute noch nicht? (kommt später)</summary>
         <p>Eine Methode „fahre so weit, wie ich eingebe“ oder „tanke so viel, wie ich sage“ müsste beim Aufruf
@@ -582,7 +582,7 @@
           <div class="uml">
             <div class="name">Auto</div>
             <div>- marke : String<br>- kilometerstand : int<br>- motorLaeuft : boolean</div>
-            <div>+ starteMotor()<br>+ fahre100km()<br>+ hupe()</div>
+            <div>+ starteMotor() : void<br>+ fahre100km() : void<br>+ hupe() : void</div>
           </div>
         </div>
         <div class="code"><button class="kopieren">Kopieren</button><pre class="java" data-zeilennummern>public class Auto
@@ -651,7 +651,7 @@
           <p><strong>Attributwert:</strong> der Wert, den ein bestimmtes Objekt gerade für ein Attribut gespeichert hat.</p>
           <p><strong>Konstruktor:</strong> heißt wie die Klasse und gibt einem neuen Objekt seine Startwerte.</p>
           <p><strong>Methode:</strong> etwas, das jedes Objekt tun kann. Heute: einen Attributwert ändern oder etwas ausgeben.</p>
-          <p><strong>Klassendiagramm:</strong> Name, Attribute (<code>- name : Datentyp</code>), Methoden (<code>+ name()</code>).</p>
+          <p><strong>Klassendiagramm:</strong> Name, Attribute (<code>- name : Datentyp</code>), Methoden (<code>+ name() : void</code>).</p>
         </div>
       </details>
     </div>

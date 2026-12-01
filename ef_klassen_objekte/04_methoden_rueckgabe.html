@@ -242,8 +242,8 @@
           <div>- farbe : String<br>- tempo : int<br>- maxTempo : int<br>- motorAn : boolean</div>
           <div>+ Auto()<br><span class="neu">+ gibFarbe() : String</span><br><span class="neu">+ gibTempo() : int</span><br>
             <span class="neu">+ gibMaxTempo() : int</span><br><span class="neu">+ istMotorAn() : boolean</span><br>
-            + setzeFarbe(pFarbe : String)<br>+ setzeMaxTempo(pMaxTempo : int)<br>+ starteMotor()<br>
-            + stoppeMotor()<br>+ beschleunigeUm(pTempo : int)<br>+ bremseUm(pTempo : int)<br>
+            + setzeFarbe(pFarbe : String) : void<br>+ setzeMaxTempo(pMaxTempo : int) : void<br>+ starteMotor() : void<br>
+            + stoppeMotor() : void<br>+ beschleunigeUm(pTempo : int) : void<br>+ bremseUm(pTempo : int) : void<br>
             <span class="neu">+ berechneTempoReserve() : int</span><br><span class="neu">+ berechneReaktionsweg() : int</span><br>
             <span class="neu">+ berechneBremsweg() : int</span><br><span class="neu">+ berechneAnhalteweg() : int</span><br>
             <span class="neu">+ berechneTempoNach(pTempo : int) : int</span><br><span class="neu">+ erstelleBeschreibung() : String</span></div>
@@ -756,8 +756,8 @@ public class Auto
         <div class="uml">
           <div class="name">Rechteck</div>
           <div>- breite : int<br>- hoehe : int</div>
-          <div>+ Rechteck()<br>+ gibBreite() : int<br>+ gibHoehe() : int<br>+ setzeBreite(pBreite : int)<br>
-            + setzeHoehe(pHoehe : int)<br>+ berechneFlaeche() : int<br>+ berechneUmfang() : int<br>+ istQuadrat() : boolean<br>
+          <div>+ Rechteck()<br>+ gibBreite() : int<br>+ gibHoehe() : int<br>+ setzeBreite(pBreite : int) : void<br>
+            + setzeHoehe(pHoehe : int) : void<br>+ berechneFlaeche() : int<br>+ berechneUmfang() : int<br>+ istQuadrat() : boolean<br>
             + berechneFlaecheBeiBreiteUm(pZentimeter : int) : int<br>+ erstelleBeschreibung() : String</div>
         </div>
         <ul style="flex:1; min-width: 260px;">

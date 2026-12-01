@@ -401,20 +401,20 @@ const FRAGEN = [
       { t: '<code>+ gibFilm() : String</code>', r: true, e: 'Der Datentyp des Rückgabewerts steht hinter den Klammern.' },
       { t: '<code>+ berechneEinnahmen(pPreis : int) : int</code>', r: true, e: 'Parameter in den Klammern, Datentyp des Rückgabewerts dahinter.' },
       { t: '<code>+ int berechneAuslastung()</code>', r: false, e: 'Das ist an die Java-Schreibweise angelehnt. Richtig: <code>+ berechneAuslastung() : int</code>' },
-      { t: '<code>+ verkaufe(pAnzahl : int) : int</code>', r: false, e: '<code>verkaufe</code> ist eine <code>void</code>-Methode und gibt nichts zurück. Richtig: <code>+ verkaufe(pAnzahl : int)</code>' },
+      { t: '<code>+ verkaufe(pAnzahl : int) : int</code>', r: false, e: '<code>verkaufe</code> ist eine <code>void</code>-Methode und gibt nichts zurück. Richtig: <code>+ verkaufe(pAnzahl : int) : void</code>' },
       { t: '<code>+ istGeoeffnet() : true</code>', r: false, e: '<code>true</code> ist ein Wert, kein Datentyp. Richtig: <code>+ istGeoeffnet() : boolean</code>' },
-      { t: '<code>+ oeffne()</code>', r: true, e: 'Eine Methode ohne Parameter und ohne Rückgabewert.' }
+      { t: '<code>+ oeffne() : void</code>', r: true, e: 'Eine Methode ohne Parameter und ohne Rückgabewert.' }
     ] },
 
   { id: 'f3', teil: 'A',
-    frage: 'Im Klassendiagramm einer anderen Klasse steht <code>+ istVoll() : boolean</code> und <code>+ setzeName(pName : String)</code>. Welche Aussagen lassen sich daraus ablesen?',
+    frage: 'Im Klassendiagramm einer anderen Klasse steht <code>+ istVoll() : boolean</code> und <code>+ setzeName(pName : String) : void</code>. Welche Aussagen lassen sich daraus ablesen?',
     optionen: [
       { t: '<code>istVoll()</code> liefert beim Aufruf entweder <code>true</code> oder <code>false</code>.', r: true, e: 'Andere Werte gibt es beim Datentyp <code>boolean</code> nicht.' },
       { t: 'Der Kopf von <code>istVoll</code> lautet in Java <code>public boolean istVoll()</code>.', r: true, e: 'Der Datentyp rückt in Java vor den Methodennamen, an die Stelle von <code>void</code>.' },
       { t: 'Der Kopf von <code>setzeName</code> lautet in Java <code>public String setzeName(pName)</code>.', r: false, e: '<code>String</code> ist der Datentyp des Parameters. Richtig: <code>public void setzeName(String pName)</code>' },
       { t: '<code>istVoll()</code> verändert beim Aufruf auf jeden Fall ein Attribut vom Datentyp <code>boolean</code>.', r: false, e: 'Der Datentyp hinter den Klammern sagt nur etwas über den Rückgabewert, nicht über Veränderungen.' },
       { t: 'Beim Aufruf von <code>setzeName</code> in BlueJ muss man einen Text eingeben, in Anführungszeichen.', r: true, e: 'Der Parameter hat den Datentyp <code>String</code>.' },
-      { t: 'In der Methode <code>setzeName</code> muss ein <code>return</code> stehen.', r: false, e: 'Hinter den Klammern steht kein Datentyp. Es ist also eine <code>void</code>-Methode, sie gibt nichts zurück.' }
+      { t: 'In der Methode <code>setzeName</code> muss ein <code>return</code> stehen.', r: false, e: 'Hinter den Klammern steht <code>void</code>. Die Methode gibt also nichts zurück.' }
     ] },
 
   { id: 'f4', teil: 'B',
