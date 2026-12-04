@@ -1178,9 +1178,8 @@ const KONTEXTE = [
 
 // ─────────────────────────────────────────────────────────────────── 3
 { id: 'k3', titel: 'ASCII-Codierung',
-  text: `<p>Computer speichern auch Texte als Zahlen. Der <b>ASCII</b> (American Standard Code for Information Interchange) ordnet 128 Zeichen je einen Code zu; dafür reichen 7 Bit. Meist wird jedes Zeichen in einem Byte gespeichert. Die Codes 0 bis 31 und 127 sind Steuerzeichen, 32 (<code>0x20</code>) ist das Leerzeichen (SP). Umlaute wie ä gehören nicht zum ASCII.</p>
-  <p>In der Tabelle gibt die <b>Zeile</b> die erste und die <b>Spalte</b> die zweite Hexadezimalziffer an: <code>A</code> steht in Zeile 4, Spalte 1, hat also den Code <code>0x41</code> = 65 = ${Z('01000001', 2)}.</p>
-  <details class="mehr" open><summary>ASCII-Tabelle (Codes <code>0x20</code> bis <code>0x7F</code>)</summary><div class="tab-wrap" id="ascii-tabelle"></div></details>`,
+  text: `<p>Computer speichern auch Texte als Zahlen. Der <b>ASCII</b> (American Standard Code for Information Interchange) ordnet 128 Zeichen je einen Code zu; dafür reichen 7 Bit. Meist wird jedes Zeichen in einem Byte gespeichert. Die grau gedruckten Einträge sind <b>Steuerzeichen</b>: Sie werden nicht angezeigt, sondern steuern z. B. Bildschirm oder Drucker (LF: Zeilenumbruch, BEL: Signalton). SP ist das Leerzeichen. Umlaute wie ä gehören nicht zum ASCII.</p>
+  <details class="mehr" open><summary>ASCII-Tabelle</summary><div class="tab-wrap" id="ascii-tabelle"></div></details>`,
   aufgaben: [
   { typ: 'felder', stufe: 1,
     text: '<p>Lies in der Tabelle ab und rechne um.</p>',
@@ -1192,7 +1191,7 @@ const KONTEXTE = [
       { l: 'Zeichen mit dem Dezimalcode 100:', art: 'zeichen', soll: 'd', w: '4rem',
         tipps: [[v => v === 'D', 'Fast: D hat den Code 0x44 = 68. Rechne 100 in eine Hexadezimalzahl um: 100 = 6 · 16 + 4.']] }
     ],
-    weg: '<p><code>K</code> steht in Zeile 4, Spalte B: <code>0x4B</code> = 4 · 16 + 11 = 75 = 64 + 8 + 2 + 1 = <span class="m">01001011</span>. <code>0x3F</code>: Zeile 3, Spalte F → <code>?</code>. 100 = <code>0x64</code>: Zeile 6, Spalte 4 → <code>d</code>.</p>' },
+    weg: '<p>In der Tabelle gibt die <b>Zeile</b> die erste und die <b>Spalte</b> die zweite Hexadezimalziffer des Codes an.</p><p><code>K</code> steht in Zeile 4, Spalte B: <code>0x4B</code> = 4 · 16 + 11 = 75 = 64 + 8 + 2 + 1 = <span class="m">01001011</span>. <code>0x3F</code>: Zeile 3, Spalte F → <code>?</code>. 100 = <code>0x64</code>: Zeile 6, Spalte 4 → <code>d</code>.</p>' },
   { typ: 'felder', stufe: 2,
     text: '<p>Decodiere bzw. codiere mit der ASCII-Tabelle. Achte auf Groß- und Kleinschreibung und auf Leerzeichen.</p>',
     felder: [
@@ -1203,13 +1202,13 @@ const KONTEXTE = [
   { typ: 'mc', stufe: 3,
     text: 'Welche Aussagen über den ASCII sind richtig? Nutze die Tabelle.',
     optionen: [
-      { t: 'Groß- und Kleinbuchstabe desselben Buchstabens unterscheiden sich im Code immer um 32 (<code>0x20</code>).', r: true, e: 'Beispiel: A = <code>0x41</code>, a = <code>0x61</code>. Binär unterscheidet sich nur das Bit mit dem Stellenwert 32.' },
-      { t: 'Das Zeichen <code>7</code> hat den ASCII-Code 7.', r: false, e: 'Das Ziffernzeichen 7 hat den Code <code>0x37</code> = 55. Der Code 7 ist ein Steuerzeichen.' },
+      { t: 'Groß- und Kleinbuchstabe desselben Buchstabens unterscheiden sich im Code immer um 32.', r: true, e: 'Beispiel: A = <code>0x41</code>, a = <code>0x61</code>; der Unterschied ist <code>0x20</code> = 32. Binär unterscheidet sich nur das Bit mit dem Stellenwert 32.' },
+      { t: 'Das Zeichen <code>7</code> hat den ASCII-Code 7.', r: false, e: 'Das Ziffernzeichen 7 hat den Code <code>0x37</code> = 55. Der Code 7 ist das Steuerzeichen BEL (Signalton).' },
       { t: 'Sortiert ein Computer Wörter nach ihren ASCII-Codes, steht „Zebra“ vor „apfel“.', r: true, e: 'Z = <code>0x5A</code> ist kleiner als a = <code>0x61</code>. Alle Großbuchstaben kommen vor allen Kleinbuchstaben.' },
       { t: 'Der Text „Hallo“ belegt mit einem Byte je Zeichen 40 Bit.', r: true, e: '5 Zeichen · 8 Bit = 40 Bit.' },
-      { t: 'Das Zeichen „ä“ hat einen Code zwischen <code>0x61</code> und <code>0x7A</code>.', r: false, e: 'Umlaute gehören nicht zum ASCII. Sie kamen erst in erweiterten Zeichensätzen (z. B. Latin-1) bzw. in Unicode dazu.' },
-      { t: 'Der Code nach dem von Z (<code>0x5A</code>), also <code>0x5B</code>, gehört zu einem Buchstaben.', r: false, e: '<code>0x5B</code> ist die eckige Klammer <code>[</code>.' },
-      { t: 'Den Wert einer Ziffer erhält man, indem man von ihrem ASCII-Code <code>0x30</code> (= 48) abzieht.', r: true, e: 'Die Ziffern 0 bis 9 haben die Codes <code>0x30</code> bis <code>0x39</code>.' },
+      { t: 'Das Zeichen „ä“ hat einen Code zwischen den Codes von a und z.', r: false, e: 'a = <code>0x61</code> bis z = <code>0x7A</code> sind nur die 26 Kleinbuchstaben ohne Umlaute. Umlaute gehören nicht zum ASCII. Sie kamen erst in erweiterten Zeichensätzen (z. B. Latin-1) bzw. in Unicode dazu.' },
+      { t: 'Das Zeichen, dessen Code um 1 größer ist als der von Z, ist ein Buchstabe.', r: false, e: 'Z hat den Code <code>0x5A</code>; <code>0x5B</code> ist die eckige Klammer <code>[</code>.' },
+      { t: 'Den Wert einer Ziffer erhält man, indem man von ihrem ASCII-Code den Code des Zeichens <code>0</code> abzieht.', r: true, e: 'Die Ziffern 0 bis 9 haben die Codes <code>0x30</code> bis <code>0x39</code> (48 bis 57), z. B. 7: <code>0x37</code> − <code>0x30</code> = 7.' },
       { t: 'Für die 128 Zeichen des ASCII bräuchte man eigentlich 8 Bit, weil 2<sup>7</sup> = 127 ist.', r: false, e: '2<sup>7</sup> = 128. Mit 7 Bit gibt es die Codes 0 bis 127, das sind 128 Zeichen.' }
     ] }
   ] },
@@ -1514,11 +1513,15 @@ function asciiTabelle() {
   if (!ziel) return;
   const hex = '0123456789ABCDEF';
   let h = '<table class="tab ascii"><tr><th></th>' + [...hex].map(c => `<th>${c}</th>`).join('') + '</tr>';
-  for (let zeile = 2; zeile <= 7; zeile++) {
+  // Steuerzeichen 0-31 (Kurzbezeichnungen nach ASCII-Norm)
+  const steuer = ['NUL', 'SOH', 'STX', 'ETX', 'EOT', 'ENQ', 'ACK', 'BEL', 'BS', 'HT', 'LF', 'VT', 'FF', 'CR', 'SO', 'SI',
+    'DLE', 'DC1', 'DC2', 'DC3', 'DC4', 'NAK', 'SYN', 'ETB', 'CAN', 'EM', 'SUB', 'ESC', 'FS', 'GS', 'RS', 'US'];
+  for (let zeile = 0; zeile <= 7; zeile++) {
     h += `<tr><th>${zeile}</th>`;
     for (let sp = 0; sp < 16; sp++) {
       const code = zeile * 16 + sp;
-      if (code === 32) h += '<td class="steuer">SP</td>';
+      if (code < 32) h += `<td class="steuer">${steuer[code]}</td>`;
+      else if (code === 32) h += '<td class="steuer">SP</td>';
       else if (code === 127) h += '<td class="steuer">DEL</td>';
       else h += `<td>${esc(String.fromCharCode(code))}</td>`;
     }
