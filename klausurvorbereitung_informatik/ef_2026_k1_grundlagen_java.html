@@ -1288,8 +1288,8 @@ const KONTEXTE = [
       { t: 'Der Konstruktor wird bei jedem Erzeugen eines Objekts ausgeführt.', r: true, e: 'Er setzt die Startwerte, hier z. B. <code>bestand = 20</code>.' },
       { t: 'Die Klasse hat fünf Attribute.', r: true, e: '<code>sorte</code>, <code>bestand</code>, <code>preis</code>, <code>einnahmen</code> und <code>eingeschaltet</code>.' },
       { t: 'Ein neuer Automat ist eingeschaltet, weil <code>eingeschaltet</code> ein Attribut vom Datentyp <code>boolean</code> ist.', r: false, e: 'Der Konstruktor setzt <code>this.eingeschaltet = false;</code>. Der Datentyp sagt nur, dass es um <code>true</code> oder <code>false</code> geht.' },
-      { t: '<code>private</code> bedeutet: Andere Klassen kommen nur über Methoden an die Werte der Attribute.', r: true, e: 'Deshalb braucht man z. B. Getter wie <code>gibEinnahmen()</code>.' },
-      { t: '<code>verkaufe</code> ist ein Setter, weil die Methode einen Parameter hat und Attribute verändert.', r: false, e: 'Ein Setter setzt ein Attribut auf den übergebenen Wert. <code>verkaufe</code> verringert bzw. erhöht die bisherigen Werte.' }
+      // (Aussage zu private im Dez. 2026 gestrichen, noch nicht behandelt; k: 6 haelt den Speicher-Schluessel stabil)
+      { k: 6, t: '<code>verkaufe</code> ist ein Setter, weil die Methode einen Parameter hat und Attribute verändert.', r: false, e: 'Ein Setter setzt ein Attribut auf den übergebenen Wert. <code>verkaufe</code> verringert bzw. erhöht die bisherigen Werte.' }
     ] },
   { typ: 'luecke', stufe: 1,
     text: '<p>Die Klasse soll einen Getter für das Attribut <code>bestand</code> bekommen. Fülle die Lücken.</p>',
@@ -1624,7 +1624,7 @@ function baue() {
         mischen(a.optionen.map((o, i) => i), (ki + 1) * 100 + ai * 7 + 3).forEach(i => {
           const o = a.optionen[i];
           const inh = o.code ? `<div class="code"><pre class="java">${esc(o.code)}</pre></div>` : o.t;
-          html += `<div class="mc-opt" data-richtig="${o.r}"><label><input type="checkbox" data-key="${id}_o${i}"><span class="inh">${inh}</span></label><div class="mc-erkl">${o.e}</div></div>`;
+          html += `<div class="mc-opt" data-richtig="${o.r}"><label><input type="checkbox" data-key="${id}_o${o.k ?? i}"><span class="inh">${inh}</span></label><div class="mc-erkl">${o.e}</div></div>`;
         });
       } else if (a.typ === 'felder') {
         html += '<div class="felder">' + a.felder.map((f, fi) => {
