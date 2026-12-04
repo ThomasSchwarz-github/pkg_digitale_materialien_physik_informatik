@@ -218,7 +218,7 @@
   <div class="header">
     <div class="kurs">Informatik · Jahrgangsstufe EF · Klausurvorbereitung</div>
     <h1>Übung zur 1. Klausur</h1>
-    <div class="sub">Theoretische Grundlagen (Papiercomputer, Zahlensysteme, ASCII, IP-Adressen, Farbcodes) und erste Programme in Java (Klassen, Objekte, Methoden mit Parametern und Rückgabewert).</div>
+    <div class="sub">Theoretische Grundlagen (Papiercomputer, Zahlensysteme, ASCII, IP-Adressen) und erste Programme in Java (Klassen, Objekte, Methoden mit Parametern und Rückgabewert).</div>
   </div>
 
   <div class="intro">
@@ -288,7 +288,6 @@
         <li>zwischen Dezimal-, Binär- und Hexadezimalsystem umrechnen und den Rechenweg aufschreiben,</li>
         <li>Zeichen mit einer ASCII-Tabelle codieren und decodieren,</li>
         <li>IP-Adressen und Subnetzmasken umrechnen und die Netzadresse mit UND bestimmen,</li>
-        <li>Farbcodes zwischen <code>#RRGGBB</code> und Rot-, Grün-, Blauanteil umrechnen,</li>
         <li>eine Methode nach einer Zeile im Klassendiagramm vollständig in Java aufschreiben, ohne dass BlueJ dir hilft?</li>
       </ul>
     </div>
@@ -1125,7 +1124,7 @@ const KONTEXTE = [
     <li><b>Dezimal → binär:</b> immer wieder durch 2 teilen und die Reste notieren; die Reste <i>von unten nach oben</i> gelesen ergeben die Binärzahl. Ebenso dezimal → hexadezimal mit Teilen durch 16.</li>
     <li><b>Binär ↔ hexadezimal:</b> Eine Hexadezimalziffer entspricht genau 4 Bit. Binärzahl von rechts in Viererblöcke teilen und jeden Block ersetzen: ${Z('0011 1111', 2)} = ${Z('3F', 16)}.</li>
     <li>Ein <b>Bit</b> ist eine Binärziffer (0 oder 1), ein <b>Byte</b> sind 8 Bit. Mit n Bit lassen sich 2<sup>n</sup> verschiedene Werte darstellen.</li>
-    <li>Schreibweisen für Hexadezimalzahlen: ${Z('3F', 16)}, <code>0x3F</code>, in Farbcodes <code>#3F…</code>.</li>
+    <li>Schreibweisen für Hexadezimalzahlen: ${Z('3F', 16)}, <code>0x3F</code>.</li>
   </ul>`,
   aufgaben: [
   { typ: 'felder', stufe: 1,
@@ -1263,57 +1262,6 @@ const KONTEXTE = [
       { l: 'Kann der Laptop direkt drucken?', art: 'auswahl', soll: 'n', optionen: [['j', 'Ja, beide liegen im selben Netz.'], ['n', 'Nein, sie liegen in verschiedenen Netzen.']] }
     ],
     weg: '<p>Nur das letzte Byte ist interessant (die Maske hat dort <span class="m">11000000</span>):<br>150 = <span class="m">10010110</span> UND <span class="m">11000000</span> = <span class="m">10000000</span> = 128<br>100 = <span class="m">01100100</span> UND <span class="m">11000000</span> = <span class="m">01000000</span> = 64<br>Die Netzadressen sind verschieden, also liegen die Geräte in verschiedenen Netzen. Die Daten müssten über einen Router laufen.</p>' }
-  ] },
-
-// ─────────────────────────────────────────────────────────────────── 5
-{ id: 'k5', titel: 'Farbcodes',
-  text: `<p>Bildschirme mischen jede Farbe aus <b>rotem, grünem und blauem Licht</b> (RGB). Jeder Farbanteil ist ein Byte, also eine Zahl von 0 (aus) bis 255 (volle Helligkeit). Eine Farbe braucht damit 3 Byte = 24 Bit.</p>
-  <p>In Webseiten und Grafikprogrammen schreibt man Farben als <b>Hex-Farbcode</b> <code>#RRGGBB</code>: je zwei Hexadezimalziffern für Rot, Grün und Blau.<br>
-  Beispiel: <code>#FF8000</code> ${SW('#FF8000')} = Rot <code>FF</code> = 255, Grün <code>80</code> = 128, Blau <code>00</code> = 0 → Orange.</p>
-  <ul>
-    <li>Rot + Grün = Gelb ${SW('#FFFF00')}, Rot + Blau = Magenta ${SW('#FF00FF')}, Grün + Blau = Cyan ${SW('#00FFFF')}.</li>
-    <li>Alle Anteile 0 → Schwarz ${SW('#000000')}, alle 255 → Weiß ${SW('#FFFFFF')}, alle gleich → ein Grauton ${SW('#808080')}.</li>
-  </ul>`,
-  aufgaben: [
-  { typ: 'felder', stufe: 1,
-    text: `<p>Gib die Farbanteile der Farbe <code>#2E8B57</code> ${SW('#2E8B57')} als Dezimalzahlen an.</p>`,
-    felder: [
-      { l: 'Rot:', art: 'dez', soll: 46, w: '6rem', tipps: [[v => v === 214, 'Die erste Ziffer (2) steht an der 16er-Stelle: 2 · 16 + 14.']] },
-      { l: 'Grün:', art: 'dez', soll: 139, w: '6rem' },
-      { l: 'Blau:', art: 'dez', soll: 87, w: '6rem', tipps: [[v => v === 57, '57 ist die Hexadezimalzahl. Umrechnen: 5 · 16 + 7.']] }
-    ],
-    weg: '<p><code>2E</code> = 2 · 16 + 14 = 46 · <code>8B</code> = 8 · 16 + 11 = 139 · <code>57</code> = 5 · 16 + 7 = 87</p>' },
-  { typ: 'felder', stufe: 2,
-    text: '<p>Gib die Hex-Farbcodes an. Neben dem Eingabefeld siehst du, welche Farbe dein Code ergibt.</p>',
-    felder: [
-      { l: 'Rot 255, Grün 215, Blau 0:', art: 'farbe', soll: 'FFD700', w: '9rem' },
-      { l: 'Rot 0, Grün 128, Blau 128:', art: 'farbe', soll: '008080', w: '9rem' },
-      { l: 'Rot 18, Grün 52, Blau 86:', art: 'farbe', soll: '123456', w: '9rem', tipps: [[v => v === '183456', 'Die Zahlen sind dezimal. 18 = 1 · 16 + 2 = <code>12</code>.']] }
-    ],
-    weg: '<p>215 : 16 = 13 R 7 → <code>D7</code>, also <code>#FFD700</code> (Gold). 128 = <code>80</code>, 0 = <code>00</code>: <code>#008080</code> (Petrol). Jeder Anteil hat genau zwei Ziffern, auch <code>00</code>. 18 = <code>12</code>, 52 = <code>34</code>, 86 = <code>56</code>: <code>#123456</code>.</p>' },
-  { typ: 'mc', stufe: 2,
-    text: 'Welche Aussagen über Hex-Farbcodes sind richtig?',
-    optionen: [
-      { t: '<code>#00FF00</code> ist reines Grün.', r: true, e: `Rot 0, Grün 255, Blau 0. ${SW('#00FF00')}` },
-      { t: '<code>#0000FF</code> ist reines Rot, weil das erste Byte <code>FF</code> enthält.', r: false, e: `Die Reihenfolge ist Rot, Grün, Blau. <code>FF</code> steht hier beim Blauanteil. ${SW('#0000FF')}` },
-      { t: '<code>#FFFF00</code> ist Gelb.', r: true, e: `Rotes und grünes Licht mischen sich zu Gelb. ${SW('#FFFF00')}` },
-      { t: '<code>#800000</code> ist ein helleres Rot als <code>#FF0000</code>.', r: false, e: `<code>80</code> = 128 ist weniger Rot als <code>FF</code> = 255, also dunkler. ${SW('#800000')} ${SW('#FF0000')}` },
-      { t: 'Bei einem Grauton sind alle drei Farbanteile gleich groß.', r: true, e: `Zum Beispiel <code>#404040</code> ${SW('#404040')} oder <code>#C0C0C0</code> ${SW('#C0C0C0')}.` },
-      { t: 'Mit Hex-Farbcodes lassen sich genau 16 777 216 verschiedene Farben darstellen.', r: true, e: '24 Bit: 2<sup>24</sup> = 256 · 256 · 256 = 16 777 216.' },
-      { t: '<code>#FF8000</code> und <code>#ff8000</code> sind verschiedene Farben.', r: false, e: 'Bei Hexadezimalziffern spielt Groß- oder Kleinschreibung keine Rolle.' },
-      { t: '<code>#FFF</code> ist ein gültiger Code im Format <code>#RRGGBB</code>.', r: false, e: 'Im Format <code>#RRGGBB</code> braucht man genau sechs Ziffern. (Manche Programme kennen zusätzlich eine Kurzschreibweise mit drei Ziffern, das ist aber ein anderes Format.)' }
-    ] },
-  { typ: 'felder', stufe: 3,
-    text: '<p>Rechne mit Farbcodes.</p>',
-    felder: [
-      { l: `<code>#C86432</code> ${SW('#C86432')} soll halb so hell werden: jeder Anteil wird halbiert. Neuer Code:`, art: 'farbe', soll: '643219', w: '9rem',
-        tipps: [[v => v === '643216', 'Prüfe den Blauanteil: 32<sub>16</sub> = 50, die Hälfte ist 25 = 19<sub>16</sub>.']] },
-      { l: 'Gegenfarbe von <code>#FF8000</code>: Jeder Anteil wird von 255 abgezogen.', art: 'farbe', soll: '007FFF', w: '9rem',
-        tipps: [[v => v === '0080FF', '255 − 128 = 127, nicht 128.']] },
-      { l: 'Ein Foto hat 4000 × 3000 Pixel mit je 24 Bit Farbe. So viele Byte belegt es ohne Komprimierung:', art: 'dez', soll: 36000000, w: '12rem',
-        tipps: [[v => v === 288000000, 'Das ist die Anzahl der Bit. Ein Byte hat 8 Bit.'], [v => v === 12000000, 'Jedes Pixel braucht 3 Byte (Rot, Grün, Blau).']] }
-    ],
-    weg: '<p><code>C8</code> = 200 → 100 = <code>64</code> · <code>64</code> = 100 → 50 = <code>32</code> · <code>32</code> = 50 → 25 = <code>19</code>, also <code>#643219</code>.<br>Gegenfarbe: 255 − 255 = 0 → <code>00</code>, 255 − 128 = 127 → <code>7F</code>, 255 − 0 = 255 → <code>FF</code>: <code>#007FFF</code>.<br>4000 · 3000 = 12 000 000 Pixel, je 3 Byte → 36 000 000 Byte (das sind etwa 36 MB).</p>' }
   ] },
 
 // ─────────────────────────────────────────────────────────────────── 6
