@@ -1191,7 +1191,7 @@ const KONTEXTE = [
       { l: 'Zeichen mit dem Dezimalcode 100:', art: 'zeichen', soll: 'd', w: '4rem',
         tipps: [[v => v === 'D', 'Fast: D hat den Code 0x44 = 68. Rechne 100 in eine Hexadezimalzahl um: 100 = 6 · 16 + 4.']] }
     ],
-    weg: '<p>In der Tabelle gibt die <b>Zeile</b> die erste und die <b>Spalte</b> die zweite Hexadezimalziffer des Codes an.</p><p><code>K</code> steht in Zeile 4, Spalte B: <code>0x4B</code> = 4 · 16 + 11 = 75 = 64 + 8 + 2 + 1 = <span class="m">01001011</span>. <code>0x3F</code>: Zeile 3, Spalte F → <code>?</code>. 100 = <code>0x64</code>: Zeile 6, Spalte 4 → <code>d</code>.</p>' },
+    weg: '<p>Die Zeile gibt die erste, die Spalte die zweite Hexadezimalziffer des Codes an. Weil die Ziffern bei 0 beginnen, ist die Ziffer immer um 1 kleiner als die Nummer: Zeile 1 bis 8 → Ziffer 0 bis 7, Spalte 1 bis 16 → Ziffer 0 bis F.</p><p><code>K</code> steht in Zeile 5, Spalte 12 → Ziffern 4 und B: <code>0x4B</code> = 4 · 16 + 11 = 75 = 64 + 8 + 2 + 1 = <span class="m">01001011</span>. <code>0x3F</code>: Zeile 4, Spalte 16 → <code>?</code>. 100 = <code>0x64</code>: Zeile 7, Spalte 5 → <code>d</code>.</p>' },
   { typ: 'felder', stufe: 2,
     text: '<p>Decodiere bzw. codiere mit der ASCII-Tabelle. Achte auf Groß- und Kleinschreibung und auf Leerzeichen.</p>',
     felder: [
@@ -1512,12 +1512,14 @@ function asciiTabelle() {
   const ziel = document.getElementById('ascii-tabelle');
   if (!ziel) return;
   const hex = '0123456789ABCDEF';
-  let h = '<table class="tab ascii"><tr><th></th>' + [...hex].map(c => `<th>${c}</th>`).join('') + '</tr>';
+  // Zeilen 1-8 und Spalten 1-16 bewusst dezimal nummeriert: Die Zuordnung zu den
+  // Hexadezimalziffern sollen die Schueler*innen selbst kennen (steht nur im Loesungsweg).
+  let h = '<table class="tab ascii"><tr><th></th>' + [...hex].map((c, i) => `<th>${i + 1}</th>`).join('') + '</tr>';
   // Steuerzeichen 0-31 (Kurzbezeichnungen nach ASCII-Norm)
   const steuer = ['NUL', 'SOH', 'STX', 'ETX', 'EOT', 'ENQ', 'ACK', 'BEL', 'BS', 'HT', 'LF', 'VT', 'FF', 'CR', 'SO', 'SI',
     'DLE', 'DC1', 'DC2', 'DC3', 'DC4', 'NAK', 'SYN', 'ETB', 'CAN', 'EM', 'SUB', 'ESC', 'FS', 'GS', 'RS', 'US'];
   for (let zeile = 0; zeile <= 7; zeile++) {
-    h += `<tr><th>${zeile}</th>`;
+    h += `<tr><th>${zeile + 1}</th>`;
     for (let sp = 0; sp < 16; sp++) {
       const code = zeile * 16 + sp;
       if (code < 32) h += `<td class="steuer">${steuer[code]}</td>`;
