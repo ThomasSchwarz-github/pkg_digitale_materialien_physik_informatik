@@ -77,7 +77,7 @@
   <div class="intro">
     <p>Heute lernst du nichts Neues. Du gehst einmal den <strong>ganzen Weg</strong> von einer Beschreibung in
     Worten bis zum fertigen Programm: Text untersuchen, Klassendiagramm zeichnen, die Klasse in Java programmieren
-    und die Situation aus dem Text als Programm nachstellen. Dabei brauchst du alles aus den Einheiten (01) bis (04).</p>
+    und die Situation aus dem Text in BlueJ nachstellen. Dabei brauchst du alles aus den Einheiten (01) bis (04).</p>
   </div>
 
   <div class="karte">
@@ -328,43 +328,27 @@ public class Scooter
 
   <div class="karte">
     <h2><span class="nr">AB2 · Aufgabe 2</span>Der Montag als Programm</h2>
-    <p>Statt mit der Maus kannst du Objekte auch mit Anweisungen erzeugen und benutzen. Öffne in BlueJ
-    <em>Ansicht → Direkteingabe anzeigen</em> (englisch: <em>View → Show Code Pad</em>). Unten rechts erscheint ein
-    Eingabefeld. Gib dort Zeile für Zeile ein und bestätige jeweils mit der Eingabetaste:</p>
-    <div class="tab-wrap"><table class="tab">
-      <tr><th>Anweisung</th><th>Bedeutung</th></tr>
-      <tr><td><code>Auto a1 = <span class="j-mod">new</span> Auto(<span class="j-str">"rot"</span>);</code></td><td>erzeugt ein Objekt <code>a1</code>, wie der Rechtsklick auf die Klasse</td></tr>
-      <tr><td><code>a1.beschleunigeUm(50);</code></td><td>ruft die Methode <code>beschleunigeUm</code> für das Objekt <code>a1</code> auf</td></tr>
-      <tr><td><code>a1.gibTempo()</code></td><td>ohne Semikolon: BlueJ zeigt den Rückgabewert an</td></tr>
-    </table></div>
-    <div class="tipp">Ein Objekt aus der Direkteingabe erscheint dort als kleines rotes Symbol. Zieh es mit der Maus auf die
-    Objektleiste, dann kannst du es wie gewohnt inspizieren.</div>
+    <p>Stelle den Montag aus dem Text in BlueJ nach, so wie du es aus den Einheiten (01) bis (04) kennst:</p>
+    <ol>
+      <li>Erzeuge mit der Maus die drei Scooter: Rechtsklick auf die Klasse <code>Scooter</code> →
+      <code>new Scooter(String pKennung)</code>. Gib die Kennung mit Anführungszeichen ein, z. B. <code>"OV-01"</code>.</li>
+      <li>Rufe dann für die Objekte in der Objektleiste (Rechtsklick auf das rote Objekt) nacheinander die Methoden auf,
+      die beschreiben, was am Montag passiert. Halte dich an die Reihenfolge im Text.</li>
+      <li>Schau dir zwischendurch und am Ende die Objekte mit <em>Inspizieren</em> an.</li>
+    </ol>
+    <div class="tipp">Geht etwas schief, z. B. ein falscher Aufruf: Klick mit rechts auf das Objekt, wähle
+    <em>Entfernen</em> und erzeuge es neu. Am einfachsten fängst du dann noch einmal von vorn an.</div>
     <details class="ausklapp">
       <summary>Lösung ansehen</summary>
-      <div class="code"><button class="kopieren">Kopieren</button><pre class="java">Scooter s1 = new Scooter("OV-01");
-Scooter s2 = new Scooter("OV-02");
-Scooter s3 = new Scooter("OV-03");
-s1.leiheAus();
-s1.fahre(2);
-s1.beendeAusleihe("Schule");
-s2.berechneReichweite()
-s2.berechnePreis(15)
-s2.leiheAus();
-s1.lade();
-s1.setzeStandort("Bahnhof");</pre></div>
+      <ol>
+        <li>Drei Objekte erzeugen mit den Kennungen <code>"OV-01"</code>, <code>"OV-02"</code> und <code>"OV-03"</code>.</li>
+        <li>OV-01: <code>leiheAus()</code>, <code>fahre(2)</code>, <code>beendeAusleihe("Schule")</code></li>
+        <li>OV-02: <code>berechneReichweite()</code> und <code>berechnePreis(15)</code>, danach <code>leiheAus()</code></li>
+        <li>OV-01: <code>lade()</code> und <code>setzeStandort("Bahnhof")</code></li>
+      </ol>
       <p>Jonas erfährt: 25 km Reichweite, 400 Cent (4 Euro) für 15 Minuten. Am Abend stehen alle drei Scooter am Bahnhof
       mit vollem Akku. OV-01 ist 2 km gefahren und nicht ausgeliehen, OV-02 ist noch ausgeliehen.</p>
     </details>
-  </div>
-
-  <div class="karte">
-    <h2>Ausblick</h2>
-    <p>Probiere in der Direkteingabe <code>s3.fahre(30);</code> und danach <code>s3.gibAkkustand()</code>. Der Akkustand
-    ist jetzt <strong>−20 %</strong>. Auch <code>leiheAus()</code> funktioniert, wenn der Scooter schon ausgeliehen ist.
-    Wie sich ein Objekt vor solchen Aufrufen schützt, lernst du in
-    <a href="06_bedingte_anweisungen.html">(06) Bedingte Anweisungen</a>.</p>
-    <p>Mehr üben: <a href="../info_ef_uebungen/oop_01_lautsprecher.html">Übung 1: Die Bluetooth-Box</a> ·
-    <a href="../info_ef_uebungen/oop_02_kinosaal.html">Übung 2: Der Kinosaal</a></p>
   </div>
 
   <footer class="site-footer">
