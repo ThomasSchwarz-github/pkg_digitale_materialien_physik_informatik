@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Das Klassendiagramm – Java-Tutorial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&family=Source+Code+Pro:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue-dark: #0C447C; --blue-mid: #185FA5; --blue-light: #E6F1FB; --blue-border: #B5D4F4;
+    --green-mid: #16A34A; --green-light: #F0FDF4;
+    --gray-border: #D3D1C7; --gray-text: #5F5E5A; --text-main: #1a1917;
+    --code-bg: rgb(243,247,252); --code-border: rgb(160,185,215); --radius: 10px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #f5f3ef; color: var(--text-main); line-height: 1.6; }
+  .page { width: min(1280px, 100%); margin: 0 auto; padding: 2.5rem 2rem 4rem; }
+  .back-link { display: inline-flex; gap: .4rem; font-size: 13px; color: var(--gray-text); text-decoration: none; margin-bottom: 1.5rem; }
+  .back-link:hover { color: var(--blue-mid); }
+  .header { border-bottom: 2px solid var(--text-main); padding-bottom: 1.2rem; margin-bottom: 1.5rem; }
+  .header .kurs { font-size: 11px; letter-spacing: .15em; text-transform: uppercase; color: var(--gray-text); font-weight: 500; margin-bottom: .4rem; }
+  .header h1 { font-family: 'Source Serif 4', serif; font-size: 2rem; font-weight: 600; line-height: 1.2; }
+  .header .sub { margin-top: .5rem; font-size: 14.5px; color: var(--gray-text); }
+  .karte { background: white; border: 1px solid var(--gray-border); border-radius: var(--radius); padding: 1.1rem 1.3rem; margin-bottom: 1.1rem; font-size: 15px; }
+  .karte > * + * { margin-top: .7rem; }
+  .karte h2 { font-family: 'Source Serif 4', serif; font-size: 1.25rem; font-weight: 600; }
+  .karte ul, .karte ol { padding-left: 1.4rem; }
+  .karte li + li { margin-top: .3rem; }
+  code { font-family: 'Source Code Pro', monospace; font-size: .92em; background: var(--code-bg); border: 1px solid #d6e2f0; border-radius: 4px; padding: 0 4px; }
+  .merke { background: var(--green-light); border: 1px solid #bbf7d0; border-radius: 8px; padding: .7rem 1rem; }
+  .merke strong:first-child { color: #166534; }
+  .tipp { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 8px; padding: .6rem .9rem; font-size: 14.5px; color: #7c2d12; }
+  table.tab { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  table.tab th, table.tab td { border: 1px solid var(--gray-border); padding: .4rem .6rem; text-align: left; vertical-align: top; }
+  table.tab th { background: #f1efe9; font-weight: 600; }
+  .tab-wrap { overflow-x: auto; }
+  table.tab code { white-space: nowrap; }
+  .nebeneinander { display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: flex-start; }
+  .nebeneinander > * { flex: 1 1 340px; }
+  .uml { display: inline-block; border: 1.5px solid #222; background: white; font-family: 'Source Code Pro', monospace; font-size: 13.5px; }
+  .uml > div { padding: .3rem .8rem; }
+  .uml > div + div { border-top: 1.5px solid #222; }
+  .uml .name { text-align: center; font-weight: 600; }
+  .uml .bez { color: var(--gray-text); font-family: 'IBM Plex Sans', sans-serif; font-size: 12px; float: right; margin-left: 1.5rem; }
+  .code { position: relative; background: var(--code-bg); border: 1px solid var(--code-border); border-radius: 6px; }
+  .code pre { font-family: 'Source Code Pro', monospace; font-size: 13.5px; line-height: 1.55; padding: .8rem 1rem; overflow-x: auto; color: #000; }
+  .j-mod { color: #660033; } .j-dekl { color: #CC0000; } .j-lit { color: #006699; }
+  .j-str { color: #006600; } .j-kom { color: #999999; } .j-doc { color: #000099; }
+  .zn { color: #9aa5b1; user-select: none; display: inline-block; width: 2.2em; text-align: right; margin-right: 1em; }
+  .navi { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+  .navi a { flex: 1; min-width: 200px; background: white; border: 1px solid var(--gray-border); border-radius: 8px; padding: .7rem 1rem; text-decoration: none; color: inherit; font-size: 14px; }
+  .navi a:hover { border-color: var(--blue-mid); }
+  .navi .richtung { font-size: 12px; color: var(--gray-text); display: block; }
+  .navi .weiter { text-align: right; }
+  .site-footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--gray-border); font-size: 12px; color: var(--gray-text); display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+  @media (max-width: 600px) { .page { padding: 1.5rem 1rem 3rem; } .header h1 { font-size: 1.6rem; } .uml .bez { display: none; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <a href="index_java.html" class="back-link">‹ Java-Tutorial</a>
+
+  <div class="header">
+    <div class="kurs">Java-Tutorial · Modellierung · M1</div>
+    <h1>Das Klassendiagramm</h1>
+    <div class="sub">Den Bauplan einer Klasse auf einen Blick darstellen – und daraus Java-Code machen.</div>
+  </div>
+
+  <div class="karte">
+    <h2>Worum geht es?</h2>
+    <p>Bevor man eine Klasse programmiert, plant man sie. Ein <strong>Klassendiagramm</strong> zeigt den Bauplan einer
+    Klasse ohne Programmcode: Wie heißt die Klasse, was merkt sich jedes Objekt (Attribute) und was kann es
+    (Konstruktor und Methoden)? Die Schreibweise stammt aus der <strong>UML</strong> (<em>Unified Modeling
+    Language</em>), einer weltweit genutzten Sprache für Baupläne von Programmen.</p>
+  </div>
+
+  <div class="karte">
+    <h2>Aufbau: drei Teile</h2>
+    <div class="nebeneinander">
+      <div><div class="uml">
+        <div class="name">Auto<span class="bez">Name der Klasse</span></div>
+        <div>- farbe : String<span class="bez">Attribute</span><br>- tempo : int<br>- maxTempo : int<br>- motorAn : boolean</div>
+        <div>+ Auto()<span class="bez">Konstruktor</span><br>+ gibTempo() : int<span class="bez">Methoden</span><br>+ istMotorAn() : boolean<br>+ setzeMaxTempo(pMaxTempo : int) : void<br>+ starteMotor() : void<br>+ beschleunigeUm(pTempo : int) : void<br>+ berechneTempoReserve() : int</div>
+      </div></div>
+      <div>
+        <ol>
+          <li><strong>Oben</strong> steht der Name der Klasse, groß geschrieben.</li>
+          <li>In der <strong>Mitte</strong> stehen die Attribute: Name und Datentyp.</li>
+          <li><strong>Unten</strong> stehen der Konstruktor und die Methoden mit ihren Parametern und dem Rückgabetyp.</li>
+        </ol>
+        <p style="margin-top:.6rem">Das Diagramm sagt, <em>was</em> die Klasse hat und kann, aber nicht, <em>wie</em> die
+        Methoden arbeiten. Das steht erst im Java-Code.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="karte">
+    <h2>Die Schreibweise</h2>
+    <div class="tab-wrap"><table class="tab">
+      <tr><th>Zeichen / Teil</th><th>Bedeutung</th><th>Beispiel</th></tr>
+      <tr><td><code>-</code></td><td><code class="j-mod">private</code>: nur die Klasse selbst darf zugreifen (bei Attributen)</td><td><code>- tempo : int</code></td></tr>
+      <tr><td><code>+</code></td><td><code class="j-mod">public</code>: von außen aufrufbar (bei Konstruktor und Methoden)</td><td><code>+ starteMotor() : void</code></td></tr>
+      <tr><td><code>name : Datentyp</code></td><td>Der Datentyp steht <strong>hinter</strong> dem Namen, getrennt durch einen Doppelpunkt.</td><td><code>- farbe : String</code></td></tr>
+      <tr><td><code>(pName : Datentyp)</code></td><td>Parameter in den runden Klammern, mehrere durch Kommas getrennt</td><td><code>+ setzeMaxTempo(pMaxTempo : int) : void</code></td></tr>
+      <tr><td><code>: Datentyp</code> am Ende</td><td>Rückgabetyp: Die Methode gibt einen Wert dieses Typs zurück.</td><td><code>+ gibTempo() : int</code></td></tr>
+      <tr><td><code>: void</code> am Ende</td><td>Die Methode gibt <strong>nichts</strong> zurück. Wir schreiben <code class="j-dekl">void</code> immer dazu.</td><td><code>+ beschleunigeUm(pTempo : int) : void</code></td></tr>
+      <tr><td>Konstruktor</td><td>heißt wie die Klasse und hat <strong>keinen</strong> Rückgabetyp, auch nicht <code class="j-dekl">void</code></td><td><code>+ Auto()</code></td></tr>
+    </table></div>
+    <div class="merke"><strong>Namensregeln:</strong> Getter beginnen mit <code>gib</code> (bei <code class="j-dekl">boolean</code> mit
+    <code>ist</code>), Setter mit <code>setze</code>, Methoden, die etwas berechnen, mit <code>berechne</code>. Parameter beginnen mit
+    <code>p</code>.</div>
+  </div>
+
+  <div class="karte">
+    <h2>Vom Klassendiagramm zum Java-Code</h2>
+    <p>Jede Zeile des Diagramms wird zu einer Zeile im Java-Code. Der wichtigste Unterschied: Im Diagramm steht der
+    Datentyp <strong>hinter</strong> dem Namen, in Java <strong>davor</strong>.</p>
+    <div class="tab-wrap"><table class="tab">
+      <tr><th>Klassendiagramm</th><th>Java</th></tr>
+      <tr><td><code>- tempo : int</code></td><td><code><span class="j-mod">private</span> <span class="j-dekl">int</span> tempo;</code></td></tr>
+      <tr><td><code>+ Auto()</code></td><td><code><span class="j-mod">public</span> Auto()</code></td></tr>
+      <tr><td><code>+ starteMotor() : void</code></td><td><code><span class="j-mod">public</span> <span class="j-dekl">void</span> starteMotor()</code></td></tr>
+      <tr><td><code>+ beschleunigeUm(pTempo : int) : void</code></td><td><code><span class="j-mod">public</span> <span class="j-dekl">void</span> beschleunigeUm(<span class="j-dekl">int</span> pTempo)</code></td></tr>
+      <tr><td><code>+ gibTempo() : int</code></td><td><code><span class="j-mod">public</span> <span class="j-dekl">int</span> gibTempo()</code></td></tr>
+    </table></div>
+    <p>Daraus entsteht das Gerüst der Klasse. Was in den Methoden passiert, steht nicht im Diagramm; das ergänzt du
+    beim Programmieren:</p>
+    <div class="code"><pre class="java" data-zeilennummern>public class Auto
+{
+    private String farbe;
+    private int tempo;
+
+    public Auto()
+    {
+        this.farbe = "rot";
+        this.tempo = 0;
+    }
+
+    public void beschleunigeUm(int pTempo)
+    {
+        this.tempo = this.tempo + pTempo;
+    }
+
+    public int gibTempo()
+    {
+        return this.tempo;
+    }
+}</pre></div>
+  </div>
+
+  <div class="karte">
+    <h2>Woher kommen die Einträge? Die Abbott-Methode</h2>
+    <p>Ist eine Situation in Worten beschrieben, hilft die Abbott-Methode beim Finden der Einträge:
+    Substantive für viele gleichartige Dinge → Klasse; Eigenschaften, die jedes Objekt hat → Attribute;
+    Verben → Methoden; „zeigt an“, „fragt ab“, „berechnet“ → Methoden mit Rückgabewert; was für jedes neue Objekt gilt →
+    Konstruktor. Ein ausführliches Beispiel findest du in Einheit
+    <a href="../ef_klassen_objekte/05_modellierung_scooter.html">(05) Modellierung mit der Abbott-Methode</a>.</p>
+  </div>
+
+  <div class="karte">
+    <h2>Häufige Fehler</h2>
+    <div class="tab-wrap"><table class="tab">
+      <tr><th>Falsch</th><th>Richtig</th><th>Warum?</th></tr>
+      <tr><td><code>- int tempo</code></td><td><code>- tempo : int</code></td><td>Im Diagramm steht der Datentyp hinter dem Namen.</td></tr>
+      <tr><td><code>+ starteMotor()</code></td><td><code>+ starteMotor() : void</code></td><td>Bei uns steht <code class="j-dekl">void</code> immer da, damit klar ist: keine Rückgabe.</td></tr>
+      <tr><td><code>+ Auto() : void</code></td><td><code>+ Auto()</code></td><td>Ein Konstruktor hat nie einen Rückgabetyp.</td></tr>
+      <tr><td><code>+ setzeMaxTempo(pMaxTempo) : void</code></td><td><code>+ setzeMaxTempo(pMaxTempo : int) : void</code></td><td>Jeder Parameter braucht einen Datentyp.</td></tr>
+      <tr><td><code>+ tempo : int</code></td><td><code>- tempo : int</code></td><td>Attribute sind <code class="j-mod">private</code>; zugreifen kann man von außen nur über Methoden.</td></tr>
+    </table></div>
+  </div>
+
+  <div class="navi">
+    <a href="index_java.html"><span class="richtung">‹ Zurück</span>Übersicht</a>
+    <a href="klasse_aufbau.html" class="weiter"><span class="richtung">Weiter ›</span>01 Aufbau einer Klasse</a>
+  </div>
+
+  <footer class="site-footer">
+    <span>Java-Tutorial · Informatik</span>
+    <span>Gehostet auf GitHub Pages</span>
+  </footer>
+</div>
+
+<script>
+// Java-Hervorhebung in BlueJ-Farben
+const GRUPPEN = {
+  'j-mod': 'public private protected static final abstract if else while do for switch case break continue return try catch finally throw throws new instanceof default',
+  'j-dekl': 'class interface enum extends implements import package void boolean byte char short int long float double',
+  'j-lit': 'this super true false null'
+};
+const WORT = {};
+for (const [k, liste] of Object.entries(GRUPPEN)) liste.split(' ').forEach(w => WORT[w] = k);
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function hebeHervor(text) {
+  const re = /(\/\*\*[\s\S]*?\*\/)|(\/\*[\s\S]*?\*\/)|(\/\/[^\n]*)|("(?:[^"\\\n]|\\.)*")|('(?:[^'\\\n]|\\.)*')|\b([A-Za-z_]\w*)\b/g;
+  let aus = '', pos = 0, m;
+  while ((m = re.exec(text))) {
+    aus += esc(text.slice(pos, m.index));
+    let cls = null;
+    if (m[1]) cls = 'j-doc'; else if (m[2] || m[3]) cls = 'j-kom';
+    else if (m[4] || m[5]) cls = 'j-str'; else if (m[6]) cls = WORT[m[6]] || null;
+    aus += cls ? `<span class="${cls}">${esc(m[0])}</span>` : esc(m[0]);
+    pos = re.lastIndex;
+  }
+  return aus + esc(text.slice(pos));
+}
+document.querySelectorAll('pre.java').forEach(pre => {
+  let html = hebeHervor(pre.textContent);
+  if (pre.hasAttribute('data-zeilennummern')) html = html.split('\n').map((z, i) => `<span class="zn">${i + 1}</span>${z}`).join('\n');
+  pre.innerHTML = html;
+});
+</script>
+</body>
+</html>

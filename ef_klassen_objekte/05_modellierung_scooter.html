@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>(05) Modellierung mit der Abbott-Methode – Informatik EF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&family=Source+Code+Pro:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue-dark: #0C447C; --blue-mid: #185FA5; --blue-light: #E6F1FB; --blue-border: #B5D4F4;
+    --green-mid: #16A34A; --green-light: #F0FDF4;
+    --gray-border: #D3D1C7; --gray-text: #5F5E5A; --text-main: #1a1917;
+    --code-bg: rgb(243,247,252); --code-border: rgb(160,185,215); --radius: 10px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #f5f3ef; color: var(--text-main); line-height: 1.6; }
+  .page { width: min(1280px, 100%); margin: 0 auto; padding: 2.5rem 2rem 4rem; }
+  .back-link { display: inline-flex; gap: .4rem; font-size: 13px; color: var(--gray-text); text-decoration: none; margin-bottom: 1.5rem; }
+  .back-link:hover { color: var(--blue-mid); }
+  .header { border-bottom: 2px solid var(--text-main); padding-bottom: 1.2rem; margin-bottom: 1.5rem; }
+  .header .kurs { font-size: 11px; letter-spacing: .15em; text-transform: uppercase; color: var(--gray-text); font-weight: 500; margin-bottom: .4rem; }
+  .header h1 { font-family: 'Source Serif 4', serif; font-size: 2rem; font-weight: 600; line-height: 1.2; }
+  .header .sub { margin-top: .5rem; font-size: 14.5px; color: var(--gray-text); }
+  .intro { font-size: 15px; margin-bottom: 1.4rem; }
+  .intro > * + * { margin-top: .6rem; }
+  .karte { background: white; border: 1px solid var(--gray-border); border-radius: var(--radius); padding: 1.1rem 1.3rem; margin-bottom: 1.1rem; font-size: 15px; }
+  .karte > * + * { margin-top: .7rem; }
+  .karte h2 { font-family: 'Source Serif 4', serif; font-size: 1.25rem; font-weight: 600; }
+  .karte .nr { display: inline-block; background: var(--blue-light); color: var(--blue-dark); border: 1px solid var(--blue-border); border-radius: 6px; font-size: 13px; font-weight: 600; padding: 0 .5rem; margin-right: .4rem; vertical-align: middle; }
+  .karte ul, .karte ol { padding-left: 1.4rem; }
+  .karte li + li { margin-top: .3rem; }
+  .situation { background: #fbfaf7; border-left: 3px solid var(--blue-mid); border-radius: 0 8px 8px 0; padding: .8rem 1rem; }
+  .situation p + p { margin-top: .6rem; }
+  code { font-family: 'Source Code Pro', monospace; font-size: .92em; background: var(--code-bg); border: 1px solid #d6e2f0; border-radius: 4px; padding: 0 4px; }
+  .merke { background: var(--green-light); border: 1px solid #bbf7d0; border-radius: 8px; padding: .7rem 1rem; }
+  .merke strong:first-child { color: #166534; }
+  .tipp { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 8px; padding: .6rem .9rem; font-size: 14.5px; color: #7c2d12; }
+  .tutorial { background: var(--blue-light); border: 1px solid var(--blue-border); border-radius: 8px; padding: .55rem .9rem; font-size: 14.5px; }
+  .tutorial a { color: var(--blue-dark); font-weight: 500; }
+  .tutorial ul { margin-top: .3rem; }
+  table.tab { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  table.tab th, table.tab td { border: 1px solid var(--gray-border); padding: .4rem .6rem; text-align: left; vertical-align: top; }
+  table.tab th { background: #f1efe9; font-weight: 600; }
+  .tab-wrap { overflow-x: auto; }
+  table.tab code { white-space: nowrap; }
+  .uml { display: inline-block; border: 1.5px solid #222; background: white; font-family: 'Source Code Pro', monospace; font-size: 13.5px; min-width: 260px; }
+  .uml > div { padding: .3rem .7rem; }
+  .uml > div + div { border-top: 1.5px solid #222; }
+  .uml .name { text-align: center; font-weight: 600; }
+  .code { position: relative; background: var(--code-bg); border: 1px solid var(--code-border); border-radius: 6px; }
+  .code pre { font-family: 'Source Code Pro', monospace; font-size: 13.5px; line-height: 1.55; padding: .8rem 1rem; overflow-x: auto; color: #000; }
+  .kopieren { position: absolute; top: 6px; right: 6px; font: inherit; font-size: 12.5px; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--code-border); background: white; color: var(--blue-dark); cursor: pointer; }
+  .kopieren.ok { background: var(--green-light); color: var(--green-mid); }
+  .j-mod { color: #660033; } .j-dekl { color: #CC0000; } .j-lit { color: #006699; }
+  .j-str { color: #006600; } .j-kom { color: #999999; } .j-doc { color: #000099; }
+  .zn { color: #9aa5b1; user-select: none; display: inline-block; width: 2.2em; text-align: right; margin-right: 1em; }
+  details.ausklapp { border: 1px solid var(--gray-border); border-radius: 8px; padding: .5rem .8rem; background: #fcfbf9; }
+  details.ausklapp summary { cursor: pointer; font-size: 14px; font-weight: 500; color: var(--blue-dark); }
+  details.ausklapp[open] summary { margin-bottom: .6rem; }
+  details.ausklapp > * + * { margin-top: .6rem; }
+  .site-footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--gray-border); font-size: 12px; color: var(--gray-text); display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+  @media (max-width: 600px) { .page { padding: 1.5rem 1rem 3rem; } .header h1 { font-size: 1.6rem; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <a href="../ef_klassen_objekte.html" class="back-link">‹ Klassen, Objekte und erste Programme in Java</a>
+
+  <div class="header">
+    <div class="kurs">Informatik · Jahrgangsstufe EF · Einheit 05</div>
+    <h1>(05) Modellierung mit der Abbott-Methode</h1>
+    <div class="sub">Gehört zu den Arbeitsblättern AB1 „E-Scooter am Bahnhof“ und AB2 „E-Scooter am Bahnhof: das Programm“. Hier findest du die Abbott-Methode, Links zum Nachschlagen und Hilfen zu jeder Aufgabe.</div>
+  </div>
+
+  <div class="intro">
+    <p>Heute lernst du nichts Neues. Du gehst einmal den <strong>ganzen Weg</strong> von einer Beschreibung in
+    Worten bis zum fertigen Programm: Text untersuchen, Klassendiagramm zeichnen, die Klasse in Java programmieren
+    und die Situation aus dem Text als Programm nachstellen. Dabei brauchst du alles aus den Einheiten (01) bis (04).</p>
+  </div>
+
+  <div class="karte">
+    <h2>Die Situation</h2>
+    <div class="situation">
+      <p>Am Bahnhof Overath kann man seit diesem Sommer E-Scooter ausleihen. Auf dem Lenker jedes Scooters klebt eine
+      Kennung, zum Beispiel „OV-01“. Neue Scooter werden am Bahnhof aufgestellt. Ihr Akku ist voll geladen (100 %), und
+      sie sind noch keinen Kilometer gefahren.</p>
+      <p>Die App des Verleihs zeigt für jeden Scooter an, wo er gerade steht, wie viel Prozent Akku er noch hat und ob er
+      gerade ausgeliehen ist. Außerdem speichert jeder Scooter seinen Kilometerstand, den der Verleih jederzeit abfragen
+      kann. Mit jedem gefahrenen Kilometer sinkt der Akkustand um 4 %. Die App berechnet auch, wie viele Kilometer man
+      mit dem restlichen Akku noch fahren kann und was eine Fahrt kostet: 1 Euro Grundgebühr und 20 Cent pro Minute.
+      Alle Preise rechnet die App in Cent.</p>
+      <p>Am Montagmorgen stehen die drei neuen Scooter OV-01, OV-02 und OV-03 am Bahnhof. Mia leiht OV-01 aus, fährt
+      2 Kilometer zur Schule, stellt den Scooter dort ab und beendet die Ausleihe. Jonas lässt sich in der App anzeigen,
+      wie weit er mit OV-02 noch kommt und was eine Fahrt von 15 Minuten kosten würde. Dann leiht er OV-02 aus. Am Abend
+      lädt ein Mitarbeiter des Verleihs den Akku von OV-01 wieder voll auf und stellt den Scooter zurück an den
+      Bahnhof.</p>
+    </div>
+  </div>
+
+  <div class="karte">
+    <h2><span class="nr">AB1 · Aufgabe 1</span>Die Abbott-Methode: vom Text zur Klasse</h2>
+    <p>Bevor man programmiert, muss man wissen, <em>was</em> man programmieren will. Diesen Schritt nennt man
+    <strong>Modellierung</strong>: Aus einer Beschreibung in Worten werden Baupläne, also Klassen. Der Informatiker
+    Russell J. Abbott hat 1983 vorgeschlagen, dafür die Wortarten im Text zu untersuchen:</p>
+    <div class="tab-wrap"><table class="tab">
+      <tr><th>Im Text</th><th>wird zu</th><th>Beispiel aus der Welt des Autos</th></tr>
+      <tr><td>Substantiv für viele gleichartige Dinge</td><td><strong>Klasse</strong></td><td>„Jedes Auto hat …“ → Klasse <code>Auto</code></td></tr>
+      <tr><td>einzelne Exemplare</td><td><strong>Objekte</strong></td><td>„der rote Golf“, „der Porsche“</td></tr>
+      <tr><td>Eigenschaft, die jedes Objekt hat oder sich merkt</td><td><strong>Attribut</strong></td><td>„seine Farbe“ → <code>farbe : String</code>, „das Tempo“ → <code>tempo : int</code></td></tr>
+      <tr><td>Verb: was ein Objekt tut oder was man mit ihm tut</td><td><strong>Methode</strong></td><td>„bremst um 10 km/h“ → <code>bremseUm(pWert : int) : void</code></td></tr>
+      <tr><td>etwas wird angezeigt, abgefragt oder berechnet</td><td><strong>Methode mit Rückgabewert</strong></td><td>„zeigt das Tempo an“ → <code>gibTempo() : int</code></td></tr>
+      <tr><td>was für jedes neue Objekt gilt</td><td><strong>Konstruktor</strong></td><td>„Ein neues Auto steht still.“ → <code>tempo</code> startet mit 0</td></tr>
+    </table></div>
+    <p>Die Art des Werts verrät den Datentyp: eine ganze Zahl → <code class="j-dekl">int</code>, ein Text →
+    <code>String</code>, ja oder nein → <code class="j-dekl">boolean</code>.</p>
+    <div class="tipp"><strong>Eine Faustregel, kein Automatismus:</strong>
+      <ul>
+        <li>Nicht jedes Substantiv wird zur Klasse. Wer etwas nur <em>benutzt</em>, braucht nicht unbedingt eine eigene Klasse: Die Frage ist, ob sich das Programm über ihn etwas merken muss. Unsere
+          Klassen sollen nur das enthalten, was das Geschehen wirklich braucht. Ein Ort wie „Schule“ kann einfach der <em>Wert</em> eines Attributs sein.</li>
+        <li>Manche Methoden stehen nur versteckt im Text: Wenn jemand etwas „sehen“ oder „abfragen“ kann, braucht die
+          Klasse einen Getter dafür.</li>
+        <li>Muss man beim Aufruf etwas angeben („fährt 2 Kilometer“), bekommt die Methode einen Parameter.</li>
+      </ul>
+    </div>
+    <details class="ausklapp">
+      <summary>Hilfe 1: Welche Klassen brauche ich?</summary>
+      <p>Frage dich bei jedem Substantiv: Gibt es davon mehrere gleichartige Exemplare, und muss sich das Programm über
+      jedes Exemplar etwas merken? Nur dann lohnt sich eine Klasse. Wer im Text etwas nur tut oder abfragt, ruft
+      Methoden auf, ist aber nicht selbst Teil des Modells.</p>
+    </details>
+    <details class="ausklapp">
+      <summary>Hilfe 2: Wo verstecken sich die Methoden?</summary>
+      <p>Achte auf Formulierungen wie „zeigt an“, „abfragen“ und „berechnet“: Hier will jemand eine Antwort von einem
+      Objekt haben. Jedes Verb, das beschreibt, was mit einem Objekt passiert („leiht aus“, „fährt“, „lädt“), ist ein
+      Kandidat für eine Methode. Muss man dabei etwas angeben (wie weit? wohin?), notiere es mit.</p>
+    </details>
+  </div>
+
+  <div class="karte">
+    <h2>Zum Nachschlagen</h2>    <div class="tutorial">📘 Im Java-Tutorial:
+      <ul>
+        <li><a href="../java/klassendiagramm.html" target="_blank">Das Klassendiagramm</a> – Aufbau, Schreibweise und der Weg zum Java-Code</li>
+        <li><a href="../java/klasse_aufbau.html" target="_blank">01 Aufbau einer Klasse</a> – Klassenkopf, Attribute, Konstruktor, Methoden</li>
+        <li><a href="../java/attribute_datentypen.html" target="_blank">02 Attribute und Datentypen</a> – <code>int</code>, <code>String</code>, <code>boolean</code>, Startwerte</li>
+        <li><a href="../java/methoden_einfach.html" target="_blank">03 Einfache Methoden</a> – Methoden, die Attributwerte ändern</li>
+        <li><a href="../java/methoden.html" target="_blank">04 Methoden mit Parametern und Rückgabewerten</a> – Getter, Setter, Methoden, die etwas berechnen</li>
+      </ul>
+    </div>
+    <p>Die Einheiten zum Auto: <a href="01_das_erste_auto.html">(01) Das erste Auto</a> ·
+    <a href="02_klasse_objekt_attribut_methode.html">(02) Klasse, Objekt, Attribut und Methode</a> ·
+    <a href="03_methoden_parameter.html">(03) Methoden mit Parametern</a> ·
+    <a href="04_methoden_rueckgabe.html">(04) Methoden mit Rückgabewert</a></p>
+  </div>
+
+  <div class="karte">
+    <h2><span class="nr">AB1 · Aufgabe 2</span>Das Klassendiagramm</h2>
+    <p>Zur Erinnerung ein Ausschnitt aus dem Klassendiagramm des Autos:</p>
+    <div class="uml">
+      <div class="name">Auto</div>
+      <div>- farbe : String<br>- tempo : int</div>
+      <div>+ Auto(pFarbe : String)<br>+ bremseUm(pWert : int) : void<br>+ gibTempo() : int</div>
+    </div>
+    <ul>
+      <li>Attribute bekommen ein <code>-</code> (<code class="j-mod">private</code>), Methoden ein <code>+</code> (<code class="j-mod">public</code>).</li>
+      <li>Der Datentyp steht <strong>hinter</strong> dem Namen, getrennt durch einen Doppelpunkt.</li>
+      <li>Gibt eine Methode nichts zurück, steht am Ende <code class="j-dekl">void</code>. Der Konstruktor hat keinen Rückgabetyp.</li>
+      <li>Namen: Getter <code>gib…</code> bzw. <code>ist…</code>, Setter <code>setze…</code>, Methoden, die etwas berechnen, <code>berechne…</code>, Parameter beginnen mit <code>p</code>.</li>
+    </ul>
+    <details class="ausklapp">
+      <summary>Hilfe 1: Wie komme ich von meiner Liste zum Diagramm?</summary>
+      <p>Geh deine Liste aus Aufgabe 1d) Zeile für Zeile durch und stelle dir zu jeder Zeile zwei Fragen:</p>
+      <ol>
+        <li>Muss man beim Aufruf etwas angeben? Dann bekommt die Methode einen Parameter (mit Datentyp).</li>
+        <li>Kommt eine Antwort zurück? Dann steht ihr Datentyp am Ende, sonst <code class="j-dekl">void</code>.</li>
+      </ol>
+    </details>
+    <details class="ausklapp">
+      <summary>Hilfe 2: Wie viele Methoden ungefähr?</summary>
+      <p>Für das Geschehen genügt eine Klasse. Neben dem Konstruktor findest du im Text etwa fünf Methoden, die den Zustand eines Scooters ändern (eine davon
+      ist ein Setter), vier bis fünf Getter und zwei Methoden, die etwas berechnen.</p>
+    </details>
+  </div>
+
+  <div class="karte">
+    <h2><span class="nr">AB2 · Aufgabe 1</span>Die Klasse in Java</h2>
+    <ol>
+      <li>BlueJ: <em>Projekt → Neues Projekt</em>, Name <code>Scooterverleih</code>.</li>
+      <li><em>Neue Klasse</em>, Name <code>Scooter</code>. Öffne sie und lösche den Beispielcode bis auf den Klassenkopf.</li>
+      <li>Schreibe zuerst die Attribute und den Konstruktor, dann eine Methode nach der anderen. Übersetze nach jeder Methode.</li>
+      <li>Teste jede Methode: Objekt erzeugen (Rechtsklick auf die Klasse), Methode aufrufen, mit <em>Inspizieren</em> nachsehen.</li>
+    </ol>
+    <div class="tab-wrap"><table class="tab">
+      <tr><th>Klassendiagramm</th><th>Java</th></tr>
+      <tr><td><code>- tempo : int</code></td><td><code><span class="j-mod">private</span> <span class="j-dekl">int</span> tempo;</code></td></tr>
+      <tr><td><code>+ Auto(pFarbe : String)</code></td><td><code><span class="j-mod">public</span> Auto(String pFarbe)</code> – gibt <em>allen</em> Attributen einen Startwert</td></tr>
+      <tr><td><code>+ bremseUm(pWert : int) : void</code></td><td><code><span class="j-mod">public</span> <span class="j-dekl">void</span> bremseUm(<span class="j-dekl">int</span> pWert)</code></td></tr>
+      <tr><td><code>+ gibTempo() : int</code></td><td><code><span class="j-mod">public</span> <span class="j-dekl">int</span> gibTempo()</code> – mit <code><span class="j-mod">return</span> <span class="j-lit">this</span>.tempo;</code></td></tr>
+    </table></div>
+    <div class="tipp">Der Konstruktor gibt <em>allen</em> Attributen einen Startwert. Auf Attribute greifst du mit
+    <code><span class="j-lit">this</span>.</code> zu, Getter geben ihren Wert mit <code><span class="j-mod">return</span></code> zurück.
+    Beispiele findest du in deinen Lösungen der Einheiten (03) und (04) und im Java-Tutorial.</div>
+    <details class="ausklapp">
+      <summary>Hilfe 1: Der Anfang der Klasse</summary>
+      <div class="code"><pre class="java">public class Scooter
+{
+    private String kennung;
+    // ... die übrigen Attribute
+
+    public Scooter(String pKennung)
+    {
+        this.kennung = pKennung;
+        // ... alle übrigen Attribute bekommen ihren Startwert aus dem Text
+    }
+}</pre></div>
+    </details>
+    <details class="ausklapp">
+      <summary>Hilfe 2: Ein Attribut abhängig vom alten Wert ändern</summary>
+      <p>Wie bei <code>beschleunigeUm</code> aus Einheit (03): Rechts vom <code>=</code> steht der alte Wert, links landet der neue.</p>
+      <div class="code"><pre class="java">this.tempo = this.tempo + pWert;</pre></div>
+      <p>Beim Fahren ändern sich <em>zwei</em> Attribute. Für den Akku: Wie viel Prozent kosten <code>pKilometer</code> Kilometer?</p>
+    </details>
+    <details class="ausklapp">
+      <summary>Hilfe 3: Die beiden Methoden, die etwas berechnen</summary>
+      <ul>
+        <li>Reichweite: Mit vollem Akku (100 %) kommt man 25 km weit. Rechne genauso mit dem aktuellen Akkustand.</li>
+        <li>Preis: Grundgebühr in Cent plus 20 Cent mal die Anzahl der Minuten. Das Ergebnis steht hinter <code class="j-mod">return</code>.</li>
+      </ul>
+    </details>
+    <p><strong>Prüfwerte:</strong> Scooter „OV-01“ erzeugen, <code>fahre(2)</code> aufrufen. Dann ist der Akkustand 92,
+    der Kilometerstand 2, <code>berechneReichweite()</code> liefert 23 und <code>berechnePreis(15)</code> liefert 400.</p>
+    <details class="ausklapp">
+      <summary>Lösung ansehen (erst öffnen, wenn deine Klasse fertig ist oder du gar nicht weiterkommst)</summary>
+      <div class="code"><button class="kopieren">Kopieren</button><pre class="java" data-zeilennummern>/**
+ * Ein E-Scooter des Verleihs am Bahnhof Overath.
+ * Lösung zu Einheit (05), entstanden mit der Abbott-Methode.
+ */
+public class Scooter
+{
+    // Attribute
+    private String kennung;
+    private String standort;
+    private int akkustand;
+    private int kilometerstand;
+    private boolean ausgeliehen;
+
+    // Konstruktor: Ein neuer Scooter steht am Bahnhof, sein Akku ist voll.
+    public Scooter(String pKennung)
+    {
+        this.kennung = pKennung;
+        this.standort = "Bahnhof";
+        this.akkustand = 100;
+        this.kilometerstand = 0;
+        this.ausgeliehen = false;
+    }
+
+    // Methoden, die den Zustand ändern
+    public void leiheAus()
+    {
+        this.ausgeliehen = true;
+    }
+
+    public void beendeAusleihe(String pStandort)
+    {
+        this.ausgeliehen = false;
+        this.standort = pStandort;
+    }
+
+    public void fahre(int pKilometer)
+    {
+        this.kilometerstand = this.kilometerstand + pKilometer;
+        this.akkustand = this.akkustand - 4 * pKilometer;
+    }
+
+    public void lade()
+    {
+        this.akkustand = 100;
+    }
+
+    public void setzeStandort(String pStandort)
+    {
+        this.standort = pStandort;
+    }
+
+    // Getter
+    public String gibKennung()
+    {
+        return this.kennung;
+    }
+
+    public String gibStandort()
+    {
+        return this.standort;
+    }
+
+    public int gibAkkustand()
+    {
+        return this.akkustand;
+    }
+
+    public int gibKilometerstand()
+    {
+        return this.kilometerstand;
+    }
+
+    public boolean istAusgeliehen()
+    {
+        return this.ausgeliehen;
+    }
+
+    // Methoden, die etwas berechnen
+    public int berechneReichweite()
+    {
+        return this.akkustand / 4;
+    }
+
+    // Preis in Cent: 1 Euro Grundgebühr und 20 Cent pro Minute
+    public int berechnePreis(int pMinuten)
+    {
+        return 100 + 20 * pMinuten;
+    }
+}</pre></div>
+      <p>Andere sinnvolle Namen sind auch richtig, z. B. <code>stelleAb(String pStandort)</code> statt
+      <code>beendeAusleihe</code>. Nur <code>gibZurueck</code> passt nicht: Namen mit <code>gib…</code> sind bei uns für Getter reserviert.</p>
+    </details>
+  </div>
+
+  <div class="karte">
+    <h2><span class="nr">AB2 · Aufgabe 2</span>Der Montag als Programm</h2>
+    <p>Statt mit der Maus kannst du Objekte auch mit Anweisungen erzeugen und benutzen. Öffne in BlueJ
+    <em>Ansicht → Direkteingabe anzeigen</em> (englisch: <em>View → Show Code Pad</em>). Unten rechts erscheint ein
+    Eingabefeld. Gib dort Zeile für Zeile ein und bestätige jeweils mit der Eingabetaste:</p>
+    <div class="tab-wrap"><table class="tab">
+      <tr><th>Anweisung</th><th>Bedeutung</th></tr>
+      <tr><td><code>Auto a1 = <span class="j-mod">new</span> Auto(<span class="j-str">"rot"</span>);</code></td><td>erzeugt ein Objekt <code>a1</code>, wie der Rechtsklick auf die Klasse</td></tr>
+      <tr><td><code>a1.beschleunigeUm(50);</code></td><td>ruft die Methode <code>beschleunigeUm</code> für das Objekt <code>a1</code> auf</td></tr>
+      <tr><td><code>a1.gibTempo()</code></td><td>ohne Semikolon: BlueJ zeigt den Rückgabewert an</td></tr>
+    </table></div>
+    <div class="tipp">Ein Objekt aus der Direkteingabe erscheint dort als kleines rotes Symbol. Zieh es mit der Maus auf die
+    Objektleiste, dann kannst du es wie gewohnt inspizieren.</div>
+    <details class="ausklapp">
+      <summary>Lösung ansehen</summary>
+      <div class="code"><button class="kopieren">Kopieren</button><pre class="java">Scooter s1 = new Scooter("OV-01");
+Scooter s2 = new Scooter("OV-02");
+Scooter s3 = new Scooter("OV-03");
+s1.leiheAus();
+s1.fahre(2);
+s1.beendeAusleihe("Schule");
+s2.berechneReichweite()
+s2.berechnePreis(15)
+s2.leiheAus();
+s1.lade();
+s1.setzeStandort("Bahnhof");</pre></div>
+      <p>Jonas erfährt: 25 km Reichweite, 400 Cent (4 Euro) für 15 Minuten. Am Abend stehen alle drei Scooter am Bahnhof
+      mit vollem Akku. OV-01 ist 2 km gefahren und nicht ausgeliehen, OV-02 ist noch ausgeliehen.</p>
+    </details>
+  </div>
+
+  <div class="karte">
+    <h2>Ausblick</h2>
+    <p>Probiere in der Direkteingabe <code>s3.fahre(30);</code> und danach <code>s3.gibAkkustand()</code>. Der Akkustand
+    ist jetzt <strong>−20 %</strong>. Auch <code>leiheAus()</code> funktioniert, wenn der Scooter schon ausgeliehen ist.
+    Wie sich ein Objekt vor solchen Aufrufen schützt, lernst du in
+    <a href="06_bedingte_anweisungen.html">(06) Bedingte Anweisungen</a>.</p>
+    <p>Mehr üben: <a href="../info_ef_uebungen/oop_01_lautsprecher.html">Übung 1: Die Bluetooth-Box</a> ·
+    <a href="../info_ef_uebungen/oop_02_kinosaal.html">Übung 2: Der Kinosaal</a></p>
+  </div>
+
+  <footer class="site-footer">
+    <span>Informatik · Interaktive Lernmaterialien</span>
+    <span>Gehostet auf GitHub Pages</span>
+  </footer>
+</div>
+
+<script>
+// Java-Hervorhebung in BlueJ-Farben und Kopieren-Knopf
+const GRUPPEN = {
+  'j-mod': 'public private protected static final abstract if else while do for switch case break continue return try catch finally throw throws new instanceof default',
+  'j-dekl': 'class interface enum extends implements import package void boolean byte char short int long float double',
+  'j-lit': 'this super true false null'
+};
+const WORT = {};
+for (const [k, liste] of Object.entries(GRUPPEN)) liste.split(' ').forEach(w => WORT[w] = k);
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function hebeHervor(text) {
+  const re = /(\/\*\*[\s\S]*?\*\/)|(\/\*[\s\S]*?\*\/)|(\/\/[^\n]*)|("(?:[^"\\\n]|\\.)*")|('(?:[^'\\\n]|\\.)*')|\b([A-Za-z_]\w*)\b/g;
+  let aus = '', pos = 0, m;
+  while ((m = re.exec(text))) {
+    aus += esc(text.slice(pos, m.index));
+    let cls = null;
+    if (m[1]) cls = 'j-doc'; else if (m[2] || m[3]) cls = 'j-kom';
+    else if (m[4] || m[5]) cls = 'j-str'; else if (m[6]) cls = WORT[m[6]] || null;
+    aus += cls ? `<span class="${cls}">${esc(m[0])}</span>` : esc(m[0]);
+    pos = re.lastIndex;
+  }
+  return aus + esc(text.slice(pos));
+}
+document.querySelectorAll('pre.java').forEach(pre => {
+  const roh = pre.textContent;
+  pre.dataset.roh = roh;
+  let html = hebeHervor(roh);
+  if (pre.hasAttribute('data-zeilennummern')) html = html.split('\n').map((z, i) => `<span class="zn">${i + 1}</span>${z}`).join('\n');
+  pre.innerHTML = html;
+});
+document.querySelectorAll('.kopieren').forEach(knopf => {
+  knopf.addEventListener('click', async () => {
+    const roh = knopf.parentElement.querySelector('pre').dataset.roh;
+    try { await navigator.clipboard.writeText(roh); }
+    catch (e) { const ta = document.createElement('textarea'); ta.value = roh; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+    knopf.textContent = '✓ Kopiert'; knopf.classList.add('ok');
+    setTimeout(() => { knopf.textContent = 'Kopieren'; knopf.classList.remove('ok'); }, 1800);
+  });
+});
+</script>
+</body>
+</html>
